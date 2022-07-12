@@ -5,3 +5,9 @@ Welcome to the UntitledImGuiFramework wiki! We have outlined the following roadm
 1. Using the InitInfo struct
 1. A guide to the interfaces
 1. Using the modules system
+
+Additionally the following markers are used in the names of the wiki entries:
+1. [E] for developer only documentation
+1. [U] for user documentation
+1. [B] for beta documentation
+1. [X] for additional module documentation
