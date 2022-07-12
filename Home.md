@@ -10,4 +10,4 @@ Additionally the following markers are used in the names of the wiki entries:
 1. [E] for developer only documentation
 1. [U] for user documentation
 1. [B] for beta documentation
-1. [X] for additional module documentation
+1. [M] for additional module documentation
