@@ -65,8 +65,9 @@ Why is it like this? Well the titlebar components are actually inline components
 
 The `end` is called after the render loop is closed before destroying any resources including the UI and Window. After that the layout inside of the config directory gets saved and the application shuts down
 ## Further learning and documentation
-Documentation and reference on all types of UI components and the Instance can be found here:
+Documentation and reference on all types of UI components and the Instance can be found here, if you **ARE** a new developer to the framework **READ** the following pages before continuing with the roadmap:
 1. [Instance]()
 1. [Inline Component]()
 1. [Titlebar Component]()
 1. [Window Component]()
+
