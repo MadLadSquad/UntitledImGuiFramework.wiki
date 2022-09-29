@@ -1,4 +1,5 @@
 The Instance is the class that handles most of the operation of your application as it is responsible for setting up important settings and the UI events.
+
 ## Symbols that belong to the instance
 As said before, the `Instance` is a class, it contains the following member functions and variables
 ```cpp
