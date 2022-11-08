@@ -25,7 +25,6 @@
     - Audio
     - Video
     - Networking
-  - Using the Build Tool
   - Config files and Folders
 - Advanced content
   - Loading dynamic libraries at runtime
