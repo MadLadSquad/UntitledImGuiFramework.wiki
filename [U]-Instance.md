@@ -1,5 +1,7 @@
 The Instance is the class that handles most of the operation of your application as it is responsible for setting up important settings and the UI events.
 
+The instance persists trough the whole runtime of the application and is used to instantiate UI components and global data
+
 ## Symbols that belong to the instance
 As said before, the `Instance` is a class, it contains the following member functions and variables
 ```cpp
@@ -41,3 +43,5 @@ UIMGUI_COMPONENT_TYPE_TITLEBAR,
 UIMGUI_COMPONENT_TYPE_WINDOW
 ``` 
 are closely tied with the `Instance`. Comments for all of those classes are provided in the code
+
+For more information on the InitInfo, go [here](), for more information on component types, go [here]()
