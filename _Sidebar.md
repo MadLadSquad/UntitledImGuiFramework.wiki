@@ -1,12 +1,12 @@
 - Beginner content
-  - Install guide
+  - [Install guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide)
   - Creating and using the UI components
-  - The Instance
+  - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
   - The Init Info struct
   - Interfaces
     - Windows and input
     - Renderer
-  - Modules system
+  - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
     - Locale
     - Plotting
     - Undo/Redo
@@ -27,7 +27,6 @@
     - Networking
   - Using the Build Tool
   - Config files and Folders
-  - Localization
 - Advanced content
   - Loading dynamic libraries at runtime
   - Understanding the library layout
