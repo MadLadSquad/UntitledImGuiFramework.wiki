@@ -2,7 +2,7 @@
   - [Install guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide)
   - Creating and using the UI components
   - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
-  - The Init Info struct
+  - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
   - Interfaces
     - Windows and input
     - Renderer
