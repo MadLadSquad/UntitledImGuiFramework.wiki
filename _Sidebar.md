@@ -13,7 +13,6 @@
     - OS
       - Native bar interactions
       - Notifications
-      - Dependency verification and repair
       - System wide theming
       - Opening links in the browser
       - Native file picker menus
