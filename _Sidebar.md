@@ -1,3 +1,4 @@
+- [Home](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki)
 - Beginner content
   - [Install guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide)
   - Creating and using the UI components
