@@ -30,6 +30,7 @@ There are 3 component types
 1. `--title-bar`
 
 Inline components are ones that are drawn directly to the framebuffer just like how standard applications render UI. Here is an application that uses inline components
+
 ![image](https://user-images.githubusercontent.com/40400590/201420109-913dcdc1-c28c-42f9-abc1-d68db823ebb1.png)
 
 ---
