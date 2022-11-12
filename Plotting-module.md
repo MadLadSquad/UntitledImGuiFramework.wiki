@@ -1,0 +1,48 @@
+The locale module provides tools for implementing [i18n and m17n](https://en.wikipedia.org/wiki/Internationalization_and_localization) features.
+
+## Enabling the module
+To enable the plotting module you can either hardcode the `USE_PLOTTING_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+```cmake
+option(USE_PLOTTING_MODULE "Use the plotting module" OFF)
+```
+and modifying the line to look like this
+```cmake
+option(USE_PLOTTING_MODULE "Use the plotting module" ON)
+```
+
+Alternatively you can also generate your project files using CMake options by running the following CMake command:
+```sh
+cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_PLOTTING_MODULE=ON
+```
+
+---
+
+Next, in you source file, include the `Modules.hpp` header in your components like this:
+```cpp
+#include <Modules/Modules.hpp>
+```
+
+## Testing out the module
+In one of your widgets add the following code to your tick function
+```cpp
+ImGui::SetNextItemWidth(250);
+if (ImPlot::BeginPlot("##Pie1", ImVec2(350, 350), ImPlotFlags_Equal | ImPlotFlags_NoMouseText))
+{
+    static const char* labels[] = { "Data 1", "Data 2" };
+    double dt[] = { 10.0f, 12.0f };
+
+    ImPlot::SetupAxis(ImAxis_X1, nullptr, ImPlotAxisFlags_NoDecorations);
+    ImPlot::SetupAxis(ImAxis_Y1, nullptr, ImPlotAxisFlags_NoDecorations);
+    ImPlot::SetupAxesLimits(0, 1, 0, 1, ImPlotCond_Always);
+
+    ImPlot::SetupLegend(ImPlotLocation_North | ImPlotLocation_West, ImPlotLegendFlags_Horizontal);
+    ImPlot::PlotPieChart(labels, dt, 2, 0.5, 0.5, 0.4, "%.3f", 90.0f, ImPlotPieChartFlags_Normalize);
+    ImPlot::EndPlot();
+}
+```
+and if you run your application you will get some type of output like this:
+
+![image](https://user-images.githubusercontent.com/40400590/201493596-53101e75-11ed-4acb-87b7-09a1da771902.png)
+
+## Learning the module
+To learn more about using plotting check out the [implot github repository](https://github.com/epezent/implot)
