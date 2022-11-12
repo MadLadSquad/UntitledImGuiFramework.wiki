@@ -10,7 +10,7 @@
   - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
     - [Locale](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Localization-Module)
     - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
-    - Undo/Redo
+    - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
     - OS
       - Native bar interactions
       - Notifications
