@@ -1,4 +1,4 @@
-The locale module provides tools for implementing [i18n and m17n](https://en.wikipedia.org/wiki/Internationalization_and_localization) features.
+The plotting module provides a bunch of plotting widgets to imgui. We use the [implot library](https://github.com/epezent/implot) to handle this functionality but we have it disabled by default
 
 ## Enabling the module
 To enable the plotting module you can either hardcode the `USE_PLOTTING_MODULE` option in your `CMakeLists.txt` file by finding the following line:
