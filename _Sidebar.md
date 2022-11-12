@@ -9,7 +9,7 @@
     - Renderer
   - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
     - [Locale](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Localization-Module)
-    - Plotting
+    - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
     - Undo/Redo
     - OS
       - Native bar interactions
