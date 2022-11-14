@@ -72,3 +72,5 @@ We don't recommend using this method however and we recommend that you a custom 
 1. `static FString keyToText(const uint16_t& key, bool bLong) noexcept;`
 
 The difference between the 2 is that the first one uses a reference to a string buffer, while the second just returns a new string. The `bLong` boolean controls whether to return long or short names. Generally you would like want to use short names for places where you need to save space, like menus, menu bar dropdowns, etc. 
+
+Also remember that Windows also control Input so when you save your Window settings with `Window::saveSettings` you need to pass a boolean for whether you want to enable the keybinds to also be saved together wit all window data
