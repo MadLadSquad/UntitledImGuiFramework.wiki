@@ -4,7 +4,7 @@
   - [Creating and using the UI components](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
   - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
   - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
-  - Interfaces
+  - [Interfaces](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Interfaces)
     - Windows and input
     - Renderer
   - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
