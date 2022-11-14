@@ -6,7 +6,7 @@
   - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
   - [Interfaces](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Interfaces)
     - [Windows](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
-    - Input
+    - [Input](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
     - Renderer
   - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
     - [Locale](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Localization-Module)
