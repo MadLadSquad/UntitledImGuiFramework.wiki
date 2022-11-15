@@ -4,6 +4,7 @@
   - [Creating and using the UI components](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
   - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
   - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
+  - [Config files and Folders](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure)
   - [Interfaces](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Interfaces)
     - [Windows](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
     - [Input](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
@@ -26,7 +27,6 @@
     - Audio
     - Video
     - Networking
-  - Config files and Folders
 - Advanced content
   - [Loading dynamic libraries at runtime](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Loading-dynamic-libraries-at-runtime)
   - Understanding the library layout
