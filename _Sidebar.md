@@ -7,7 +7,7 @@
   - [Interfaces](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Interfaces)
     - [Windows](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
     - [Input](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
-    - Renderer
+    - [Renderer](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer)
   - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
     - [Locale](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Localization-Module)
     - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
