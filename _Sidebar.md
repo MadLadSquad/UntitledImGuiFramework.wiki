@@ -34,7 +34,6 @@
   - Production export and deployment
 - Developer and contributor resources
   - Core files
-  - Events
   - Important internal classes
   - Main.cpp
   - [BuildDef.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-build-def-file)
