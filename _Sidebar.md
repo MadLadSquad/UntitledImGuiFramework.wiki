@@ -35,5 +35,5 @@
 - Developer and contributor resources
   - Core files
   - Important internal classes
-  - Main.cpp
+  - [Main.cpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Main.cpp)
   - [BuildDef.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-build-def-file)
