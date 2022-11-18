@@ -23,4 +23,50 @@ Next, in you source file, include the `Modules.hpp` header in your components li
 ```
 
 ## Using the module
-Coming soon!
+### Defining your strings for translation
+First we need to define what strings we want to translate, to do this modify your `Config/Translations/translation-base.yaml` file. It should look like this
+```yaml
+origin-locale: "en_US"
+strings:
+  - "Add strings as members of the array here!"
+```
+under the strings array put any string you want to translate
+
+### Adding translations
+To add a translation simply add a file under the `Config/Translations/` folder with the standard locale naming scheme, i.e. `bg_BG.yaml` for Bulgarian, `de_DE.yaml` for German, etc
+
+The file should have the following scheme:
+```yaml
+strings:
+  - string: "The quick brown fox jumps over the lazy dog"
+    translation: "Бързата кафява лисица прескача над мързеливото куче"
+```
+where every translation is an element of the `strings` array and starts with the `key` being the original string in the translation base, and the value being the new key. If a string from the translation base does not exist, the module automatically uses base string
+
+### Interacting with the module interface
+The localization module is under the `Locale` class. It looks like this:
+```cpp
+class Locale
+{
+    static constexpr const char* getLocaleName(LocaleTypes types, bool bShort = true) noexcept;
+    static LocaleTypes getLocaleID(const FString& str) noexcept;
+
+    static const FString& getLocaleString(const FString& original, LocaleTypes locale) noexcept;
+    static LocaleTypes& getCurrentLayout() noexcept;
+    static LocaleTypes& getFallbackLayout() noexcept;
+};
+```
+
+#### String/LocaleType conversion
+The `getLocaleName` function returns the string representation of a `LocaleTypes` enum. The second argument, `bShort` defaults to `true` and if enabled returns a short locale name, while if false returns a long locale name that you can use for UI
+
+The `getLocaleID` function converts a locale string in short form to a `LocaleTypes` enum
+
+#### Layouts
+The `getCurrentLayout` function returns a reference to the currently selected translation locale, modifying the value changes the current translation locale. The `getFallbackLayout` function returns a reference to the currently selected fallback translation locale, when a translation isn't found in the current layout, we search the fallback layout for it
+
+#### Getting localized strings
+To get localized strings simply call the `getLocaleString` function. There are 2 definitions, both return a constant reference to a string and both receive an initial string. The first defaults to the current layout, while in the second you can also provide an override locale
+
+#### Additional locale operations
+This interface is only used for dealing with translations of your application, however the C++ standard library provides a lot of utility functions and classes under the `locale` library. When you enable the locale module we already include it for you. Check out the reference [here](https://en.cppreference.com/w/cpp/locale)
