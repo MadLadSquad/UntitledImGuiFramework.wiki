@@ -70,3 +70,6 @@ To get localized strings simply call the `getLocaleString` function. There are 2
 
 #### Additional locale operations
 This interface is only used for dealing with translations of your application, however the C++ standard library provides a lot of utility functions and classes under the `locale` library. When you enable the locale module we already include it for you. Check out the reference [here](https://en.cppreference.com/w/cpp/locale)
+
+## Converting between layout schemes and definitions
+Coming soon!
