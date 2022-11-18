@@ -26,8 +26,14 @@ Additionally every project contains those additional files and folders:
 The config files are located under the `Config` folder, which itself contains 2 directories, `Core` and `Translation`.
 
 The `Core` directory stores the following files:
-- `DefaultLayout.ini`
-- `FallbackLayout.ini`
+- `DefaultLayout.ini` - The layout files for the UI, do not modify directly
+- `FallbackLayout.ini` - The fallback layout for the UI in case your normal file cannot be found, do not modify directly
 - `Keybindings.yaml` - For custom keybindings, detailed in later wiki entries
-- `Modules.yaml` - The modules 
+- `Modules.yaml` - The modules config file, contains saved settings for different modules, detailed in later entries
+- `Renderer.yaml` - The settings for the renderer, detailed in later entries
+- `Window.yaml` - The settings for the window, detailed in later entries
+
+The `Translation` folder initially stores just one file, `translation-base.yaml`. This file defines all strings that can be translated by the localization module. Additionally you can create additional files using the standard locale naming structure for creating translations. More info can be found in later entries
+
+
 
