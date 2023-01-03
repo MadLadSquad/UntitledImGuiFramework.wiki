@@ -23,6 +23,7 @@
       - Unix
         - Using dbus
         - Using polkit
+        - Using fontconfig
         - XDG integration
     - Audio
     - Video
