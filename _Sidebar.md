@@ -19,8 +19,7 @@
       - System wide theming
       - Opening links in the browser
       - Native file picker menus
-      - Font picking
-      - Exec integration
+      - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
       - Unix
         - DBus utilities
         - Polkit utilities
