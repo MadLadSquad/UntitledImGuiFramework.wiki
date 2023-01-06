@@ -20,10 +20,11 @@
       - Opening links in the browser
       - Native file picker menus
       - Font picking
+      - Exec integration
       - Unix
-        - Using dbus
-        - Using polkit
-        - Using fontconfig
+        - DBus utilities
+        - Polkit utilities
+        - Fontconfig utilities
         - XDG integration
     - Audio
     - Video
