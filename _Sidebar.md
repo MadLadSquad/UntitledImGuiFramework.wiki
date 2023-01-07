@@ -12,6 +12,11 @@
   - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
     - [Locale](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Localization-Module)
     - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
+    - Knobs
+    - Spinners
+    - Toggles
+    - Text Utils
+    - Markdown
     - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
     - OS
       - Native bar interactions
@@ -20,10 +25,10 @@
       - Opening links in the browser
       - Native file picker menus
       - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
+      - Fonts
       - Unix
         - DBus utilities
         - Polkit utilities
-        - Fontconfig utilities
         - XDG integration
     - Audio
     - Video
