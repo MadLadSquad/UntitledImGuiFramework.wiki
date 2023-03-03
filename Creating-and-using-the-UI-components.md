@@ -36,6 +36,7 @@ Inline components are ones that are drawn directly to the framebuffer just like 
 ---
 
 Window components are components that are drawn inside of separate Windows. These windows can be docked, dragged out of the main window and moved by the user to create their own layout. Below is a window in floating mode:
+
 ![image](https://user-images.githubusercontent.com/40400590/201421370-9b80ef0f-fd72-49b0-a06c-d113cd78d426.png)
 
 Here is a window that is docked to the side:
