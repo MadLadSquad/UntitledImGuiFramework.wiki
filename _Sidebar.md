@@ -43,3 +43,4 @@
   - Important internal classes
   - [Main.cpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Main.cpp)
   - [BuildDef.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-build-def-file)
+  - [UX Tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/UX-Tips-and-MadLadSquad-UI-UX-design-guidelines)
