@@ -33,7 +33,6 @@
     - Audio
     - Video
     - Networking
-  - CLI arguments
 - Advanced content
   - [Loading dynamic libraries at runtime](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Loading-dynamic-libraries-at-runtime)
   - [Understanding the library layout](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)
