@@ -7,6 +7,7 @@ As said before, the `Instance` is a class, it contains the following member func
 ```cpp
 Instance() noexcept;
 
+// Events of the instance
 virtual void begin() = 0;
 virtual void tick(float deltaTime) = 0;
 virtual void end() = 0;
@@ -14,22 +15,29 @@ virtual ~Instance() noexcept;
 
 virtual void onEventConfigureStyle(ImGuiStyle& style, ImGuiIO& io) = 0;
 
+// Returns the global from the InitInfo struct
 static void* getGlobal() noexcept;
 
+// Returns a component given a type and ID
 template<ComponentType cmpType>
 static auto* getComponentByIDs(const FString& name, uint64_t id);
 
+// Casts the instance to a type for example from Parent to Child type
 template<typename T>
 static T* cast();
 
+// The InitInfo struct
 InitInfo initInfo;
 
+// Autohandlers for events
 void beginAutohandle() noexcept;
 void tickAutohandle(float deltaTime) noexcept;
 void endAutohandle() noexcept;
 
+// Closes the application
 static void shutdown() noexcept;
 
+// CLI arguments
 std::vector<FString> arguments;
 ```
 additionally, the `InitInfo` struct
