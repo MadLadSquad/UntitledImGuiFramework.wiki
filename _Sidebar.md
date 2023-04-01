@@ -14,7 +14,7 @@
     - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
     - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
     - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
-    - Toggles
+    - [Toggles](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Toggles-module)
     - Text Utils
     - Markdown
     - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
