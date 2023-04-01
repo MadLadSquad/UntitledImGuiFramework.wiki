@@ -40,8 +40,6 @@ ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, gray);
 static bool values[] = { true, true, true, true, true, true, true, true };
 size_t value_index = 0;
 
-const ImVec4 green(0.16f, 0.66f, 0.45f, 1.0f);
-const ImVec4 green_hover(0.0f, 1.0f, 0.57f, 1.0f);
 const ImVec4 salmon(1.0f, 0.43f, 0.35f, 1.0f);
 const ImVec4 green_shadow(0.0f, 1.0f, 0.0f, 0.4f);
 
