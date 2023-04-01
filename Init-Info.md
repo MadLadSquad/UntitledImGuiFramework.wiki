@@ -8,14 +8,14 @@ struct InitInfo
  
     // Provide a global data struct to be shared with all components
     void* globalData = nullptr;
-    bool bAllocatedOnHeap = true; // Set this to false if the global is a stack pointer
+    bool bGlobalAllocatedOnHeap = true; // Set this to false if the global is a stack pointer
 };
 ```
 The 3 arrays contain generic pointers to the different components that should be rendered
 
 The `globalData` void pointer contains data that you can fetch on demand in any component by calling `UImGui::Instance::getGlobal()`
 
-When cleaning up the `globalData`, we will automatically default to calling `free` on it. If the pointer is stack allocated, however, this will result in a segmentation fault. For that reason, you need to set `bAllocatedOnHeap` to `false`
+When cleaning up the `globalData`, we will automatically default to calling `free` on it. If the pointer is stack allocated, however, this will result in a segmentation fault. For that reason, you need to set `bGlobalAllocatedOnHeap` to `false`
 
 ## Rendering the Hello, World application
 2 entries ago, we started a hello world application, but we still haven't intialized it yet. Let's render that text! Enter your `Instance.hpp` file under `Source`. It should look like this:
