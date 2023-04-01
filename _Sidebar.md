@@ -13,7 +13,7 @@
     - [Locale](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Localization-Module)
     - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
     - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
-    - Spinners
+    - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
     - Toggles
     - Text Utils
     - Markdown
