@@ -1,6 +1,18 @@
-The `Renderer` interface defines 2 functions as listed below:
-1. `data`
-1. `saveSettings`
+The `Renderer` interface looks like this:
+```cpp
+class Renderer
+{
+        static RendererData& data() noexcept;
+        static void saveSettings() noexcept;
+
+        static const FString& getVendorString() noexcept;
+        static const FString& getAPIVersion() noexcept;
+        static const FString& getGPUName() noexcept;
+        static const FString& getDriverVersion() noexcept;
+};
+```
+
+---
 
 The first function returns a reference to the `RendererData` struct that looks like this:
 ```cpp
@@ -16,3 +28,5 @@ struct RendererData
 you can see descriptions in the code comments above
 
 The `saveSettings` function saves the settings in this struct to the Renderer config file under `Config/Core/Renderer.yaml`
+
+All functions after that, return information fetched from the Graphics API about your GPU like the driver version or API version
