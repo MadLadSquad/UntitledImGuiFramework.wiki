@@ -11,9 +11,17 @@ and setting it to this:
 ```cmake
 option(USE_KNOBS_MODULE "Use the plotting module" ON)
 ```
-Alternatively, you can also use CMake options trough the CLI:
+Alternatively, you can also use CMake options through the CLI:
 ```cmake
 cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_KNOBS_MODULE=ON
+```
+Finally, update your `uvproj.yaml` so that the `knobs` key under `enabled-modules` is set to true like this:
+```yaml
+name: "MyProject"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+enabled-modules:
+  knobs: true
 ```
 
 ---
@@ -35,4 +43,4 @@ if (ImGuiKnobs::Knob("Volume", &value, -6.0f, 6.0f, 0.1f, "%.1fdB", ImGuiKnobVar
 compile and run
 
 ## Learning the module
-To learn more about the knobs module, navigate to the [imgui-knobs github repository](https://github.com/altschuler/imgui-knobs)
+To learn more about the knobs module, navigate to the [imgui-knobs GitHub repository](https://github.com/altschuler/imgui-knobs)
