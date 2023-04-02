@@ -15,6 +15,14 @@ Alternatively, you can also enable it through the CMake CLI:
 ```cmake
 cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_SPINNER_MODULE=ON
 ```
+Finally, update your `uvproj.yaml` so that the `spinners` key under `enabled-modules` is set to true like this:
+```yaml
+name: "MyProject"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+enabled-modules:
+  spinners: true
+```
 
 ---
 
