@@ -1,7 +1,7 @@
 The undo/redo module provides support for undo/redo operations
 
 ## Enabling the module
-To enable the plotting module you can either hardcode the `USE_UNDO_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+To enable the plotting module, you can either hardcode the `USE_UNDO_MODULE` option in your `CMakeLists.txt` file by finding the following line:
 ```cmake
 option(USE_UNDO_MODULE "Use the undo module" OFF)
 ```
@@ -10,20 +10,28 @@ and modifying the line to look like this
 option(USE_UNDO_MODULE "Use the undo module" ON)
 ```
 
-Alternatively you can also generate your project files using CMake options by running the following CMake command:
+Alternatively, you can also generate your project files using CMake options by running the following CMake command:
 ```sh
 cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_UNDO_MODULE=ON
+```
+Finally, update your `uvproj.yaml` so that the `undo-redo` key under `enabled-modules` is set to true like this:
+```yaml
+name: "MyProject"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+enabled-modules:
+  undo-redo: true
 ```
 
 ---
 
-Next, in you source file, include the `Modules.hpp` header in your components like this:
+Next, in your source file, include the `Modules.hpp` header in your components like this:
 ```cpp
 #include <Modules/Modules.hpp>
 ```
 
 ## Using the Undo/Redo module
-The module stores data in the `Transaction` data type as can be seen below:
+The module stores data in the `Transaction` data type, as can be seen below:
 ```cpp
 struct UIMGUI_PUBLIC_API Transaction
 {
@@ -61,7 +69,7 @@ and now you have added an action that can be undone.
 
 ---
 
-To undo or redo an action simply call the `undo` or `redo` member functions of the `StateTracker` class like this
+To undo or redo an action, simply call the `undo` or `redo` member functions of the `StateTracker` class like this
 ```cpp
 UImGui::StateTracker::undo();
 UImGui::StateTracker::redo();
