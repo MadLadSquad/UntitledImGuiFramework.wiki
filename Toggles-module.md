@@ -11,9 +11,17 @@ and modifying the line to look like this:
 ```cmake
 option(USE_TOGGLES_MODULE "Use the plotting module" ON)
 ```
-Alternatively, you can also generate trough the CMake CLI:
+Alternatively, you can also generate through the CMake CLI:
 ```
 cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_TOGGLES_MODULE=ON
+```
+Finally, update your `uvproj.yaml` so that the `toggles` key under `enabled-modules` is set to true like this:
+```yaml
+name: "MyProject"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+enabled-modules:
+  toggles: true
 ```
 
 ---
@@ -77,4 +85,4 @@ after compiling and running, the result should look like this:
 ![image](https://user-images.githubusercontent.com/40400590/229295458-a2c37c05-fd9c-4555-ba07-8decd9fb9cad.png)
 
 ## Learning the module
-To learn more about this third party library, check out the [imgui_toggle github repository](https://github.com/cmdwtf/imgui_toggle)
+To learn more about this third party library, check out the [imgui_toggle GitHub repository](https://github.com/cmdwtf/imgui_toggle)
