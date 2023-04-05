@@ -39,6 +39,8 @@ static void shutdown() noexcept;
 
 // CLI arguments
 std::vector<FString> arguments;
+int argc;
+char** argv;
 ```
 additionally, the `InitInfo` struct
 ```cpp
@@ -57,4 +59,4 @@ UIMGUI_COMPONENT_TYPE_WINDOW
 ``` 
 are closely tied with the `Instance`. Comments for all of those classes are provided in the code
 
-For more information on the InitInfo, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info), for more information on component types, go [here]()
+For more information on the InitInfo, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info), for more information on component types, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
