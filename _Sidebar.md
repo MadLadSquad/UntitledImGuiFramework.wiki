@@ -18,6 +18,7 @@
     - Text Utils
     - Markdown
     - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
+    - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
     - OS
       - Native bar interactions
       - Notifications
