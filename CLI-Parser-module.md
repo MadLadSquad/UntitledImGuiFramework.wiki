@@ -3,7 +3,7 @@ The CLI parser module, provides a CLI parser using the [UntitledCLIParser](https
 ## Enabling the module
 To enable the module, you can either hardcode the `USE_CLI_PARSER_MODULE` option in your `CMakeLists.txt` file by finding the following line:
 ```cmake
-option(USE_CLI_PARSER_MODULE "Use the plotting module" OFF)
+option(USE_CLI_PARSER_MODULE "Use the CLI Parser module" OFF)
 ```
 and modifying the line to look like this:
 ```cmake
