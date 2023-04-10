@@ -1,4 +1,6 @@
-Before we get into modules, here is a great place to introduce you to the internal even system and event safety. Event safety is documented both on the wiki and in code as comments. If you find a class or function missing such information, please make an issue or submit a pull request.
+Before we get into modules, here is a great place to introduce you to the internal even system and event safety. 
+
+Event safety is documented both on the wiki and in code as comments. If you find a class or function missing such information, please make an issue or submit a pull request.
 
 ## Internal Events
 Currently, we have the following internal events:
