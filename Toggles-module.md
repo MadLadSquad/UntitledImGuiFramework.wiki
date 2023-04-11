@@ -31,6 +31,9 @@ Next, in your source file, include the `Modules.hpp` header:
 #include <Modules/Modules.hpp>
 ```
 
+## Event safety
+The entire module is flagged as event safe at `All initiated`
+
 ## Testing out the module
 In one of your widgets, add the following code to your tick function:
 ```cpp
