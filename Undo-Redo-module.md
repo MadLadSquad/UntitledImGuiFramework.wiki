@@ -30,6 +30,9 @@ Next, in your source file, include the `Modules.hpp` header in your components l
 #include <Modules/Modules.hpp>
 ```
 
+## Event safety
+The entire module is flagged as event safe at `Post-begin`
+
 ## Using the Undo/Redo module
 The module stores data in the `Transaction` data type, as can be seen below:
 ```cpp
