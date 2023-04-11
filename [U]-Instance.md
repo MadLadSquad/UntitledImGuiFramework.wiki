@@ -60,3 +60,8 @@ UIMGUI_COMPONENT_TYPE_WINDOW
 are closely tied with the `Instance`. Comments for all of those classes are provided in the code
 
 For more information on the InitInfo, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info), for more information on component types, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
+
+## Event safety
+The entire module is flagged as event safe at `Any time`, except for the following members of the `Instance`:
+1. `getComponentByIDs()` - `Post-startup`
+1. `onEventConfigureStyle` - `GUI`
