@@ -31,6 +31,9 @@ Next, in your source file, include the `Modules.hpp` header in your components l
 #include <Modules/Modules.hpp>
 ```
 
+## Event safety
+The entire module is flagged as event safe at `post-begin`
+
 ## Using the module
 ### Defining your strings for translation
 First we need to define what strings we want to translate, to do this modify your `Config/Translations/translation-base.yaml` file. It should look like this:
