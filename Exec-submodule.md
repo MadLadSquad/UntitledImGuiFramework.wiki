@@ -17,5 +17,8 @@ enabled-modules:
   uexec: true
 ```
 
+## Event safety
+The entire module is flagged as event safe at `Any time`
+
 ## Using the library
 The library has already been documented on its own GitHub repo's wiki [here](https://github.com/MadLadSquad/UntitledExec/wiki), simply skip the initial installation instructions since they're not relevant
