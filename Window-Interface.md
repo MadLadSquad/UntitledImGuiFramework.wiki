@@ -23,11 +23,14 @@ public:
     static void close() noexcept;
 };
 ```
-as functions are self explanatory in what they do. However we have to make some distinctions
+The functions are self-explanatory in what they do. However, we have to make some distinctions
 
-There are 2 types of functions, ones that modify settings and ones that don't. Generally if the function returns a non-const reference it means that if you change the value and call the `saveSettings` member the value will be updated in the window config file, functions that get saved to settings are:
+There are 2 types of functions, ones that modify settings and ones that don't. Generally, if the function returns a non-constant reference, it means that if you change the value and call the `saveSettings` member the value will be updated in the window config file. Functions that get saved to settings are:
 1. `name()`
 1. `iconLocation()`
 1. `fullscreen()`
 1. `windowSize()`
 1. `setTitle()`
+
+## Event safety
+The entire module is flagged as event safe at `Begin`
