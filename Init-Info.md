@@ -52,3 +52,5 @@ And run your application. We have a hello world message!
 ![image](https://user-images.githubusercontent.com/40400590/201434278-1ea7ae11-0fb6-4707-9993-89f2fe6c128e.png)
 
 
+## Event safety
+The entire module is flagged as event safe at `Any time`
