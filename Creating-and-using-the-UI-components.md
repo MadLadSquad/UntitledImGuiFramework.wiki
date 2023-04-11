@@ -1,8 +1,8 @@
-In this entry we will show you how to create different types of UI components
+In this entry, we will show you how to create different types of UI components
 
 ## Generating your files
 ### A swift introduction to the UVKBuildTool
-The [UVKBuildTool](https://github.com/MadLadSquad/UVKBuildTool) is a custom build tool we built to generate production builds, generate source files and more. The tool binary is located under the `UVKBuildTool/build` directory. Running it with the `--help` argument shows your the different options you have on hand
+The [UVKBuildTool](https://github.com/MadLadSquad/UVKBuildTool) is a custom build tool we built to generate production builds, generate source files and more. The tool binary is located under the `UVKBuildTool/build` directory. Running it with the `--help` argument shows you the different options you have on hand
 ```
     --generate <project path> - Regenerates all required generated files for the given project
     --install <project path> - Generates the project files when installing for the first time
@@ -12,13 +12,13 @@ The following arguments generate source files for UI components:
     --window <name> <project path> - Creates a window widget
     --title-bar <name> <project path> - Creates a titlebar widget
 ```
-As you can see from the comments the first flag `--generate` regenerates the files of a project. This is necessary for applying changes to project file templates but most of the time we don't break the API so you won't use it frequently
+As you can see from the comments, the first flag `--generate` regenerates the files of a project. This is necessary for applying changes to project file templates, but most of the time we don't break the API, so you won't use it frequently
 
 The `--install` command is used to generate project files for first time installation. You shouldn't run this alone, but rather use the `create-project.sh` script to create a project
 
 The `--build` argument builds a given project for production
 
-Finally we have the 3 component commands, when given a name and a path to a project they generate different components:
+Finally, we have the 3 component commands, when given a name and a path to a project they generate different components:
 1. `--inline` for creating inline components
 1. `--window` for creating window components
 1. `--title-bar` for creating title bar components
@@ -35,7 +35,7 @@ Inline components are ones that are drawn directly to the framebuffer just like 
 
 ---
 
-Window components are components that are drawn inside of separate Windows. These windows can be docked, dragged out of the main window and moved by the user to create their own layout. Below is a window in floating mode:
+Window components are components that are drawn inside separate Windows. These windows can be docked, dragged out of the main window and moved by the user to create their own layout. Below is a window in floating mode:
 
 ![image](https://user-images.githubusercontent.com/40400590/201421370-9b80ef0f-fd72-49b0-a06c-d113cd78d426.png)
 
@@ -72,9 +72,9 @@ namespace UntitledTextEditor
     };
 }
 ```
-it contains the essential event functions, the constructor, destructor, `begin`, `end` and `tick` functions. The `begin` function gets called when the application is opened, the `tick` function gets called every frame and takes a float argument that is the current delta time. Finally the `end` event gets called when the application closes.
+it contains the essential event functions, the constructor, destructor, `begin`, `end` and `tick` functions. The `begin` function gets called when the application is opened, the `tick` function gets called every frame and takes a float argument that is the current delta time. Finally, the `end` event gets called when the application closes.
 
-Your initialization code should go into the constructor, your cleanup code should go to the destructor. These 2 functions may be called before the UI and renderer are launched so any logic that depends on any interface in the framework that is operational after the renderer is started should be used only in the `begin`, `end` and `tick` functions. 
+Your initialization code should go into the constructor, your cleanup code should go to the destructor. These 2 functions may be called before the UI and renderer are launched, so any logic that depends on any interface in the framework that is operational after the renderer is started should be used only in the `begin`, `end` and `tick` functions. 
 
 The `tick` function is called every frame, you should use it to render your UI code using dear imgui
 
@@ -119,7 +119,7 @@ Example::hello::~hello()
 
 }
 ```
-In the `tick` function add the following code so that it looks like this:
+In the `tick` function, add the following code so that it looks like this:
 ```cpp
 void Example::hello::tick(float deltaTime)
 {
@@ -130,3 +130,6 @@ void Example::hello::tick(float deltaTime)
 Compile your application and run!
 
 Oh... there is no text here. That's because you haven't initialized the framework with your component. The next wiki entry shows you how to do that!
+
+## Event safety
+The `begin` and `tick` members are flagged as `All instantiated` and `end` is flagged as `Pre-destruct`. The rest are flagged as `Any time`
