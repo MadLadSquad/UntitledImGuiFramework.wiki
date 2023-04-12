@@ -2,7 +2,7 @@ In this entry, we will show you how to create different types of UI components
 
 ## Generating your files
 ### A swift introduction to the UVKBuildTool
-The [UVKBuildTool](https://github.com/MadLadSquad/UVKBuildTool) is a custom build tool we built to generate production builds, generate source files and more. The tool binary is located under the `UVKBuildTool/build` directory. Running it with the `--help` argument shows you the different options you have on hand
+The [UVKBuildTool](https://github.com/MadLadSquad/UVKBuildTool) is a custom build tool we built to generate production builds, source files and more. The tool binary is located under the `UVKBuildTool/build` directory. Running it with the `--help` argument shows you the different options you have on hand:
 ```
     --generate <project path> - Regenerates all required generated files for the given project
     --install <project path> - Generates the project files when installing for the first time
@@ -52,7 +52,7 @@ Here is a window that is rendered outside the main window:
 Finally, title bar components are components that render the main title bar which can be seen at the top of the window in the window component examples
 
 ## Working with UI components
-After you have generated your components with the `UVKBuildTool` you can now start using them. The header file of a component looks like this:
+After you have generated your components with the `UVKBuildTool`, you can now start using them. The header file of a component looks like this:
 ```cpp
 #pragma once
 #include <Framework.hpp>
@@ -72,11 +72,16 @@ namespace UntitledTextEditor
     };
 }
 ```
-it contains the essential event functions, the constructor, destructor, `begin`, `end` and `tick` functions. The `begin` function gets called when the application is opened, the `tick` function gets called every frame and takes a float argument that is the current delta time. Finally, the `end` event gets called when the application closes.
+It contains the essential event functions: the constructor, destructor, `begin`, `end` and `tick` functions. Here is information on them:
+1. `begin` - gets called when the application is opened
+1. `tick` - gets called every frame and takes the `float deltaTime` parameter that is equal to the current delta time
+1. `end` - gets called when the application closes or the widget is destroyed
+1. The constructor - Should contain variable initialization code(event safety is unknown and depends on how you wrote your application)
+1. The destructor - Should contain cleanup code
 
-Your initialization code should go into the constructor, your cleanup code should go to the destructor. These 2 functions may be called before the UI and renderer are launched, so any logic that depends on any interface in the framework that is operational after the renderer is started should be used only in the `begin`, `end` and `tick` functions. 
+Keep [event safety](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety) in mind and preferably call most framework dependent code in the `begin`, `end` or `tick` functions
 
-The `tick` function is called every frame, you should use it to render your UI code using dear imgui
+Since the `tick` function gets called every frame, you should use it to render dear imgui code.
 
 ## Writing a Hello World application
 First generate an inline class:
