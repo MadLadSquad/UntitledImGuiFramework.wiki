@@ -43,7 +43,7 @@
   - Production export and deployment
 - Developer and contributor resources
   - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
-  - Important internal classes
+  - [Important internal classes](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes)
   - [Main.cpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Main.cpp)
   - [BuildDef.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-build-def-file)
 - Misc
