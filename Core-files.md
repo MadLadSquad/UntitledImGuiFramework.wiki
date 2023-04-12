@@ -32,10 +32,10 @@ The `Core` directory contains the following files:
 The `Modules` folder contains the modules + `Modules.hpp` which includes all modules. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
 
 ### Modules/Manager
-The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system), [Internal Documentation]()
+The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system), [Internal Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#modulesmanagermodulesmanager)
 
 ## Renderer
-The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct. [Documentation]()
+The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererrenderer)
 
 ### Renderer/ImGui/ImGui
 This class defines internal code that sets up dear imgui. [Documentation]()
