@@ -1,18 +1,18 @@
-The locale module provides tools for implementing [i18n and m17n](https://en.wikipedia.org/wiki/Internationalization_and_localization) features.
+The i18n module provides tools for implementing [i18n and m17n](https://en.wikipedia.org/wiki/Internationalization_and_localization) features.
 
-## Enabling the localization module
-To enable the localization module, you can either hard-code the `USE_LOCALE_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+## Enabling the i18n module
+To enable the i18n module, you can either hard-code the `USE_I18N_MODULE` option in your `CMakeLists.txt` file by finding the following line:
 ```cmake
-option(USE_LOCALE_MODULE "Use the locale module" OFF)
+option(USE_I18N_MODULE "Use the i18n module" OFF)
 ```
-and modifying the line to look like this
+and modifying the line to look like this:
 ```cmake
-option(USE_LOCALE_MODULE "Use the locale module" ON)
+option(USE_I18N_MODULE "Use the i18n module" ON)
 ```
 
 Alternatively, you can also generate your project files using CMake options by running the following CMake command:
 ```sh
-cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_LOCALE_MODULE=ON
+cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_I18N_MODULE=ON
 ```
 
 Finally, update your `uvproj.yaml` so that the `locale` key under `enabled-modules` is set to true like this:
@@ -21,7 +21,7 @@ name: "MyProject"
 version: "1.0.0.0"
 engine-version: "1.0.0.0"
 enabled-modules:
-  locale: true
+  i18n: true
 ```
 
 ---
@@ -53,12 +53,12 @@ strings:
   - string: "The quick brown fox jumps over the lazy dog"
     translation: "Бързата кафява лисица прескача над мързеливото куче"
 ```
-where every translation is an element of the `strings` array and starts with the `key` being the original string in the translation base, and the value being the new key. If a string from the translation base does not exist, the module automatically uses base string.
+Where every translation is an element of the `strings` array and starts with the `key` being the original string in the translation base, and the value being the new key. If a string from the translation base does not exist, the module automatically uses the base string.
 
 ### Interacting with the module interface
-The localization module is under the `Locale` class. It looks like this:
+The i18n module is under the `I18N` class. It looks like this:
 ```cpp
-class Locale
+class I18N
 {
     static constexpr const char* getLocaleName(LocaleTypes types, bool bShort = true) noexcept;
     static LocaleTypes getLocaleID(const FString& str) noexcept;
@@ -81,7 +81,7 @@ The `getCurrentLayout` function returns a reference to the currently selected tr
 To get localized strings, simply call the `getLocaleString` function. There are 2 definitions, both return a constant reference to a string and both receive an initial string. The first defaults to the current layout, while in the second you can also provide an override locale.
 
 #### Additional locale operations
-This interface is only used for dealing with translations of your application, however the C++ standard library provides a lot of utility functions and classes under the `locale` library. When you enable the locale module, we already include it for you. Check out the reference [here](https://en.cppreference.com/w/cpp/locale).
+This interface is only used for dealing with translations of your application, however the C++ standard library provides a lot of utility functions and classes under the `locale` library. When you enable the i18n module, we already include it for you. Check out the reference [here](https://en.cppreference.com/w/cpp/locale).
 
 ## Converting between layout schemes and definitions
 Coming soon!
