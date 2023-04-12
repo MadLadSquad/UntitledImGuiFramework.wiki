@@ -72,3 +72,32 @@ typedef std::string FString;
 typedef const char* String;
 ```
 and also calls `using namespace UVKLog;` to remove the `UVKLog` namespace when logging
+
+## Modules/Manager/ModulesManager
+This file defines the internal `ModulesManager` class, the `Modules` interface and the `ModuleSettings` struct.
+
+The `ModulesManager` class manages module settings, which module is enabled at runtime and at compile time and managing the modules' lifetime.
+
+It looks like this:
+```cpp
+class ModulesManager
+{
+private:
+    ModuleSettings settings;
+#ifdef UIMGUI_LOCALE_MODULE_ENABLED
+    LocaleManager localeManager{};
+#endif
+
+#ifdef UIMGUI_UNDO_MODULE_ENABLED
+    StateTracker stateTracker{};
+#endif
+
+    void init();
+    void initModules();
+    void save() const noexcept;
+};
+```
+Reference:
+1. `init` - Loads module settings
+1. `initModules` - Initializes modules with the settings
+1. `save` - saves settings to `Modules.yaml`
