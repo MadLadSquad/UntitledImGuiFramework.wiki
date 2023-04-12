@@ -4,6 +4,6 @@ The `Generated/BuildDef.hpp` file is a temporary file where you can define custo
 #undef PRODUCTION
 #undef DEVELOPMENT
 ```
-The first definition is `PRODUCTION` if defined the project will be compiled as it should for production, this should only be enabled when using the production export scripts
+The first definition is `PRODUCTION`. If defined, the project will be compiled for production. This should only be enabled when using the production export scripts.
 
-The second definition if `DEVELOPMENT` if defined, it enables a bunch of code that can be useful for internal framework debugging purposes by framework developers
+The second definition is `DEVELOPMENT`. If defined, it enables a bunch of code that can be useful for internal framework debugging purposes by framework developers.
