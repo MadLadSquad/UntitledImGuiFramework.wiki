@@ -1,0 +1,80 @@
+While dear imgui provides a lot of features, we decided to add some additional features on top of it to improve the development experience.
+
+## Texture class
+The `Texture` class is an abstraction that allows easy loading of textures in the graphics API. It looks like this:
+```cpp
+class UIMGUI_PUBLIC_API Texture
+{
+public:
+    /**
+     * @brief Saves the name of a file for the texture to load
+     * @param file - The name of the image file to be loaded
+     * @note Event Safety - Any time
+     */
+    Texture(String file) noexcept;
+    
+    /**
+     * @brief Equivalent to calling the constructor
+     */
+    void init(String file) noexcept;
+
+    // Loads the image for regular OpenGL/Vulkan usage.
+    void load() noexcept;
+    // Loads the image for dear imgui OpenGL/Vulkan usage
+    void loadImGui() noexcept;
+
+    // Returns the image buffer
+    [[nodiscard]] const uint32_t& get() const noexcept;
+
+    // Use the regular OpenGL/Vulkan image
+    void use() const noexcept;
+
+    // Returns the size of the image
+    [[nodiscard]] const FVector2& size() const noexcept;
+
+    // Cleans up the image data
+    void clear() noexcept;
+
+    // Same as calling clear
+    ~Texture() noexcept;
+};
+```
+to use the `Texture` class to load images into dear imgui simply initialize the class like this:
+```cpp
+Texture texture;
+texture.init("image.png");
+```
+or simply like this:
+```cpp
+Texture texture("image.png");
+```
+This will only set the image file location.
+
+Next, to load the image call `loadImGui` when loading for rendering in dear imgui, or `load` when loading for rendering in an OpenGL or Vulkan context.
+
+When loading for an OpenGL or Vulkan context, the `use` function can be used to apply the texture.
+
+Finally, when destroying the image, call the `clear` function or the destructor.
+
+To get the size of the image as a `FVector2` call `size`, to get the image ID, call `get`.
+
+### Event safety
+The following functions are flagged as `Any time`:
+1. Constructors
+1. `init`
+1. `get`
+1. `size`
+
+The following are flagged as `All initiated`:
+1. `use`
+1. `clear`
+1. Destructor
+
+The following are flagged as `Post-begin`:
+1. `load`
+1. `loadImGui`
+
+## Overrides for functions with `bool* p_open`
+Since UI components have a state enum, we can use it to enable/disable rendering of components. Because it's an enum, however, we cannot pass it directly as `p_open` since dear imgui requires `p_open` to be a `bool*`.
+
+To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/backends/everything/custom_funcs.hpp).
