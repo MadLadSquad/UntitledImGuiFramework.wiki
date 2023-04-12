@@ -9,6 +9,7 @@
     - [Windows](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
     - [Input](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
     - [Renderer](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer)
+    - [Utility](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Utility-interface)
   - [Internal Event safety](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety)
   - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
     - [Locale](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Localization-Module)
