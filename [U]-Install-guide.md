@@ -15,7 +15,7 @@
 - A GPU that supports Vulkan 1.2
 
 #### Ubuntu and other binary distros
-On Ubuntu and maybe countless other binary distros you are going to need some additional packages. For Ubuntu listed below
+On Ubuntu and maybe countless other binary distros, you are going to need some additional packages. For Ubuntu listed below:
 ```sh
 sudo apt-get install x11-xserver-utils libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev gcc make g++ libxmu-dev libxi-dev libgl-dev libglu1-mesa-dev libvulkan1 mesa-vulkan-drivers vulkan-utils libvulkan-dev libasound2-dev libflac-dev libogg-dev libtool libvorbis-dev libopus-dev libsndfile1-dev libglew-dev libssl-dev
 ```
@@ -38,17 +38,17 @@ After the install script is finished you can now create your project. To create 
 
 ## Troubleshooting
 ### Cleaning up your environment when the installation fails
-Builds fail sometimes and while it's important to report build problems to us here, it's also important to know how to rebuild once the problem is resolved. The issue is, without proper cleanup you can't rerun the `./install.sh` script. Below are some things you can do:
+Builds fail sometimes and while it's important to report build problems to us here, it's also important to know how to rebuild once the problem is resolved. The issue is, without proper cleanup, you can't rerun the `./install.sh` script. Below are some things you can do:
 1. Delete the `build` folders under the `UVKBuildTool` folder
 1. Delete the `Projects` folder
 1. Go back to the framework directory
 1. Rerun `install.sh`
 
 ### Visual Studio: Command Line error /02 and /RTC1 options are incompatible
-This is a very common generation error, to fix it right click on the `UntitledImGuiFramework` project in the `Solution Explorer` and click the `Properties` button. 
+This is a very common generation error. To fix it, right-click on the `UntitledImGuiFramework` project in the `Solution Explorer` then click the `Properties` button. 
 
-Next navigate to the `C/C++` section, expand the list and click on the `Code Generation`. Inside the list view you should see a setting called `Basic Runtime Checks`, which you need to set to `Default`
+Next, navigate to the `C/C++` section, expand the list and click on `Code Generation`. Inside the list view, you should see a setting called `Basic Runtime Checks`, which you need to set to `Default`
 ![image](https://user-images.githubusercontent.com/40400590/169692438-93c1015e-53f8-4a3e-8e87-4a9fc568df56.png)
 
 ### Other errors
-Don't see your error here? Please create an issue to [the github issue tracker](https://github.com/MadLadSquad/UntitledImGuiFramework/issues) and send us your build log with your system instructions. This way, we can resolve your problem and if needed document it here if needed. Thanks for using the UntitledImGuiFramework :grinning: 
+Don't see your error here? Please create an issue to [the GitHub issue tracker](https://github.com/MadLadSquad/UntitledImGuiFramework/issues) and send us your build log with your system information. This way, we can resolve your problem, and if needed, document it here if needed. Thanks for using the UntitledImGuiFramework :grinning: 
