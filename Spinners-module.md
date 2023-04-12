@@ -5,11 +5,11 @@ The [imspinner](https://github.com/dalerank/imspinner) library, provides spinner
 ## Enabling the module
 To enable the spinners module, you can either hard-code the `USE_SPINNER_MODULE` option in your `CMakeLists.txt` file by finding the following line: 
 ```cmake
-option(USE_SPINNER_MODULE "Use the plotting module" OFF)
+option(USE_SPINNER_MODULE "Use the spinner module" OFF)
 ```
-and modifying the line to look like this
+and modifying the line to look like this:
 ```cmake
-option(USE_SPINNER_MODULE "Use the plotting module" ON)
+option(USE_SPINNER_MODULE "Use the spinner module" ON)
 ```
 Alternatively, you can also enable it through the CMake CLI:
 ```cmake
@@ -32,14 +32,14 @@ Next, in your source file, include the `Modules.hpp` like this:
 ```
 
 ## Event safety
-The entire module is flagged as event safe at `All initiated`
+The entire module is flagged as event safe at `All initiated`.
 
 ## Testing out the module
 In one of your widgets, add the following code to your tick function:
 ```cpp
 ImSpinner::demoSpinners()
 ```
-This will display all the available spinners, like the image at the start of the page
+This will display all the available spinners, like the image at the start of the page.
 
 ## Learning the module
-To learn more about this third party library, check out the [imspinner github repository](https://github.com/dalerank/imspinner)
+To learn more about this third party library, check out the [imspinner GitHub repository](https://github.com/dalerank/imspinner).
