@@ -1,4 +1,4 @@
-In this entry, we will show you how to create different types of UI components
+In this entry, we will show you how to create different types of UI components.
 
 ## Generating your files
 ### A swift introduction to the UVKBuildTool
@@ -12,11 +12,11 @@ The following arguments generate source files for UI components:
     --window <name> <project path> - Creates a window widget
     --title-bar <name> <project path> - Creates a titlebar widget
 ```
-As you can see from the comments, the first flag `--generate` regenerates the files of a project. This is necessary for applying changes to project file templates, but most of the time we don't break the API, so you won't use it frequently
+As you can see from the comments, the first flag `--generate` regenerates the files of a project. This is necessary for applying changes to project file templates, but most of the time we don't break the API, so you won't use it frequently.
 
-The `--install` command is used to generate project files for first time installation. You shouldn't run this alone, but rather use the `create-project.sh` script to create a project
+The `--install` command is used to generate project files for first time installation. You shouldn't run this alone, but rather use the `create-project.sh` script to create a project.
 
-The `--build` argument builds a given project for production
+The `--build` argument builds a given project for production.
 
 Finally, we have the 3 component commands, when given a name and a path to a project they generate different components:
 1. `--inline` for creating inline components
@@ -24,12 +24,12 @@ Finally, we have the 3 component commands, when given a name and a path to a pro
 1. `--title-bar` for creating title bar components
 
 ### Component types
-There are 3 component types
+There are 3 component types:
 1. `--inline`
 1. `--window`
 1. `--title-bar`
 
-Inline components are ones that are drawn directly to the framebuffer just like how standard applications render UI. Here is an application that uses inline components
+Inline components are ones that are drawn directly to the framebuffer just like how standard applications render UI. Here is an application that uses inline components:
 
 ![image](https://user-images.githubusercontent.com/40400590/201420109-913dcdc1-c28c-42f9-abc1-d68db823ebb1.png)
 
@@ -49,7 +49,7 @@ Here is a window that is rendered outside the main window:
 
 ---
 
-Finally, title bar components are components that render the main title bar which can be seen at the top of the window in the window component examples
+Finally, title bar components are components that render the main title bar, which can be seen at the top of the window in the window component examples.
 
 ## Working with UI components
 After you have generated your components with the `UVKBuildTool`, you can now start using them. The header file of a component looks like this:
@@ -79,7 +79,7 @@ It contains the essential event functions: the constructor, destructor, `begin`,
 1. The constructor - Should contain variable initialization code(event safety is unknown and depends on how you wrote your application)
 1. The destructor - Should contain cleanup code
 
-Keep [event safety](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety) in mind and preferably call most framework dependent code in the `begin`, `end` or `tick` functions
+Keep [event safety](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety) in mind and preferably call most framework dependent code in the `begin`, `end` or `tick` functions.
 
 Since the `tick` function gets called every frame, you should use it to render dear imgui code.
 
@@ -137,4 +137,4 @@ Compile your application and run!
 Oh... there is no text here. That's because you haven't initialized the framework with your component. The next wiki entry shows you how to do that!
 
 ## Event safety
-The `begin` and `tick` members are flagged as `All instantiated` and `end` is flagged as `Pre-destruct`. The rest are flagged as `Any time`
+The `begin` and `tick` members are flagged as `All instantiated` and `end` is flagged as `Pre-destruct`. The rest are flagged as `Any time`.
