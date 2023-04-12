@@ -1,4 +1,4 @@
-In this page, we will list and explain what each of these core files does:
+In this page, we will list and explain what each of these core files does.
 
 ## Core/Components
 The `Components` directory has the following files:
@@ -29,16 +29,16 @@ The `Core` directory contains the following files:
 1. `Utilities` - The Utilities interface is defined here
 
 ## Modules/
-The `Modules` folder contains the modules + `Modules.hpp` which includes all modules
+The `Modules` folder contains the modules + `Modules.hpp` which includes all modules.
 
 ### Modules/Manager
 The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes.
 
 ## Renderer
-The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct
+The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct.
 
 ### Renderer/ImGui/ImGui
-This class defines internal code that sets up dear imgui
+This class defines internal code that sets up dear imgui.
 
 ### Renderer/Utils
 The `Utils` folder contains the following files:
@@ -46,4 +46,4 @@ The `Utils` folder contains the following files:
 1. `Window` - The internal Window class
 
 ## Framework.hpp
-Includes header files that are going to be used by all files generated under the `Source` directory
+Includes header files that are going to be used by all files generated under the `Source` directory.
