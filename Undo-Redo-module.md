@@ -1,7 +1,7 @@
-The undo/redo module provides support for undo/redo operations
+The undo/redo module provides support for undo/redo operations.
 
 ## Enabling the module
-To enable the plotting module, you can either hardcode the `USE_UNDO_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+To enable the plotting module, you can either hard-code the `USE_UNDO_MODULE` option in your `CMakeLists.txt` file by finding the following line:
 ```cmake
 option(USE_UNDO_MODULE "Use the undo module" OFF)
 ```
@@ -9,7 +9,6 @@ and modifying the line to look like this
 ```cmake
 option(USE_UNDO_MODULE "Use the undo module" ON)
 ```
-
 Alternatively, you can also generate your project files using CMake options by running the following CMake command:
 ```sh
 cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_UNDO_MODULE=ON
@@ -31,7 +30,7 @@ Next, in your source file, include the `Modules.hpp` header in your components l
 ```
 
 ## Event safety
-The entire module is flagged as event safe at `Post-begin`
+The entire module is flagged as event safe at `Post-begin`.
 
 ## Using the Undo/Redo module
 The module stores data in the `Transaction` data type, as can be seen below:
@@ -43,7 +42,7 @@ struct UIMGUI_PUBLIC_API Transaction
     TransactionPayload payload;
 };
 ```
-The 2 functions are the events to be called on undo and redo respectively
+The 2 functions are the events to be called on undo and redo, respectively.
 
 The `payload` member is of type `TransactionPayload` which is a simple struct storing a `void*` for a buffer and its size like this:
 ```cpp
@@ -53,7 +52,7 @@ struct UIMGUI_PUBLIC_API TransactionPayload
     size_t size;
 };
 ```
-So to push a transaction create a transaction, initialize the events and the payload and push it as an argument to the `push` function like this
+So to push a transaction create a transaction, initialize the events and the payload and push it as an argument to the `push` function like this:
 ```cpp
 Transaction transaction = 
 {
@@ -68,13 +67,13 @@ Transaction transaction =
 
 UImGui::StateTracker::push(transaction);
 ```
-and now you have added an action that can be undone. 
+And now you have added an action that can be undone. 
 
 ---
 
-To undo or redo an action, simply call the `undo` or `redo` member functions of the `StateTracker` class like this
+To undo or redo an action, simply call the `undo` or `redo` member functions of the `StateTracker` class like this:
 ```cpp
 UImGui::StateTracker::undo();
 UImGui::StateTracker::redo();
 ```
-and you should get the appropriate output logged to the console
+and you should get the appropriate output logged to the console.
