@@ -5,11 +5,11 @@ The [imgui_toggle](https://github.com/cmdwtf/imgui_toggle) library, adds toggle 
 ## Enabling the module
 To enable the toggles module, you can either hardcode the `USE_TOGGLES_MODULE` option in your `CMakeLists.txt` file by finding the following line:
 ```cmake
-option(USE_TOGGLES_MODULE "Use the plotting module" OFF)
+option(USE_TOGGLES_MODULE "Use the toggles module" OFF)
 ```
 and modifying the line to look like this:
 ```cmake
-option(USE_TOGGLES_MODULE "Use the plotting module" ON)
+option(USE_TOGGLES_MODULE "Use the toggles module" ON)
 ```
 Alternatively, you can also generate through the CMake CLI:
 ```
@@ -32,7 +32,7 @@ Next, in your source file, include the `Modules.hpp` header:
 ```
 
 ## Event safety
-The entire module is flagged as event safe at `All initiated`
+The entire module is flagged as event safe at `All initiated`.
 
 ## Testing out the module
 In one of your widgets, add the following code to your tick function:
