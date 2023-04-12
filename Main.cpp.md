@@ -10,6 +10,9 @@ int main(int argc, char** argv)
 {
     UIMGUI_START(true);
     PRJNAME::Instance instance{};
+    instance.argc = argc;
+    instance.argv = argv;
+
     instance.arguments.resize(argc);
     for (int i = 0; i < argc; i++)
         instance.arguments[i] = argv[i];
@@ -20,4 +23,4 @@ int main(int argc, char** argv)
     renderer.stop();
 }
 ```
-First it calls the startup macro, then intitializes the instance, fills it up with the CLI arguments, sets the instance to the global class then starts the renderer
+First it calls the startup macro, then initializes the instance, fills it up with the CLI arguments, sets the instance to the global class then starts the renderer.
