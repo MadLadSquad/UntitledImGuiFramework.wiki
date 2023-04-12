@@ -38,7 +38,7 @@ The `Manager` folder contains the `Modules` interface and the `ModulesManager` i
 The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererrenderer)
 
 ### Renderer/ImGui/ImGui
-This class defines internal code that sets up dear imgui. [Documentation]()
+This class defines internal code that sets up dear imgui. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
 
 ### Renderer/Utils
 The `Utils` folder contains the following files:
