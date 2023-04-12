@@ -1,7 +1,7 @@
-The CLI parser module, provides a CLI parser using the [UntitledCLIParser](https://github.com/MadLadSquad/UntitledCLIParser) library
+The CLI parser module, provides a CLI parser using the [UntitledCLIParser](https://github.com/MadLadSquad/UntitledCLIParser) library.
 
 ## Enabling the module
-To enable the module, you can either hardcode the `USE_CLI_PARSER_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+To enable the module, you can either hard-code the `USE_CLI_PARSER_MODULE` option in your `CMakeLists.txt` file by finding the following line:
 ```cmake
 option(USE_CLI_PARSER_MODULE "Use the CLI Parser module" OFF)
 ```
@@ -30,7 +30,7 @@ Next, in your source file, include the `Modules.hpp` header:
 ```
 
 ## Event safety
-The entire module is flagged as event safe at `Any time`, it is recommended that you use the module during the `Startup` event
+The entire module is flagged as event safe at `Any time`. It is recommended that you use the module during the `Startup` event.
 
 ## Using the module
-For documentation, head to the [project's GitHub repository](https://github.com/MadLadSquad/UntitledCLIParser). Remember that CLI arguments are stored as `argv` and `argc` in the `Instance`(this is easier to use than the `std::vector<FString> arguments` member that is also provided)
+For documentation, head to the [project's GitHub repository](https://github.com/MadLadSquad/UntitledCLIParser). Remember that CLI arguments are stored as `argv` and `argc` in the `Instance`(this is easier to use than the `std::vector<FString> arguments` member that is also provided).
