@@ -59,7 +59,7 @@ UIMGUI_COMPONENT_TYPE_WINDOW
 ``` 
 The `InitInfo` struct and `ComponentType` enum are closely tied with the `Instance`. Comments for all of those classes are provided in the code.
 
-For more information on the InitInfo, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info), for more information on component types, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
+For more information on the InitInfo, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info), for more information on component types, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components).
 
 ## Event safety
 The entire module is flagged as event safe at `Any time`, except for the following members of the `Instance`:
