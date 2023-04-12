@@ -2,48 +2,48 @@ In this page, we will list and explain what each of these core files does.
 
 ## Core/Components
 The `Components` directory has the following files:
-1. `InlineComponent` - Defines the abstract class for inline components
-1. `WindowComponent` - Defines the abstract class for window components
-1. `TitlebarComponent` - Defines the abstract class for titlebar components
-1. `Instance` - Defines the base `Instance` class
+1. `InlineComponent` - Defines the abstract class for inline components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
+1. `WindowComponent` - Defines the abstract class for window components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
+1. `TitlebarComponent` - Defines the abstract class for titlebar components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
+1. `Instance` - Defines the base `Instance` class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
 
 ## Core/Events
 The `Events` directory contains the following files:
-1. `Input` - Defines the Input interface
-1. `Keys` - Defines key code constants for every key on a standard QWERTY keyboard
+1. `Input` - Defines the Input interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
+1. `Keys` - Defines key code constants for every key on a standard QWERTY keyboard. [Documentation]()
 
 ## Core/Interfaces
 The `Interfaces` directory contains the following files:
-1. `RendererInterface` - Defines the `Renderer` interface
-1. `WindowInterface` - Defines the `Window`
+1. `RendererInterface` - Defines the `Renderer` interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer)
+1. `WindowInterface` - Defines the `Window`. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
 
 ## Core/Threads
-The `Threads` directory contains the code behind logic threads
+The `Threads` directory contains the code behind logic threads. [Documentation]()
 
 ## Core/
 The `Core` directory contains the following files:
 1. `Core.hpp` - A bunch of header files that are widely used internally
-1. `Defines.hpp` - Defines and constants that are used internally
-1. `Global` - Defines the global internal variable
-1. `Types.hpp` - Contains many type definitions and aliases
-1. `Utilities` - The Utilities interface is defined here
+1. `Defines.hpp` - Defines and constants that are used internally. [Documentation]()
+1. `Global` - Defines the global internal variable. [Documentation]()
+1. `Types.hpp` - Contains many type definitions and aliases. [Documentation]()
+1. `Utilities` - The Utilities interface is defined here. [Documentation]()
 
 ## Modules/
-The `Modules` folder contains the modules + `Modules.hpp` which includes all modules.
+The `Modules` folder contains the modules + `Modules.hpp` which includes all modules. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
 
 ### Modules/Manager
-The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes.
+The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system), [Internal Documentation]()
 
 ## Renderer
-The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct.
+The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct. [Documentation]()
 
 ### Renderer/ImGui/ImGui
-This class defines internal code that sets up dear imgui.
+This class defines internal code that sets up dear imgui. [Documentation]()
 
 ### Renderer/Utils
 The `Utils` folder contains the following files:
-1. `Texture` - The texture class used to load images
-1. `Window` - The internal Window class
+1. `Texture` - The texture class used to load images. [Documentation]()
+1. `Window` - The internal Window class. [Documentation]()
 
 ## Framework.hpp
 Includes header files that are going to be used by all files generated under the `Source` directory.
