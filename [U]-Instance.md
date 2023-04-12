@@ -1,9 +1,9 @@
-The Instance is the class that handles most of the operation of your application, as it is responsible for setting up important settings and the UI events.
+The Instance is the class that handles most of the operation of your application, as it is responsible for setting up core settings and UI events.
 
-The instance persists through the whole runtime of the application and is used to instantiate UI components and global data
+The instance persists through the whole runtime of the application and is used to instantiate UI components and global data.
 
 ## Symbols that belong to the instance
-As said before, the `Instance` is a class, it contains the following member functions and variables
+As said before, the `Instance` is a class. It contains the following member functions and variables:
 ```cpp
 Instance() noexcept;
 
@@ -42,7 +42,7 @@ std::vector<FString> arguments;
 int argc;
 char** argv;
 ```
-additionally, the `InitInfo` struct
+Additionally, the `InitInfo` struct looks like this:
 ```cpp
 std::vector<InlineComponent*> inlineComponents; // list of inline components
 std::vector<TitlebarComponent*> titlebarComponents; // list of titlebar components
@@ -51,13 +51,13 @@ std::vector<WindowComponent*> windowComponents; // list of window components
 // Provide a global data struct to be shared with all components
 void* globalData = nullptr;
 ```
-and the `ComponentType` enum
+Finally, the `ComponentType` enum looks like this:
 ```cpp
 UIMGUI_COMPONENT_TYPE_INLINE,
 UIMGUI_COMPONENT_TYPE_TITLEBAR,
 UIMGUI_COMPONENT_TYPE_WINDOW
 ``` 
-are closely tied with the `Instance`. Comments for all of those classes are provided in the code
+The `InitInfo` struct and `ComponentType` enum are closely tied with the `Instance`. Comments for all of those classes are provided in the code.
 
 For more information on the InitInfo, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info), for more information on component types, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
 
