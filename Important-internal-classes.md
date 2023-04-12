@@ -129,3 +129,21 @@ Reference:
 1. `loadConfig` - Loads the renderer config file, `Renderer.yaml`
 1. `saveConfig` - Saves the renderer data stored in the `data` field to `Renderer.yaml`
 
+## Renderer/ImGui/ImGui
+The `GUIRenderer` class contains internal functions that set up dear imgui through the different stages of the render loop. It looks like this:
+```cpp
+class GUIRenderer
+{
+public:
+    static void init(GLFWwindow* glfwwindow, const std::string& ini);
+    static void beginUI(float deltaTime);
+    static void beginFrame();
+    static void shutdown();
+};
+```
+Reference:
+1. `init` - Creates an imgui context, sets up themes and style, calls the `begin` events of the components and the instance
+1. `beginUI` - Called at the beginning of every render loop iteration
+1. `beginFrame` - Starts a new imgui frame
+1. `shutdown` - Cleans up imgui resources
+
