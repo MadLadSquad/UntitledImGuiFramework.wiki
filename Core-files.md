@@ -10,7 +10,7 @@ The `Components` directory has the following files:
 ## Core/Events
 The `Events` directory contains the following files:
 1. `Input` - Defines the Input interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
-1. `Keys` - Defines key code constants for every key on a standard QWERTY keyboard. [Documentation]()
+1. `Keys` - Defines key code constants for every key on a standard QWERTY keyboard.
 
 ## Core/Interfaces
 The `Interfaces` directory contains the following files:
@@ -18,7 +18,7 @@ The `Interfaces` directory contains the following files:
 1. `WindowInterface` - Defines the `Window`. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
 
 ## Core/Threads
-The `Threads` directory contains the code behind logic threads. [Documentation]()
+The `Threads` directory contains the code behind logic threads.
 
 ## Core/
 The `Core` directory contains the following files:
