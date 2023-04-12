@@ -42,7 +42,7 @@ This class defines internal code that sets up dear imgui. [Documentation]()
 
 ### Renderer/Utils
 The `Utils` folder contains the following files:
-1. `Texture` - The texture class used to load images. [Documentation]()
+1. `Texture` - The texture class used to load images. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Additional-ImGui-features#texture-class)
 1. `Window` - The internal Window class. [Documentation]()
 
 ## Framework.hpp
