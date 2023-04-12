@@ -1,11 +1,11 @@
-In this page, we will detail the cross-platform exec module provided by our own [UntitledExec](https://github.com/MadLadSquad/UntitledExec) library
+In this page, we will detail the cross-platform exec module provided by our own [UntitledExec](https://github.com/MadLadSquad/UntitledExec) library.
 
 ## Enabling in the build system
 To enable it, simply change the source code of the `CMakeLists.txt` file to this:
 ```cmake
 option(ENABLE_UEXEC "Compile in the UntitledExec library for a cross-platform method of launching applications" ON)
 ```
-otherwise, simply add the following command line `-DENABLE_UEXEC=ON` and don't forget to also enable the OS module
+Otherwise, simply add the following argument through the `cmake` CLI: `-DENABLE_UEXEC=ON` and don't forget to also enable the OS module!
 
 Finally, update your `uvproj.yaml` so that the `uexec` key under `enabled-modules` is set to true like this:
 ```yaml
@@ -18,7 +18,7 @@ enabled-modules:
 ```
 
 ## Event safety
-The entire module is flagged as event safe at `Any time`
+The entire module is flagged as event safe at `Any time`.
 
 ## Using the library
-The library has already been documented on its own GitHub repo's wiki [here](https://github.com/MadLadSquad/UntitledExec/wiki), simply skip the initial installation instructions since they're not relevant
+The library has already been documented on its own GitHub repo's wiki [here](https://github.com/MadLadSquad/UntitledExec/wiki), simply skip the initial installation instructions since they're not relevant.
