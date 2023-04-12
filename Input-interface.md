@@ -25,14 +25,14 @@ The following functions can be used to track mouse movements:
 These functions return 2D vectors, where X is left/right and Y is up/down/forward/backward.
 
 ### Keyboard
-The following functions can be used to track keyboard + some mouse key events
+The following functions can be used to track keyboard + some mouse key events:
 1. `getKey`
 1. `getAction`
 1. `getActions`
 
 The `getKey` function takes a key code for which to return an event type. Key codes can be found under the `Keys` namespace and represent the keys on a standard full width QWERTY keyboard, custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
 
-The function returns an integer, which you can check to find what the event type for the current key is. There are currently 3 events
+The function returns an integer, which you can check to find what the event type for the current key is. There are currently 3 events:
 1. `KeyReleased`
 1. `KeyPressed`
 1. `KeyRepeat`
