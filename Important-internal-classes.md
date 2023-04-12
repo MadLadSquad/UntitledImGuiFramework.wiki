@@ -101,3 +101,31 @@ Reference:
 1. `init` - Loads module settings
 1. `initModules` - Initializes modules with the settings
 1. `save` - saves settings to `Modules.yaml`
+
+## Renderer/Renderer
+The internal `Renderer` class looks like this:
+```cpp
+class UIMGUI_PUBLIC_API RendererInternal
+{
+public:
+    void start() noexcept;
+    void stop() noexcept;
+private:
+    FString vendorString;
+    FString apiVersion;
+    FString driverVersion;
+    FString gpuName;
+
+    void loadConfig();
+    void saveConfig() const noexcept;
+
+    RendererData data{};
+};
+```
+Reference:
+1. `start` - Initializes and starts the renderer
+1. `stop` - Destroys the renderer and deallocates all renderer data
+1. The 4 strings - GPU information that can be fetched using the renderer interface
+1. `loadConfig` - Loads the renderer config file, `Renderer.yaml`
+1. `saveConfig` - Saves the renderer data stored in the `data` field to `Renderer.yaml`
+
