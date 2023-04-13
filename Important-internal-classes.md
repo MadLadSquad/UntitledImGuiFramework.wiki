@@ -4,7 +4,7 @@ Here, we will document important internal classes.
 The `Defines.hpp` header contains the following definitions:
 1. Defines `__declspec(dllimport)`/`__declspec(dllexport)` when compiling for Windows
 1. Defines the `std_filesystem` macro, to make working with older compilers that support `std::filesystem` as part of `std::experimental::filesystem` possible
-1. Defines the `IMGUI_START` macro that is called as the first thing in the entry point
+1. Defines the `IMGUI_START` macro that is called as the first thing in the entry point.
 
 Additionally, it defines the `ComponentState` enum:
 ```cpp
@@ -76,7 +76,7 @@ and also calls `using namespace UVKLog;` to remove the `UVKLog` namespace when l
 ## Modules/Manager/ModulesManager
 This file defines the internal `ModulesManager` class, the `Modules` interface and the `ModuleSettings` struct.
 
-The `ModulesManager` class manages module settings, which module is enabled at runtime and at compile time and managing the modules' lifetime.
+The `ModulesManager` class manages module settings, which module is enabled at runtime and at compile time, and managing the modules' lifetime.
 
 It looks like this:
 ```cpp
@@ -158,51 +158,43 @@ public:
     void close() noexcept;
 private:
     FVector2 windowSize = { 800.0f, 600.0f };
-
     std::array<uint16_t, 350> keys{};
     std::vector<InputAction> inputActionList{};
 
     void saveConfig(bool bSaveKeybindings) noexcept;
     void openConfig();
+
     void setTitle(String title) noexcept;
     void setCursorVisibility(bool bVisible) noexcept;
-    
-    [[nodiscard]] FVector2 getLastMousePosition() const noexcept;
-    [[nodiscard]] FVector2 getCurrentMousePosition() const noexcept;
+
     FVector2 getMousePositionChange() noexcept;
     FVector2 getScroll() noexcept;
-    
+
     void createWindow() noexcept;
     void destroyWindow() noexcept;
+
     void configureCallbacks() noexcept;
-    
     static void framebufferSizeCallback(GLFWwindow* window, int width, int height) noexcept;
     static void keyboardInputCallback(GLFWwindow* window, int key, int scanCode, int action, int mods) noexcept;
     static void mouseKeyInputCallback(GLFWwindow* window, int button, int action, int mods) noexcept;
     static void mouseCursorPositionCallback(GLFWwindow* window, double xpos, double ypos) noexcept;
     static void scrollInputCallback(GLFWwindow* window, double xoffset, double yoffset) noexcept;
     static void windowPositionCallback(GLFWwindow* window, int xpos, int ypos) noexcept;
-    
-    GLFWwindow* windowMain = nullptr;
 
-    //InternalRendererComponents* renderer = nullptr;
+    GLFWwindow* windowMain = nullptr;
     WindowData windowData;
 
     bool bFirstMove = true;
     bool bResized = false;
 
-    float posX = 0;
-    float posY = 0;
-    float lastPosX = 0;
-    float lastPosY = 0;
-    float offsetX = 0;
-    float offsetY = 0;
+    FVector2 mousePos = { 0.0f, 0.0f };
+    FVector2 mouseLastPos = { 0.0f, 0.0f };
+    FVector2 mouseOffset = { 0.0f, 0.0f };
+
     FVector2 scroll;
 
-    int windowLastPosX = 0;
-    int windowLastPosY = 0;
-    int windowCurrentPosX = 0;
-    int windowCurrentPosY = 0;
+    FVector2 windowLastPos = { 0.0f, 0.0f };
+    FVector2 windowCurrentPos = { 0.0f, 0.0f };
 };
 ```
 Functions:
@@ -213,19 +205,19 @@ Functions:
 1. `openConfig` - Loads window settings
 1. `setTitle` - Sets the title of the window
 1. `setCursorVisibility` - Sets the visibility of the cursor
-1. `getLastMousePosition`, `getCurrentMousePosition`, `getMousePositionChange` - Mouse position
+1. `getMousePositionChange` - Returns the difference between the last and current mouse position
 1. `getScroll` - Returns the current scroll value as a `FVector2`
 1. `createWindow`, `destroyWindow` - Creates/destroys the window context
 1. `configureCallbacks` - Sets up the callbacks
-1. The rest - Callbacks for window events
+1. The rest - Callbacks for window events.
 
 Variables:
 1. `windowSize` - The size of the window as a `FVector2`
-1. `keys` - An array of events on a given keycode
+1. `keys` - An array of events on a given key code
 1. `inputActionList` - The internal list of input actions
 1. `windowMain` - The internal GLFW window context
 1. `windowData` - The internal instance of the `WindowData` struct
 1. `bResized` - To check whether the window was resized
-1. `posX`, `posY`, `lastPosX`, `lastPosY`, `offsetX`, `offsetY` - mouse positions
+1. `mousePos`, `mouseLastPos`, `mouseOffset` - Mouse positions as `FVector2`
 1. `scroll` - Current scroll value
-1. `windowLastPosX`, `windowLastPosY`, `windowCurrentPosX`, `windowCurrentPosY` - Window positions
+1. `windowCurrentPos`, `windowLastPos` - Window positions as `FVector2`
