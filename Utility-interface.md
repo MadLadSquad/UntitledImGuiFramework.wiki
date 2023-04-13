@@ -7,6 +7,8 @@ public:
 
     static void keyToText(FString& text, const uint16_t& key, bool bLong) noexcept;
     static FString keyToText(const uint16_t& key, bool bLong) noexcept;
+    static void keyToText(FString& text, const InputAction& action, bool bLong) noexcept;
+    static FString keyToText(const InputAction& action, bool bLong) noexcept;
 
     // DO NOT USE THIS, THIS IS ONLY HERE FOR INTERNAL REASONS!!! REALLY KNOW WHAT YOU'RE DOING WHEN USING THIS
     static Global& getGlobal() noexcept;
