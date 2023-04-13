@@ -40,7 +40,7 @@ msaa-samples: 8
 sample-rate-shading: false   
 sample-rate-shading-mult: 0.1
 ```
-and corresponds directly to the `RendererData` struct documented above.
+And corresponds directly to the `RendererData` struct documented above.
 
 ## Event safety
 The following members of the `Renderer` interface are marked as `Any time`:
