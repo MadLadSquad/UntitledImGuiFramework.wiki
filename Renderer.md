@@ -31,6 +31,17 @@ The `saveSettings` function saves the settings in this struct to the Renderer co
 
 All functions after that, return information fetched from the Graphics API about your GPU, like the driver version or API version.
 
+### Settings
+The settings for the renderer are stored at `Config/Core/Renderer.yaml`, which looks like this:
+```yaml
+vulkan: false                
+v-sync: false                
+msaa-samples: 8              
+sample-rate-shading: false   
+sample-rate-shading-mult: 0.1
+```
+and corresponds directly to the `RendererData` struct documented above.
+
 ## Event safety
 The following members of the `Renderer` interface are marked as `Any time`:
 1. `data()`
