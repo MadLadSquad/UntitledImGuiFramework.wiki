@@ -6,6 +6,8 @@ public:
     static void setTitle(String name) noexcept;
     static void setCursorVisibility(bool bVisible) noexcept;
 
+    static void setIcon(String name) noexcept;
+
     static float aspectRatio() noexcept;
 
     static FVector2 getCurrentWindowPosition() noexcept;
@@ -17,8 +19,11 @@ public:
 
     static FString& name() noexcept;
     static FString& iconLocation() noexcept;
+    static FString& layoutLocation() noexcept;
 
     static void saveSettings(bool bSaveKeybinds) noexcept;
+
+    static void refreshSettings() noexcept;
 
     static void close() noexcept;
 };
