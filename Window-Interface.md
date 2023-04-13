@@ -32,5 +32,21 @@ There are 2 types of functions, ones that modify settings and ones that don't. G
 1. `windowSize()`
 1. `setTitle()`
 
+### Settings
+Window settings are saved to `Config/Core/Window.yaml` and look like this:
+```yaml
+layout-location: "DefaultLayout"
+icon: "example-icon.png"
+width: 800
+height: 600
+fullscreen: false
+window-name: UntitledImGuiFramework Application
+``` 
+1. `layout-location` - Sets the location of the UI layout config file, set to `DefaultLayout` by default. Prepends `../Config/` and appends `.ini` internally
+1. `icon` - The window icon file name. Prepends `../Config/` internally
+1. `width`, `height` - Width and height of the window as an integer of pixels
+1. `fullscreen` - Whether the window should be full screened or not
+1. `window-name` - The title of the window
+
 ## Event safety
 The entire module is flagged as event safe at `Begin`.
