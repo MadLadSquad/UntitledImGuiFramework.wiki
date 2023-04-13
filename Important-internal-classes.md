@@ -157,6 +157,8 @@ public:
     bool& resized() noexcept;
     void close() noexcept;
 private:
+    void updateKeyState() noexcept;
+
     FVector2 windowSize = { 800.0f, 600.0f };
     std::array<uint16_t, 350> keys{};
     std::vector<InputAction> inputActionList{};
@@ -201,6 +203,7 @@ Functions:
 1. `data` - Returns the internal GLFW window context
 1. `resized` - Resized a boolean reference to check if the window was resized
 1. `close` - Close the window
+1. `updateKeyState` - Updates the state of `InputAction`s after all keys' state is known, i.e. after `glfwPollEvents`
 1. `saveConfig` - Saves window settings
 1. `openConfig` - Loads window settings
 1. `setTitle` - Sets the title of the window
