@@ -135,17 +135,17 @@ The `GUIRenderer` class contains internal functions that set up dear imgui throu
 class GUIRenderer
 {
 public:
-    static void init(GLFWwindow* glfwwindow, const std::string& ini);
+    static void init(GLFWwindow* glfwwindow, const FString& ini);
     static void beginUI(float deltaTime);
     static void beginFrame();
-    static void shutdown();
+    static void shutdown(const FString& ini);
 };
 ```
 Reference:
 1. `init` - Creates an imgui context, sets up themes and style, calls the `begin` events of the components and the instance
 1. `beginUI` - Called at the beginning of every render loop iteration
 1. `beginFrame` - Starts a new imgui frame
-1. `shutdown` - Cleans up imgui resources
+1. `shutdown` - Cleans up imgui resources + save the layout to the specified location in the `Window.yaml` config file
 
 ## Renderer/Utils/Window
 The internal `Window` class looks like this:
