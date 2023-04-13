@@ -46,35 +46,39 @@ The `getAction` function returns an `InputAction` struct given an action name. T
 struct InputAction
 {
     FString name{};
-    uint16_t keyCode{};
+    std::vector<uint16_t> keyCodes;
     uint8_t state{};
 };
 ```
-you can use the `state` member variable to check against the same key events mentioned above. To get all input actions simply call `Input::getActions()`
+You can use the `state` member variable to check against the same key events mentioned above. To get all input actions simply call `Input::getActions()`
 
-`InputAction`s were created so that you can provide a config file to the user to can create custom keybindings. To create keybindings, simply open your project's keybindings file under `Config/Core/Modules.yaml`. It should look like this:
+`InputAction`s were created so that you can provide a config file to the user to can create custom keybindings. To create keybindings, simply open your project's keybindings file under `Config/Core/Keybindings.yaml`. It should look like this:
 ```yaml
 bindings:
   - key: empty-binding
-    val: 1
+    val: [ 1 ]
 ```
 all you need to do is create a new list entry, give it a name and a value like this:
 ```yaml
 - key: another-binding
-  val: 65
+  val: [ 65, 66 ]
 ```
-This binding will be for the key `A`. Key codes can be found under the `Framework/Core/Events/Keys.hpp` header that defines the `Keys` namespace.
+This binding will be for the key combination of `A` and `B`. Key codes can be found under the `Framework/Core/Events/Keys.hpp` header that defines the `Keys` namespace.
 
 ---
 
-We don't recommend using this method, however, and we recommend that you implement a custom solution to manage keys graphically. Thankfully, the `Utility` class provides 2 functions for converting a key to text. All you need to do it iterate all input actions, then use the `Utility::keyToText` functions to convert your key event to a string. There are 2 variants of this function, as can be seen below:
+We don't recommend using this method, however, and we recommend that you implement a custom solution to manage keys graphically. Thankfully, the `Utility` class provides 4 functions for converting a key to text. All you need to do it iterate all input actions, then use the `Utility::keyToText` functions to convert your key event to a string. There are 4 variants of this function, as can be seen below:
 1. `static void keyToText(FString& text, const uint16_t& key, bool bLong) noexcept;`
 1. `static FString keyToText(const uint16_t& key, bool bLong) noexcept;`
+1. `static void keyToText(FString& text, const InputAction& action, bool bLong) noexcept`
+1. `static FString keyToText(const InputAction& action, bool bLong) noexcept`
 
-The difference between the 2 is that the first one uses a reference to a string buffer, while the second just returns a new string. The `bLong` boolean controls whether to return long or short names. Generally you would like want to use short names for places where you need to save space, like menus, menu bar dropdowns, etc. 
+The difference between the 2 is that the first one uses a reference to a string buffer, while the second just returns a new string. 
 
-## Saving keybinds
-A small peculiarity to our architecture is that technically Windows own the input, so input settings are controlled by the Window interface. This means that to save the keybindings you need to call `Window::saveSettings` with an argument of `true` or `false` if you don't want to save them
+The `bLong` boolean controls whether to return long or short names. Generally you would like to use short names for places where you need to save space, like menus, menu bar dropdowns, etc. 
+
+## Saving keybindings
+A small peculiarity to our architecture is that technically Windows own the input, so input settings are controlled by the Window interface. This means that to save the keybindings, you need to call `Window::saveSettings` with an argument of `true` or `false` if you don't want to save them.
 
 ## Event safety
-The entire module is flagged as event safe at `Any time`
+The entire module is flagged as event safe at `Any time`.
