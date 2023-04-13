@@ -1,4 +1,10 @@
-While dear imgui provides a lot of features, we decided to add some additional features on top of it to improve the development experience.
+This page showcases a bunch of small features that are really useful.
+
+# Logging
+We use the [UntitledLog](https://github.com/MadLadSquad/UntitledLog) library, to facilitate logging. The library also includes a small timer class and an imgui widget for that displays the messages in the console. Documentation can be found on the [UntitledLog GitHub repository](https://github.com/MadLadSquad/UntitledLog).
+
+# ImGui and rendering
+While dear imgui provides a lot of features, but we decided to add some additional features on top of it to improve the development experience.
 
 ## Texture class
 The `Texture` class is an abstraction that allows easy loading of textures in the graphics API. It looks like this:
