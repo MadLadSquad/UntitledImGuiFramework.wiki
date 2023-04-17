@@ -77,3 +77,8 @@ UImGui::StateTracker::undo();
 UImGui::StateTracker::redo();
 ```
 and you should get the appropriate output logged to the console.
+
+## Checking for the module
+To check for the module at compile time, use the `UIMGUI_UNDO_MODULE_ENABLED` macro.
+
+At runtime, use the `undo_redo` public boolean constant member of `ModulesManager`.
