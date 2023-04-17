@@ -85,3 +85,8 @@ This interface is only used for dealing with translations of your application, h
 
 ## Converting between layout schemes and definitions
 Coming soon!
+
+## Checking for the module
+To check for the module at compile time, use the `UIMGUI_I18N_MODULE_ENABLED` macro.
+
+At runtime, use the `i18n` public boolean constant member of `ModulesManager`.
