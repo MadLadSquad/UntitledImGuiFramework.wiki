@@ -15,6 +15,11 @@ Alternatively, you can also enable it through the CMake CLI:
 ```cmake
 cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_SPINNER_MODULE=ON
 ```
+
+## Checking for the module
+To check for the module at compile time, use the `UIMGUI_SPINNERS_MODULE_ENABLED` macro.
+
+At runtime, use the `spinners` public boolean constant member of `ModulesManager`.
 Finally, update your `uvproj.yaml` so that the `spinners` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
