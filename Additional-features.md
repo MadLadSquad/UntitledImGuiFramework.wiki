@@ -83,4 +83,4 @@ The following are flagged as `Post-begin`:
 ## Overrides for functions with `bool* p_open`
 Since UI components have a state enum, we can use it to enable/disable rendering of components. Because it's an enum, however, we cannot pass it directly as `p_open` since dear imgui requires `p_open` to be a `bool*`.
 
-To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/backends/everything/custom_funcs.hpp).
+To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/core/custom_funcs.hpp).
