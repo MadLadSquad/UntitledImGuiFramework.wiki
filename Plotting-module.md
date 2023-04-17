@@ -58,3 +58,8 @@ and if you run your application, you will get some type of output like this:
 
 ## Learning the module
 To learn more about using plotting, check out the [implot GitHub repository](https://github.com/epezent/implot)
+
+## Checking for the module
+To check for the module at compile time, use the `UIMGUI_PLOTTING_MODULE_ENABLED` macro.
+
+At runtime, use the `plotting` public boolean constant member of `ModulesManager`.
