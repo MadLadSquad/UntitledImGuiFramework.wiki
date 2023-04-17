@@ -13,13 +13,13 @@ Alternatively, you can also generate your project files using CMake options by r
 ```sh
 cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_UNDO_MODULE=ON
 ```
-Finally, update your `uvproj.yaml` so that the `undo-redo` key under `enabled-modules` is set to true like this:
+Finally, update your `uvproj.yaml` so that the `undo_redo` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
 engine-version: "1.0.0.0"
 enabled-modules:
-  undo-redo: true
+  undo_redo: true
 ```
 
 ---
