@@ -13,7 +13,7 @@
     - [Utility](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Utility-interface)
   - [Internal Event safety](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety)
   - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
-    - [Locale](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Localization-Module)
+    - [I18N](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/I18N-Module)
     - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
     - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
     - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
