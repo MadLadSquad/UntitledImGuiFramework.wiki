@@ -31,3 +31,8 @@ The module needs to stay enabled for any submodules to be enabled!
 
 ## Using the module
 Coming soon!
+
+## Checking for the module
+To check for the module at compile time, use the `UIMGUI_OS_MODULE_ENABLED` macro.
+
+At runtime, use the `os` public boolean constant member of `ModulesManager`.
