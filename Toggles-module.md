@@ -89,3 +89,8 @@ after compiling and running, the result should look like this:
 
 ## Learning the module
 To learn more about this third party library, check out the [imgui_toggle GitHub repository](https://github.com/cmdwtf/imgui_toggle)
+
+## Checking for the module
+To check for the module at compile time, use the `UIMGUI_TOGGLES_MODULE_ENABLED` macro.
+
+At runtime, use the `toggles` public boolean constant member of `ModulesManager`.
