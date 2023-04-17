@@ -47,3 +47,8 @@ Compile and run.
 
 ## Learning the module
 To learn more about the knobs module, navigate to the [imgui-knobs GitHub repository](https://github.com/altschuler/imgui-knobs).
+
+## Checking for the module
+To check for the module at compile time, use the `UIMGUI_KNOBS_MODULE_ENABLED` macro.
+
+At runtime, use the `knobs` public boolean constant member of `ModulesManager`.
