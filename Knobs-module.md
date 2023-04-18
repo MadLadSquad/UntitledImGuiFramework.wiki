@@ -32,7 +32,7 @@ Next, include the `Modules.hpp` header in your components, like this:
 ```
 
 ## Event safety
-The entire module is flagged as event safe at `All initiated`
+The entire module is flagged as event safe at `All ready`
 
 ## Testing out the module
 In one of your widgets, add the following code to your tick function:
