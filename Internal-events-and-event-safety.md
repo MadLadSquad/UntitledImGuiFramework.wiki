@@ -9,7 +9,7 @@ Currently, we have the following internal events:
 1. Begin - Window, renderer and modules are instantiated
 1. Post-begin - At any point after begin
 1. GUI - Before or during GUI layer initialization(doesn't mean it's initialized, and any UI code will break here), i.e. `Instance::onEventConfigureStyle`
-1. All initialized - After all initial setup is done, this includes tick events
+1. All ready - After all initial setup is done, this includes tick events
 1. Pre-destruct - Before all systems are shut down
 1. Destruct - When the destructor of the Instance is called
 
