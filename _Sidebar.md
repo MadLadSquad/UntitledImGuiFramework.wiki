@@ -23,10 +23,11 @@
     - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
     - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
     - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
+      - OS theming
       - Native bar interactions
       - Notifications
       - System wide theming
-      - Opening links in the browser
+      - Opening links and URLs
       - Native file picker menus
       - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
       - Fonts
@@ -34,6 +35,8 @@
         - DBus utilities
         - Polkit utilities
         - XDG integration
+        - X11 integration
+        - Wayland integration
     - Audio
     - Video
     - Networking
