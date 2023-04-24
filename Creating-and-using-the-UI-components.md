@@ -137,4 +137,4 @@ Compile your application and run!
 Oh... there is no text here. That's because you haven't initialized the framework with your component. The next wiki entry shows you how to do that!
 
 ## Event safety
-The `begin` and `tick` members are flagged as `All instantiated` and `end` is flagged as `Pre-destruct`. The rest are flagged as `Any time`.
+The `begin` and `tick` members are flagged as `All ready` and `end` is flagged as `Pre-destruct`. The rest are flagged as `Any time`.
