@@ -14,6 +14,11 @@ public:
     static FVector2 getLastWindowPosition() noexcept;
     static FVector2 getWindowPositionChange() noexcept;
 
+    static void setCurrentWindowPosition(FVector2 pos) noexcept;
+    static void pushWindowPositionChangeCallback(const std::function<void(FVector2)>& f) noexcept;
+
+    static void getCurrentMonitorSize() noexcept;
+
     static FVector2& windowSize() noexcept;
     static bool& fullscreen() noexcept;
 
@@ -26,18 +31,116 @@ public:
     static void refreshSettings() noexcept;
 
     static void close() noexcept;
+
+    static void pushWindowCloseCallback(const std::function<void(void)>& f) noexcept;
+
+    class Platform
+    {
+    public:
+        Platform() = delete;
+        Platform(const Platform&) = delete;
+        void operator=(Platform const&) = delete;
+
+        static void setWindowAlwaysOnTop() noexcept;
+    };
+
+    static void setWindowSizeInScreenCoords(FVector2 sz) noexcept;
+    static FVector2& getWindowSizeInScreenCoords() noexcept;
+    static void pushWindowResizedInScreenCoordsCallback(const std::function<void(int, int)>& f) noexcept;
+    static void setWindowResizeable(bool bResizeable) noexcept;
+    static bool& getWindowResizeableSetting() noexcept;
+    static bool getWindowCurrentlyResizeable() noexcept;
+
+    static void pushWindowResizeCallback(const std::function<void(int, int)>& f) noexcept;
+
+    static FVector4 getWindowDecorationFrameDistances() noexcept;
+
+    static void requestWindowAttention() noexcept;
+
+    static void hideWindow() noexcept;
+    static void showWindow() noexcept;
+    static bool& getWindowHiddenSetting() noexcept;
+    static bool getWindowCurrentlyHidden() noexcept;
+
+    static bool& windowSurfaceTransparent() noexcept;
+
+    static void focusWindow() noexcept;
+    static bool& getWindowFocusedSetting() noexcept;
+    static bool getWindowCurrentlyFocused() noexcept;
+    static void pushWindowFocusCallback(const std::function<void(bool)>& f) noexcept;
+
+    static void iconifyWindow() noexcept;
+    static void restoreWindowState() noexcept;
+    static void pushWindowIconifyCallback(const std::function<void(bool)>& f) noexcept;
+    static bool getWindowIconified() noexcept;
+
+    static FVector2 getWindowContentScale() noexcept;
+    static void pushWindowContentScaleCallback(const std::function<void(FVector2)>& f) noexcept;
+
+    static void setSizeLimits(FVector2 min = { -1, -1 }, FVector2 max = { -1, -1 }) noexcept;
+    static void setSizeLimitByAspectRatio(FVector2 ratio = { -1, -1 }) noexcept;
+    static FVector4& getSizeLimits() noexcept;
+    static FVector2& getAspectRatioSizeLimits() noexcept;
+
+    static bool getCurrentWindowDecoratedState() noexcept;
+    static bool& getWindowDecoratedSetting() noexcept;
+    static void setWindowDecorated(bool bDecorated) noexcept;
+
+    static void pushWindowRefreshCallback(const std::function<void(void)>& f) noexcept;
+
+    static void maximiseWindow() noexcept;
+    static bool& getWindowMaximisedSetting() noexcept;
+    static void pushWindowMaximiseCallback(const std::function<void(bool)>& f) noexcept;
+    static bool getWindowCurrentlyMaximised() noexcept;
 };
 ```
 The functions are self-explanatory in what they do. However, we have to make some distinctions.
 
-There are 2 types of functions, ones that modify settings and ones that don't. Generally, if the function returns a non-constant reference, it means that if you change the value and call the `saveSettings` member the value will be updated in the window config file. Functions that get saved to the settings are:
-1. `name()`
-1. `iconLocation()`
-1. `fullscreen()`
-1. `windowSize()`
-1. `setTitle()`
+## Notable functions
+The following functions are notable.
 
-### Settings
+Platform:
+1. `Platform::setWindowAlwaysOnTop()` - Makes the window be always at the top of the screen. Useful for applications acting like status bars, IBus GUIs, etc. Currently, this is only supported on X11, Wayland and Win32 support is coming soon.
+
+Resize:
+1. `setWindowResizeable` - Changes resize-ability of the window, not the setting
+1. `getWindowResizeableSetting` - Returns a reference to the setting that can be edited
+1. `getWindowCurrentlyResizeable` - Returns the current resize-ability of the window
+1. `getWindowDecorationFrameDistances` - Returns the distance between the surface and the outside of the window decorations in `vec4` format, where `x` = `left`, `y` = `top`, `z` = `right`, `w` = `bottom`
+
+Visibility:
+1. `hideWindow`/`showWindow` - Hides/Shows the window, but doesn't change the setting
+1. `getWindowHiddenSetting` - Returns a reference to the setting value that can be changed and later saved
+1. `getWindowCurrentlyHidden` - Returns the current hidden state of the window
+1. `windowSurfaceTransparent` - Returns a reference to the setting for window transparency
+
+Focus:
+1. `requestWindowAttention` - Flashes the window to request the attention of the user in a non-disruptive way. This might not be supported on all platforms
+1. `focusWindow` - Focuses on the window, but doesn't change the focused setting. In most cases, this is disruptive to the user, so consider using the `requestWindowAttention` function instead of this.
+1. `getWindowFocusedSetting` - Returns a reference to the focused setting
+1. `getWindowCurrentlyFocused` - Returns the current focused state of the window
+
+Decorations:
+1. `getWindowContentScale` - returns the content scale of the window, which can be used to scale things like UI elements correctly on the screen depending on the DPI
+1. `getCurrentWindowDecoratedState` - Returns the current decoration state of the window, not the setting
+1. `getWindowDecoratedSetting` - Returns a reference to the decorated setting
+1. `setWindowDecorated` - Sets the window decoration state
+1. `windowSurfaceTransparent` - Returns a reference to the surface transparency setting of the window
+
+Window iconification/minimisation:
+1. `iconifyWindow` - Iconifies/Minimizes the window
+1. `restoreWindowState` - Restores a window from iconification or maximisation
+1. `getWindowIconified` - Gets the current iconified state of the window
+
+Window size:
+1. `maximiseWindow` - Maximises the window
+1. `getWindowMaximisedSetting` - Returns the window maximisation setting
+1. `getWindowCurrentlyMaximised` - Returns the current window maximisation state
+1. `setSizeLimits` - Sets min and max size limits of the window, `-1` for no limit
+1. `setSizeLimitByAspectRatio` - Sets the size limit by aspect ratio, can coexist with the other size limits setting. `-1` for no limit
+1. `getSizeLimits` - Returns the min and max size limits as a `vec4` where `x` = `min x`, `y` = `min y`, `z` = `max x` and `w` = `max w`
+
+## Settings
 Window settings are saved to `Config/Core/Window.yaml` and look like this:
 ```yaml
 layout-location: "DefaultLayout"
@@ -45,13 +148,29 @@ icon: "example-icon.png"
 width: 800
 height: 600
 fullscreen: false
-window-name: UntitledImGuiFramework Application
+window-name: UntitledImGuiFramework
+resizeable: false
+transparent-surface: true
+hidden: false
+focused: true
+size-limits: [ -1, -1, -1, -1 ]
+aspect-ratio-size-limit: [ -1, -1 ]
+decorated: false
+maximised: false
 ``` 
 1. `layout-location` - Sets the location of the UI layout config file, set to `DefaultLayout` by default. Prepends `../Config/` and appends `.ini` internally
 1. `icon` - The window icon file name. Prepends `../Config/` internally
 1. `width`, `height` - Width and height of the window as an integer of pixels
 1. `fullscreen` - Whether the window should be full screened or not
 1. `window-name` - The title of the window
+1. `resizeable` - Toggles the ability to resize the window
+1. `transparent-surface` - Toggles the transparent properties of the surface. Platform dependant, controlled by `ImGuiCol_WindowBg.w`
+1. `hidden` - Whether the window should open in hidden state
+1. `focused` - Whether the window should automatically appear focused
+1. `size-limits` - Limits for the size of the window in `vec4` format: `x` = `min x`, `y` = `min y`, `z` = `max x`, `w` = `max y`. `-1` = `no limit`
+1. `aspect-ratio-size-limit` - Limits the size of the window using aspect ratio `x`/`y`. `-1` = `no limit`
+1. `decorated` - Whether to start the window with window decorations, i.e. the top bar containing the window title, close, minimize, iconify buttons, etc.
+1. `maximised` - Whether to start the window maximised
 
 ## Event safety
 The entire module is flagged as event safe at `Begin`.
