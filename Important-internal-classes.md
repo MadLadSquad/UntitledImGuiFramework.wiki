@@ -68,10 +68,95 @@ struct UIMGUI_PUBLIC_API FVector4
     float w{};
 };
 
+YAML::Emitter& operator<<(YAML::Emitter& out, const FVector4& vect) noexcept;
+YAML::Emitter& operator<<(YAML::Emitter& out, const FVector& vect) noexcept;
+YAML::Emitter& operator<<(YAML::Emitter& out, const FVector2& vect) noexcept;
+
 typedef std::string FString;
 typedef const char* String;
 ```
 and also calls `using namespace UVKLog;` to remove the `UVKLog` namespace when logging
+
+The 3 `operator<<` overrides allow our vector types to easily be output to YAML. Additionally, the following class definitions allow us to easily load YAML into those types:
+```cpp
+namespace YAML
+{
+    template<>
+    struct convert<UImGui::FVector4>
+    {
+        static Node encode(const UImGui::FVector4& rhs) noexcept
+        {
+            Node node;
+            node.push_back(rhs.x);
+            node.push_back(rhs.y);
+            node.push_back(rhs.z);
+            node.push_back(rhs.w);
+            node.SetStyle(EmitterStyle::Flow);
+            return node;
+        }
+
+        static bool decode(const Node& node, UImGui::FVector4& rhs) noexcept
+        {
+            if (!node.IsSequence() || node.size() != 4)
+                return false;
+
+            rhs.x = node[0].as<float>();
+            rhs.y = node[1].as<float>();
+            rhs.z = node[2].as<float>();
+            rhs.w = node[3].as<float>();
+            return true;
+        }
+    };
+
+    template<>
+    struct convert<UImGui::FVector>
+    {
+        static Node encode(const UImGui::FVector& rhs) noexcept
+        {
+            Node node;
+            node.push_back(rhs.x);
+            node.push_back(rhs.y);
+            node.push_back(rhs.z);
+            node.SetStyle(EmitterStyle::Flow);
+            return node;
+        }
+
+        static bool decode(const Node& node, UImGui::FVector& rhs) noexcept
+        {
+            if (!node.IsSequence() || node.size() != 3)
+                return false;
+
+            rhs.x = node[0].as<float>();
+            rhs.y = node[1].as<float>();
+            rhs.z = node[2].as<float>();
+            return true;
+        }
+    };
+
+    template<>
+    struct convert<UImGui::FVector2>
+    {
+        static Node encode(const UImGui::FVector2& rhs) noexcept
+        {
+            Node node;
+            node.push_back(rhs.x);
+            node.push_back(rhs.y);
+            node.SetStyle(EmitterStyle::Flow);
+            return node;
+        }
+
+        static bool decode(const Node& node, UImGui::FVector2& rhs) noexcept
+        {
+            if (!node.IsSequence() || node.size() != 2)
+                return false;
+
+            rhs.x = node[0].as<float>();
+            rhs.y = node[1].as<float>();
+            return true;
+        }
+    };
+}
+```
 
 ## Modules/Manager/ModulesManager
 This file defines the internal `ModulesManager` class, the `Modules` interface and the `ModuleSettings` struct.
@@ -160,6 +245,8 @@ private:
     void updateKeyState() noexcept;
 
     FVector2 windowSize = { 800.0f, 600.0f };
+    FVector2 windowSizeInScreenCoords;
+
     std::array<uint16_t, 350> keys{};
     std::vector<InputAction> inputActionList{};
 
@@ -183,6 +270,27 @@ private:
     static void mouseCursorPositionCallback(GLFWwindow* window, double xpos, double ypos) noexcept;
     static void scrollInputCallback(GLFWwindow* window, double xoffset, double yoffset) noexcept;
     static void windowPositionCallback(GLFWwindow* window, int xpos, int ypos) noexcept;
+
+    static void windowSizeCallback(GLFWwindow* window, int width, int height) noexcept;
+    static void windowCloseCallback(GLFWwindow* window) noexcept;
+    static void windowFocusCallback(GLFWwindow* window, int focused) noexcept;
+    static void windowIconifyCallback(GLFWwindow* window, int iconified) noexcept;
+    static void windowContentScaleCallback(GLFWwindow* window, float x, float y) noexcept;
+    static void windowRefreshCallback(GLFWwindow* window) noexcept;
+    static void windowMaximisedCallback(GLFWwindow* window, int maximised) noexcept;
+
+    void setWindowAlwaysOnTop() noexcept;
+    void setWindowAlwaysBelow() noexcept;
+
+    std::vector<std::function<void(int, int)>> windowResizeCallbackList;
+    std::vector<std::function<void(int, int)>> windowResizeInScreenCoordCallbackList;
+    std::vector<std::function<void(void)>> windowCloseCallbackList;
+    std::vector<std::function<void(bool)>> windowFocusCallbackList;
+    std::vector<std::function<void(bool)>> windowIconifiedCallbackList;
+    std::vector<std::function<void(FVector2)>> windowPositionChangeCallbackList;
+    std::vector<std::function<void(FVector2)>> windowContentScaleChangeCallbackList;
+    std::vector<std::function<void(void)>> windowRefreshCallbackList;
+    std::vector<std::function<void(bool)>> windowMaximisedCallbackList;
 
     GLFWwindow* windowMain = nullptr;
     WindowData windowData;
@@ -214,10 +322,13 @@ Functions:
 1. `getScroll` - Returns the current scroll value as a `FVector2`
 1. `createWindow`, `destroyWindow` - Creates/destroys the window context
 1. `configureCallbacks` - Sets up the callbacks
+1. `setWindowAlwaysOnTop` - Backend version of the same function in the `Window` interface. Makes the window appear as the top most window.
+1. `steWindowAlwaysOnTop` - Backend version of the same function in the `Window` interface. Makes the window appear as the root or bottom-most window.
 1. The rest - Callbacks for window events.
 
 Variables:
 1. `windowSize` - The size of the window as a `FVector2`
+1. `windowSizeInScreenCoords` - The size of the window in screen coordinates as an `FVector2`
 1. `keys` - An array of events on a given key code
 1. `inputActionList` - The internal list of input actions
 1. `windowMain` - The internal GLFW window context
@@ -226,3 +337,4 @@ Variables:
 1. `mousePos`, `mouseLastPos`, `mouseOffset` - Mouse positions as `FVector2`
 1. `scroll` - Current scroll value
 1. `windowCurrentPos`, `windowLastPos` - Window positions as `FVector2`
+1. The rest - `std::vector<std::function<void(T)>>` style variables which store the callbacks pushed by the `Window` interface by `pushWindow*Callback` functions
