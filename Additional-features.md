@@ -4,7 +4,7 @@ This page showcases a bunch of small features that are really useful.
 We use the [UntitledLog](https://github.com/MadLadSquad/UntitledLog) library, to facilitate logging. The library also includes a small timer class and an imgui widget for that displays the messages in the console. Documentation can be found on the [UntitledLog GitHub repository](https://github.com/MadLadSquad/UntitledLog).
 
 # ImGui and rendering
-While dear imgui provides a lot of features, but we decided to add some additional features on top of it to improve the development experience.
+While dear imgui provides a lot of features, we decided to add some additional features on top of it to improve the development experience.
 
 ## Texture class
 The `Texture` class is an abstraction that allows easy loading of textures in the graphics API. It looks like this:
@@ -84,3 +84,6 @@ The following are flagged as `Post-begin`:
 Since UI components have a state enum, we can use it to enable/disable rendering of components. Because it's an enum, however, we cannot pass it directly as `p_open` since dear imgui requires `p_open` to be a `bool*`.
 
 To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/core/custom_funcs.hpp).
+
+## Custom cursor patch
+The custom cursor patch at commit [6f5e729](https://github.com/MadLadSquad/imgui/commit/6f5e7292d2585eb46ac4e3e6477d915939a330b5) to our custom fork modifies some core imgui functions so that the correct custom cursors are shown on buttons, sliders, drag widgets, etc. The patch is still experimental and not part of the mainline imgui repository. This patch doesn't break or change any user facing API, so nothing has to be done on your part.
