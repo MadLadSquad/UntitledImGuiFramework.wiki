@@ -17,8 +17,6 @@ public:
     static void setCurrentWindowPosition(FVector2 pos) noexcept;
     static void pushWindowPositionChangeCallback(const std::function<void(FVector2)>& f) noexcept;
 
-    static void getCurrentMonitorSize() noexcept;
-
     static FVector2& windowSize() noexcept;
     static bool& fullscreen() noexcept;
 
@@ -92,6 +90,13 @@ public:
     static bool& getWindowMaximisedSetting() noexcept;
     static void pushWindowMaximiseCallback(const std::function<void(bool)>& f) noexcept;
     static bool getWindowCurrentlyMaximised() noexcept;
+
+    static Monitor getWindowMonitor() noexcept;
+    static void setWindowMonitor(Monitor monitor) noexcept;
+    static std::vector<Monitor>& getMonitors() noexcept;
+
+    static std::vector<FString>& getOSDragDropStrings() noexcept;
+    static void pushWindowOSDragDropCallback(const std::function<void(std::vector<FString>&)>& f) noexcept;
 };
 ```
 The functions are self-explanatory in what they do. However, we have to make some distinctions.
@@ -139,6 +144,59 @@ Window size:
 1. `setSizeLimits` - Sets min and max size limits of the window, `-1` for no limit
 1. `setSizeLimitByAspectRatio` - Sets the size limit by aspect ratio, can coexist with the other size limits setting. `-1` for no limit
 1. `getSizeLimits` - Returns the min and max size limits as a `vec4` where `x` = `min x`, `y` = `min y`, `z` = `max x` and `w` = `max w`
+
+OS drag drop API:
+1. `getOSDragDropStrings` - Returns an array of strings returned by the OS when the drag drop event was executed(volatile, storing for a long time is not recommended)
+1. `pushWindowOSDragDropCallback` - Adds a callback function to be called when the window receives an OS drag drop event
+
+### Monitor API
+The monitor API allows the developer to control the monitor state and get data about monitors on the user's system. A monitor can be fetched using the following functions:
+1. `getWindowMonitor` - Returns the monitor of the current window
+1. `getMonitors` - Returns a list of all available monitors. The first monitor is the primary monitor, i.e. the monitor where global UI elements like taskbars spawn
+
+These 2 functions return a `Monitor` struct and an array of `Monitor` structs, respectively. The `Monitor` struct looks like this:
+```cpp
+struct Monitor
+{
+public:
+    FVector2 getPhysicalSize() noexcept;
+    FVector2 getContentScale() noexcept;
+    FVector2 getVirtualPosition() noexcept;
+
+    FVector4 getWorkArea() noexcept;
+
+    FString getName() noexcept;
+
+    void pushEvent(const std::function<void(Monitor&, MonitorState)>& f) noexcept;
+
+    void* additionalData = nullptr;
+    size_t additionalDataSize = 0;
+};
+```
+The member functions are like this:
+1. `getPhysicalSize` - Returns the approximate physical size of the monitor
+1. `getContentScale` - Returns the content scale parameter of the monitor
+1. `getVirtualPosition` - Returns the OS virtual position of the monitor
+1. `getWorkArea` - Returns the work area of the monitor in `vec4` format where `x` = `x pos`, `y` = `y pos`, `z` = `width` and `w` = `height`
+1. `getName` - Returns the OS name of the monitor, may not be unique
+1. `pushEvent` - Pushes an event local to this monitor, global events covered below. This event will be called when the monitor is connected or disconnected
+
+The member variables `additionalData` and `additionalDataSize` are there to provide additional data to be used by events.
+
+To push a global event, use `Window::pushGlobalMonitorCallback`. All events take a function of type `std::function<void(Monitor&, MonitorState)>`. The first argument is the `Monitor` struct itself and the second is the state of the monitor as defined in the `MonitorState` enum, which looks like this:
+```cpp
+enum MonitorState
+{
+    UIMGUI_MONITOR_STATE_CONNECTED = 0x00040001,
+    UIMGUI_MONITOR_STATE_DISCONNECTED = 0x00040002
+};
+```
+
+---
+
+Once a monitor is retrieved, the `Window::setWindowMonitor` function can be used to move the window to another monitor. The underlying behaviour of this function moves the window to coordinates `(0;0)` of the new monitor, preserves the old width and height and uses the new monitor's refresh rate
+
+
 
 ## Settings
 Window settings are saved to `Config/Core/Window.yaml` and look like this:
