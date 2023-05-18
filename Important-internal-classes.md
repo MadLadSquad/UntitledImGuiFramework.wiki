@@ -279,6 +279,10 @@ private:
     static void windowRefreshCallback(GLFWwindow* window) noexcept;
     static void windowMaximisedCallback(GLFWwindow* window, int maximised) noexcept;
 
+    static void monitorCallback(GLFWmonitor* monitor, int event) noexcept;
+
+    static void windowOSDragDropCallback(GLFWwindow* window, int count, const char** paths) noexcept;
+
     void setWindowAlwaysOnTop() noexcept;
     void setWindowAlwaysBelow() noexcept;
 
@@ -291,6 +295,12 @@ private:
     std::vector<std::function<void(FVector2)>> windowContentScaleChangeCallbackList;
     std::vector<std::function<void(void)>> windowRefreshCallbackList;
     std::vector<std::function<void(bool)>> windowMaximisedCallbackList;
+    std::vector<std::function<void(Monitor&, MonitorState)>> windowMonitorCallbackList;
+    std::vector<std::function<void(std::vector<FString>&)>> dragDropPathCallbackList;
+    
+    std::vector<FString> dragDropPaths;
+
+    std::vector<Monitor> monitors;
 
     GLFWwindow* windowMain = nullptr;
     WindowData windowData;
@@ -331,6 +341,8 @@ Variables:
 1. `windowSizeInScreenCoords` - The size of the window in screen coordinates as an `FVector2`
 1. `keys` - An array of events on a given key code
 1. `inputActionList` - The internal list of input actions
+1. `dragDropPaths` - A list of all paths that were acquired by the window on OS file drag and drop into it
+1. `monitors` - The internal monitors array
 1. `windowMain` - The internal GLFW window context
 1. `windowData` - The internal instance of the `WindowData` struct
 1. `bResized` - To check whether the window was resized
