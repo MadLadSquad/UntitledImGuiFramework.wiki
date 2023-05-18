@@ -20,6 +20,8 @@ public:
 
     static FString toUpper(String str) noexcept;
     static void toUpper(FString& str) noexcept;
+
+    static void sleep(uint64_t milliseconds) noexcept;
 };
 ```
 Reference for the functions:
@@ -29,6 +31,7 @@ Reference for the functions:
 1. `getGlobal` - Returns a reference to the internal global class, DO NOT TOUCH!!!
 1. `keyToText` - Converts a key code to text in short or long form for usage in UI
 1. `sanitizeFilepath` - Sanitizes file paths, such as replacing `\` with `/` on Windows
+1. `sleep` - Puts the current thread to sleep for X milliseconds
 
 ## Event safety
 The whole interface is flagged as event safe at `Any time`.
