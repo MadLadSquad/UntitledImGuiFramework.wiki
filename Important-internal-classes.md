@@ -284,6 +284,13 @@ private:
 
     void setWindowAlwaysOnTop() noexcept;
     void setWindowAlwaysBelow() noexcept;
+    void disableWindowMoving() noexcept;
+
+    void setShowWindowInPager(bool bShowInPagerr) noexcept;
+    void setShowWindowOnTaskbar(bool bShowOnTaskbarr) noexcept;
+    
+    bool bShowOnPager = true;
+    bool bShowOnTaskbar = true;
 
     std::vector<std::function<void(int, int)>> windowResizeCallbackList;
     std::vector<std::function<void(int, int)>> windowResizeInScreenCoordCallbackList;
@@ -331,7 +338,10 @@ Functions:
 1. `createWindow`, `destroyWindow` - Creates/destroys the window context
 1. `configureCallbacks` - Sets up the callbacks
 1. `setWindowAlwaysOnTop` - Backend version of the same function in the `Window` interface. Makes the window appear as the top most window.
-1. `steWindowAlwaysOnTop` - Backend version of the same function in the `Window` interface. Makes the window appear as the root or bottom-most window.
+1. `setWindowAlwaysBelow` - Backend version of the same function in the `Window` interface. Makes the window appear as the root or bottom-most window.
+1. `disableWindowMoving` - Backend version of the same function in the `Window` interface. Completely disable movement of the window by the user
+1. `setShowWindowInPager` - Backend version of the same function in the `Window` interface. Toggles display of the window in the pager
+1. `setShowWindowOnTaskbar` - Backend version of the same function in the `Window` interface. Toggles display of the window in the taskbar
 1. The rest - Callbacks for window events.
 
 Variables:
@@ -340,6 +350,8 @@ Variables:
 1. `keys` - An array of events on a given key code
 1. `inputActionList` - The internal list of input actions
 1. `dragDropPaths` - A list of all paths that were acquired by the window on OS file drag and drop into it
+1. `bShowOnPager` - The internal bool that is used to check whether the window is shown on the pager
+1. `bShowOnTaskbar` - The internal bool that is used to check whether the window is shown on the taskbar
 1. `monitors` - The internal monitors array
 1. `windowMain` - The internal GLFW window context
 1. `windowData` - The internal instance of the `WindowData` struct
