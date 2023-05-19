@@ -4,7 +4,6 @@ class Window
 {
 public:
     static void setTitle(String name) noexcept;
-    static void setCursorVisibility(bool bVisible) noexcept;
 
     static void setIcon(String name) noexcept;
 
