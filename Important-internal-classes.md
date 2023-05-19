@@ -255,7 +255,6 @@ private:
 
     void setTitle(String title) noexcept;
     void setIcon(String name) noexcept;
-    void setCursorVisibility(bool bVisible) noexcept;
 
     FVector2 getMousePositionChange() noexcept;
     FVector2 getScroll() noexcept;
@@ -327,7 +326,6 @@ Functions:
 1. `openConfig` - Loads window settings
 1. `setTitle` - Sets the title of the window
 1. `setIcon` - Sets the window icon
-1. `setCursorVisibility` - Sets the visibility of the cursor
 1. `getMousePositionChange` - Returns the difference between the last and current mouse position
 1. `getScroll` - Returns the current scroll value as a `FVector2`
 1. `createWindow`, `destroyWindow` - Creates/destroys the window context
