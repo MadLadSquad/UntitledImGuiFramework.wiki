@@ -129,6 +129,10 @@ Platform:
 1. `Platform::setWindowShowingOnTaskbar` - Toggles whether the window is shown on the taskbar. The default settings for the window are always `true`. Currently, this is only supported on X11. Wayland and Win32 support is coming soon.
 1. `Platform::getWindowShowingOnTaskbar` - Returns a bool used to check if the window is shown on the taskbar. The underlying boolean is toggled by `setWindowShowingOnTaskbar` even if the platform is not supported
 
+\* Developers of wallpaper managers should also disable displaying the window on the pager and taskbar, since wallpaper managers are always alive and not supposed to be focused on.
+
+---
+
 Resize:
 1. `setWindowResizeable` - Changes resize-ability of the window, not the setting
 1. `getWindowResizeableSetting` - Returns a reference to the setting that can be edited
