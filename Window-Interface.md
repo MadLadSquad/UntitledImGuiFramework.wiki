@@ -103,6 +103,16 @@ The functions are self-explanatory in what they do. However, we have to make som
 ## Notable functions
 The following functions are notable.
 
+Window settings:
+1. `setTitle` - Sets the title of the window
+1. `setIcon` - Sets the icon of the window
+1. `aspectRatio` - Returns the aspect ratio of the window
+1. `getCurrentWindowPosition` - Returns the position of the window
+1. `getLastWindowPosition` - Returns the last window position
+1. `getWindowPositionChange` - The delta of the current and last window positions
+1. `windowSize` - Returns the window size
+1. `close` - Closes the window and therefore the application.
+
 Platform:
 1. `Platform::setWindowAlwaysOnTop()` - Makes the window be always at the top of the screen. Useful for applications acting like status bars, IBus GUIs, etc. Currently, this is only supported on X11, Wayland and Win32 support is coming soon.
 
