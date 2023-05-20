@@ -52,3 +52,4 @@
 - Misc
   - [UX Tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/UX-Tips-and-MadLadSquad-UI-UX-design-guidelines)
   - [Applications using the framework](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Applications-using-the-framework)
+  - [Development tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Developer-tips)
