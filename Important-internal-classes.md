@@ -294,6 +294,8 @@ private:
 
     static void windowOSDragDropCallback(GLFWwindow* window, int count, const char** paths) noexcept;
 
+    static void windowErrorCallback(int code, const char* description) noexcept;
+
     void setWindowAlwaysOnTop() noexcept;
     void setWindowAlwaysBelow() noexcept;
     void disableWindowMoving() noexcept;
@@ -318,6 +320,8 @@ private:
     std::vector<std::function<void(Monitor&, MonitorState)>> windowMonitorCallbackList;
     std::vector<std::function<void(std::vector<FString>&)>> dragDropPathCallbackList;
     
+    std::vector<std::function<void(int, const char*)>> windowErrorCallbackList;
+
     std::vector<FString> dragDropPaths;
 
     std::vector<Monitor> monitors;
