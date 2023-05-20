@@ -6,6 +6,18 @@ The `Defines.hpp` header contains the following definitions:
 1. Defines the `std_filesystem` macro, to make working with older compilers that support `std::filesystem` as part of `std::experimental::filesystem` possible
 1. Defines the `IMGUI_START` macro that is called as the first thing in the entry point.
 
+It also defines the following strings that can be used to set the semantic type of a window in X11(more info on the [Window Interface page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface#notable-functions)). They look like this:
+```cpp
+#define X11_WINDOW_TYPE_DESKTOP "_NET_WM_WINDOW_TYPE_DESKTOP"
+#define X11_WINDOW_TYPE_DOCK "_NET_WM_WINDOW_TYPE_DOCK"
+#define X11_WINDOW_TYPE_TOOLBAR "_NET_WM_WINDOW_TYPE_TOOLBAR"
+#define X11_WINDOW_TYPE_MENU "_NET_WM_WINDOW_TYPE_MENU"
+#define X11_WINDOW_TYPE_UTILITY "_NET_WM_WINDOW_TYPE_UTILITY"
+#define X11_WINDOW_TYPE_SPLASH "_NET_WM_WINDOW_TYPE_SPLASH"
+#define X11_WINDOW_TYPE_DIALOG "_NET_WM_WINDOW_TYPE_DIALOG"
+#define X11_WINDOW_TYPE_NORMAL "_NET_WM_WINDOW_TYPE_NORMAL"
+```
+
 Additionally, it defines the `ComponentState` enum:
 ```cpp
 /**
