@@ -47,6 +47,8 @@ public:
 
         static void setWindowShowingOnTaskbar(bool bShowOnTaskbar) noexcept;
         static bool getWindowShowingOnTaskbar() noexcept;
+
+        static void setWindowType(const char* type) noexcept;
     };
 
     static void setWindowSizeInScreenCoords(FVector2 sz) noexcept;
@@ -99,7 +101,7 @@ public:
     static bool getWindowCurrentlyMaximised() noexcept;
 
     static Monitor getWindowMonitor() noexcept;
-    static void setWindowMonitor(Monitor monitor) noexcept;
+    static void setWindowMonitor(const Monitor& monitor) noexcept;
     static std::vector<Monitor>& getMonitors() noexcept;
 
     static std::vector<FString>& getOSDragDropStrings() noexcept;
@@ -129,7 +131,21 @@ Platform:
 1. `Platform::setWindowShowingOnTaskbar` - Toggles whether the window is shown on the taskbar. The default settings for the window are always `true`. Currently, this is only supported on X11. Wayland and Win32 support is coming soon.
 1. `Platform::getWindowShowingOnTaskbar` - Returns a bool used to check if the window is shown on the taskbar. The underlying boolean is toggled by `setWindowShowingOnTaskbar` even if the platform is not supported
 
-\* Developers of wallpaper managers should also disable displaying the window on the pager and taskbar, since wallpaper managers are always alive and not supposed to be focused on.
+### Setting the X11 window type
+The `Platform::setWindowType` function takes a C string that defines an X11 semantic window type as defined on [the X11 docs](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576). Each type is interpreted by the underlying window manager and handled with the correct features.
+
+Types defined as preprocessor definitions can be found in `Core/Defines.hpp` and look like this:
+```cpp
+#define X11_WINDOW_TYPE_DESKTOP "_NET_WM_WINDOW_TYPE_DESKTOP"
+#define X11_WINDOW_TYPE_DOCK "_NET_WM_WINDOW_TYPE_DOCK"
+#define X11_WINDOW_TYPE_TOOLBAR "_NET_WM_WINDOW_TYPE_TOOLBAR"
+#define X11_WINDOW_TYPE_MENU "_NET_WM_WINDOW_TYPE_MENU"
+#define X11_WINDOW_TYPE_UTILITY "_NET_WM_WINDOW_TYPE_UTILITY"
+#define X11_WINDOW_TYPE_SPLASH "_NET_WM_WINDOW_TYPE_SPLASH"
+#define X11_WINDOW_TYPE_DIALOG "_NET_WM_WINDOW_TYPE_DIALOG"
+#define X11_WINDOW_TYPE_NORMAL "_NET_WM_WINDOW_TYPE_NORMAL"
+```
+Read [the X11 documentation](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576) on this feature for more information on what is enabled/disabled with each window type.
 
 ---
 
