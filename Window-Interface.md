@@ -106,6 +106,8 @@ public:
 
     static std::vector<FString>& getOSDragDropStrings() noexcept;
     static void pushWindowOSDragDropCallback(const std::function<void(std::vector<FString>&)>& f) noexcept;
+
+    static void pushWindowErrorCallback(const std::function<void(int, const char*)>& f) noexcept;
 };
 ```
 The functions are self-explanatory in what they do. However, we have to make some distinctions.
@@ -113,7 +115,10 @@ The functions are self-explanatory in what they do. However, we have to make som
 ## Notable functions
 The following functions are notable.
 
-Window settings:
+### Error handling:
+By default errors are printed using the logger. To add additional handling use the `pushWindowErrorCallback` function with a callback of type `std::function<void(int, const char*)>`, where the first argument is the error code and the second is the UTF-8 error string
+
+### Window settings:
 1. `setTitle` - Sets the title of the window
 1. `setIcon` - Sets the icon of the window
 1. `aspectRatio` - Returns the aspect ratio of the window
@@ -123,7 +128,7 @@ Window settings:
 1. `windowSize` - Returns the window size
 1. `close` - Closes the window and therefore the application.
 
-Platform:
+### Platform:
 1. `Platform::setWindowAlwaysOnTop` - Makes the window be always at the top of the screen. Useful for applications acting like status bars, IBus GUIs, etc. Currently, this is only supported on X11. Wayland and Win32 support is coming soon.
 1. `Platform::setWindowAlwaysOnBottom` - Makes the window be always below all other windows. Useful for applications like desktop widgets and wallpaper managers. Currently, this is only supported on X11. Wayland and Win32 is coming soon.
 1. `Platform::setWindowShowingOnPager` - Toggles whether the window is shown on the pager. The default settings for the window are always `true`. Currently, this is only supported on X11. Wayland and Win32 support is coming soon.
@@ -131,7 +136,7 @@ Platform:
 1. `Platform::setWindowShowingOnTaskbar` - Toggles whether the window is shown on the taskbar. The default settings for the window are always `true`. Currently, this is only supported on X11. Wayland and Win32 support is coming soon.
 1. `Platform::getWindowShowingOnTaskbar` - Returns a bool used to check if the window is shown on the taskbar. The underlying boolean is toggled by `setWindowShowingOnTaskbar` even if the platform is not supported
 
-### Setting the X11 window type
+### Setting the X11 window type:
 The `Platform::setWindowType` function takes a C string that defines an X11 semantic window type as defined on [the X11 docs](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576). Each type is interpreted by the underlying window manager and handled with the correct features.
 
 Types defined as preprocessor definitions can be found in `Core/Defines.hpp` and look like this:
@@ -147,39 +152,37 @@ Types defined as preprocessor definitions can be found in `Core/Defines.hpp` and
 ```
 Read [the X11 documentation](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576) on this feature for more information on what is enabled/disabled with each window type.
 
----
-
-Resize:
+### Resize:
 1. `setWindowResizeable` - Changes resize-ability of the window, not the setting
 1. `getWindowResizeableSetting` - Returns a reference to the setting that can be edited
 1. `getWindowCurrentlyResizeable` - Returns the current resize-ability of the window
 1. `getWindowDecorationFrameDistances` - Returns the distance between the surface and the outside of the window decorations in `vec4` format, where `x` = `left`, `y` = `top`, `z` = `right`, `w` = `bottom`
 
-Visibility:
+### Visibility:
 1. `hideWindow`/`showWindow` - Hides/Shows the window, but doesn't change the setting
 1. `getWindowHiddenSetting` - Returns a reference to the setting value that can be changed and later saved
 1. `getWindowCurrentlyHidden` - Returns the current hidden state of the window
 1. `windowSurfaceTransparent` - Returns a reference to the setting for window transparency
 
-Focus:
+### Focus:
 1. `requestWindowAttention` - Flashes the window to request the attention of the user in a non-disruptive way. This might not be supported on all platforms
 1. `focusWindow` - Focuses on the window, but doesn't change the focused setting. In most cases, this is disruptive to the user, so consider using the `requestWindowAttention` function instead of this.
 1. `getWindowFocusedSetting` - Returns a reference to the focused setting
 1. `getWindowCurrentlyFocused` - Returns the current focused state of the window
 
-Decorations:
+### Decorations:
 1. `getWindowContentScale` - returns the content scale of the window, which can be used to scale things like UI elements correctly on the screen depending on the DPI
 1. `getCurrentWindowDecoratedState` - Returns the current decoration state of the window, not the setting
 1. `getWindowDecoratedSetting` - Returns a reference to the decorated setting
 1. `setWindowDecorated` - Sets the window decoration state
 1. `windowSurfaceTransparent` - Returns a reference to the surface transparency setting of the window
 
-Window iconification/minimisation:
+### Window iconification/minimisation:
 1. `iconifyWindow` - Iconifies/Minimizes the window
 1. `restoreWindowState` - Restores a window from iconification or maximisation
 1. `getWindowIconified` - Gets the current iconified state of the window
 
-Window size:
+### Window size:
 1. `maximiseWindow` - Maximises the window
 1. `getWindowMaximisedSetting` - Returns the window maximisation setting
 1. `getWindowCurrentlyMaximised` - Returns the current window maximisation state
@@ -187,7 +190,7 @@ Window size:
 1. `setSizeLimitByAspectRatio` - Sets the size limit by aspect ratio, can coexist with the other size limits setting. `-1` for no limit
 1. `getSizeLimits` - Returns the min and max size limits as a `vec4` where `x` = `min x`, `y` = `min y`, `z` = `max x` and `w` = `max w`
 
-OS drag drop API:
+### OS drag drop API:
 1. `getOSDragDropStrings` - Returns an array of strings returned by the OS when the drag drop event was executed(volatile, storing for a long time is not recommended)
 1. `pushWindowOSDragDropCallback` - Adds a callback function to be called when the window receives an OS drag drop event
 
@@ -237,8 +240,6 @@ enum MonitorState
 ---
 
 Once a monitor is retrieved, the `Window::setWindowMonitor` function can be used to move the window to another monitor. The underlying behaviour of this function moves the window to coordinates `(0;0)` of the new monitor, preserves the old width and height and uses the new monitor's refresh rate
-
-
 
 ## Settings
 Window settings are saved to `Config/Core/Window.yaml` and look like this:
