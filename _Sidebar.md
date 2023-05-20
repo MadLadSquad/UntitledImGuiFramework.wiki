@@ -35,8 +35,6 @@
         - DBus utilities
         - Polkit utilities
         - XDG integration
-        - X11 integration
-        - Wayland integration
     - Audio
     - Video
     - Networking
