@@ -44,7 +44,6 @@ Core:
 | CLI    | CLI Parser | UCLI Parser  | MadLadSquad                                 | [GitHub](https://github.com/MadLadSquad/UntitledCLIParser) |
 | Knobs  | Widget     | imgui-knobs  | [altschuler](https://github.com/altschuler) | [GitHub](https://github.com/altschuler/imgui-knobs)   |
 | I18N   | I18N       | UI18N        | MadLadSquad                                 | [GitHub](https://github.com/MadLadSquad/UntitledI18N) |
-| Net    | Network    | curl         | [curl Project](https://curl.se/)            | [Website](https://curl.se/)                           |
 | Plot   | Widget     | implot       | [epezent](https://github.com/epezent/)      | [GitHub](https://github.com/epezent/implot)           |
 | Spin   | Widget     | imspinner    | [dalerank](https://github.com/dalerank/)    | [GitHub](https://github.com/dalerank/imspinner)       |
 | Text   | Widgets    | UTextUtils \*| MadLadSquad                                 | [GitHub](https://github.com/MadLadSquad/UntitledTextUtils) | 
