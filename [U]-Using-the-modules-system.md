@@ -9,7 +9,6 @@ Here is a list of the documentation for the different modules:
 - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
 - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
 - OS
-  - OS theming
   - Native bar interactions
   - Notifications
   - System wide theming
@@ -21,11 +20,6 @@ Here is a list of the documentation for the different modules:
     - DBus utilities
     - Polkit utilities
     - XDG integration
-    - X11 integration
-    - Wayland integration
-- Audio
-- Video
-- Networking
 
 ## Information before you start
 ### Modules interface and config
@@ -44,4 +38,4 @@ struct ModuleSettings
 Every module entry contains information on how to use the different data presented here.
 
 ## Checking if a module is enabled at runtime
-Especially on Unix based systems, it often happens that the framework is packaged globally, this means, however, that you need to check for modules at run time, since they will all be enabled at compile time. To do this use the static member variables of the `Module` interface. They map exactly 1:1 with the module names defined in `uvproj.yaml` file.
+Especially on Unix based systems, it often happens that the framework is packaged globally, this means, however, that you need to check for modules at run time, since they will all be enabled at compile time. To do this, use the static member variables of the `Module` interface. They map exactly 1:1 with the module names defined in `uvproj.yaml` file.
