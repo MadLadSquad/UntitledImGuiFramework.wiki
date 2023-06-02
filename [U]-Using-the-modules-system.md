@@ -1,5 +1,5 @@
 Here is a list of the documentation for the different modules:
-- [Locale](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Localization-Module)
+- [i18n](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/I18N-Module)
 - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
 - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
 - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
