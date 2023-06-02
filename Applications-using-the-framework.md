@@ -41,7 +41,6 @@ Core:
 1 dependency modules:
 | Module | Type       | Name         | Developer                                   | Links                                                 |
 | -------|------------|--------------|---------------------------------------------|-------------------------------------------------------|
-| Audio  | Audio      | OpenAl-soft  | [kcat](https://github.com/kcat/)            | [GitHub](https://github.com/kcat/openal-soft)         |
 | CLI    | CLI Parser | UCLI Parser  | MadLadSquad                                 | [GitHub](https://github.com/MadLadSquad/UntitledCLIParser) |
 | Knobs  | Widget     | imgui-knobs  | [altschuler](https://github.com/altschuler) | [GitHub](https://github.com/altschuler/imgui-knobs)   |
 | I18N   | I18N       | UI18N        | MadLadSquad                                 | [GitHub](https://github.com/MadLadSquad/UntitledI18N) |
@@ -50,7 +49,6 @@ Core:
 | Spin   | Widget     | imspinner    | [dalerank](https://github.com/dalerank/)    | [GitHub](https://github.com/dalerank/imspinner)       |
 | Text   | Widgets    | UTextUtils \*| MadLadSquad                                 | [GitHub](https://github.com/MadLadSquad/UntitledTextUtils) | 
 | Toggle | Widget     | imgui_toggle | [cmdwtf](https://github.com/cmdwtf)         | [GitHub](https://github.com/cmdwtf/imgui_toggle)      |
-| Video  | Video      | 
 
 OS Module:
 | Module | Type    | Name          | Developer                               | Links                                                        |
