@@ -23,7 +23,6 @@
     - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
     - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
     - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
-      - OS theming
       - Native bar interactions
       - Notifications
       - System wide theming
@@ -35,9 +34,6 @@
         - DBus utilities
         - Polkit utilities
         - XDG integration
-    - Audio
-    - Video
-    - Networking
 - Advanced content
   - Multithreading
   - [Loading dynamic libraries at runtime](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Loading-dynamic-libraries-at-runtime)
