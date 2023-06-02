@@ -1,5 +1,5 @@
 Here is a list of the documentation for the different modules:
-- [i18n](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/I18N-Module)
+- [I18N](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/I18N-Module)
 - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
 - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
 - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
