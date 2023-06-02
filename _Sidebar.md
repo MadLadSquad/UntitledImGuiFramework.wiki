@@ -19,7 +19,6 @@
     - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
     - [Toggles](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Toggles-module)
     - Text Utils
-    - Markdown
     - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
     - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
     - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
