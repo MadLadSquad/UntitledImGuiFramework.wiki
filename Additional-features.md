@@ -25,9 +25,13 @@ public:
     void init(String file) noexcept;
 
     // Loads the image for regular OpenGL/Vulkan usage.
-    void load() noexcept;
+    // Event Safety - Post-begin
+    void load(void* data = nullptr, uint32_t x = 0, uint32_t y = 0, uint32_t depth = 0, bool bFreeImageData = true,
+              const std::function<void(void*)>& freeFunc = defaultFreeFunc) noexcept;
     // Loads the image for dear imgui OpenGL/Vulkan usage
-    void loadImGui() noexcept;
+    // Event Safety - Post-begin
+    void loadImGui(void* data = nullptr, uint32_t x = 0, uint32_t y = 0, uint32_t depth = 0, bool bFreeImageData = true,
+                   const std::function<void(void*)>& freeFunc = defaultFreeFunc) noexcept;
 
     // Returns the image buffer
     [[nodiscard]] const uint32_t& get() const noexcept;
@@ -63,6 +67,21 @@ When loading for an OpenGL or Vulkan context, the `use` function can be used to 
 Finally, when destroying the image, call the `clear` function or the destructor.
 
 To get the size of the image as a `FVector2` call `size`, to get the image ID, call `get`.
+
+### Loading custom images
+To load custom images, simply call `load` or `loadImGui` by overriding the default arguments, like this:
+```cpp
+void* data = nullptr;
+uint32_t x = 0;
+uint32_t y = 0;
+uint32_t depth = 0;
+
+Texture texture;
+... // Load data here
+texture.loadImGui(data, x, y, depth, false)
+... // Free image data here
+```
+When the `bFreeImageData` argument is set to `false` we will not call the free function on the data in the `load` and `loadImGui` functions. If set to `true`, it calls the default free function, which simply calls the C `free` function. Alternatively, you can overload the `freeFunc` argument to include a custom free function.
 
 ### Event safety
 The following functions are flagged as `Any time`:
