@@ -38,7 +38,7 @@ Core:
 | IDE/Compiler      | VS/MSVC     | [Microsoft](https://visualstudio.microsoft.com/) | [Website](https://visualstudio.microsoft.com/)       |
 | Unix Shell        | Bash        | [GNU](https://www.gnu.org/)                      | [Website](https://www.gnu.org/software/bash/)        |
 
-1 dependency modules:
+Single dependency modules:
 | Module | Type       | Name         | Developer                                   | Links                                                 |
 | -------|------------|--------------|---------------------------------------------|-------------------------------------------------------|
 | CLI    | CLI Parser | UCLI Parser  | MadLadSquad                                 | [GitHub](https://github.com/MadLadSquad/UntitledCLIParser) |
@@ -50,15 +50,15 @@ Core:
 | Toggle | Widget     | imgui_toggle | [cmdwtf](https://github.com/cmdwtf)         | [GitHub](https://github.com/cmdwtf/imgui_toggle)      |
 
 OS Module:
-| Module | Type    | Name          | Developer                               | Links                                                        |
-| -------|---------|---------------|-----------------------------------------|--------------------------------------------------------------|
-| Notify | Notify  | UNotify \*    | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledNotify)      |
-| Theme  | Theming | UTheme \*     | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledDETheme)     |
-| Font   | Utility | UFontUtils \* | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledFontUtils)   |
+| Module | Type    | Name           | Developer                               | Links                                                        |
+| -------|---------|----------------|-----------------------------------------|--------------------------------------------------------------|
+| Notify | Notify  | UNotify \*     | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledNotify)      |
+| Theme  | Theming | UTheme \*      | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledDETheme)     |
+| Font   | Utility | UFontUtils \*  | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledFontUtils)   |
 | Polkit | Utility | UPolkitUtils \*| MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledPolkitUtils) |
-| Polkit | Polkit  | Polkit        | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/polkit/polkit)       |
-| DBus   | Utility | UDBusUtils \* | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledDBusUtils)   |
-| DBus   | DBus    | DBus          | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/dbus/dbus)           |
-| Exec   | Utility | UExec         | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledExec)        |
+| Polkit | Polkit  | Polkit         | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/polkit/polkit)       |
+| DBus   | Utility | UDBusUtils \*  | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledDBusUtils)   |
+| DBus   | DBus    | DBus           | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/dbus/dbus)           |
+| Exec   | Utility | UExec          | MadLadSquad                             | [GitHub](https://github.com/MadLadSquad/UntitledExec)        |
 
 \* Not yet released
