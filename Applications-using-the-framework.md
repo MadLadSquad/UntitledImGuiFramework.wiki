@@ -26,8 +26,8 @@ Core:
 | OpenGL Loader     | GLEW        | [nigels-com](https://github.com/nigels-com/)     | [GitHub](https://github.com/nigels-com/glew)         |
 | Windowing Library | GLFW        | [GLFW Project](https://www.glfw.org/)            | [GitHub](https://github.com/glfw/glfw)               |
 | GUI Library       | Dear imgui  | [ocornut](https://github.com/ocornut)            | [GitHub](https://github.com/ocornut/imgui)           |
-| Logging Library   | UntitledLog | MadLadSquad                                      | [GitHub](https://github.com/MadLadSquad/UntitledLog) |
-| SO Loader         | URLL        | MadLadSquad                                      | [GitHub](https://github.com/MadLadSquad/UntitledRuntimeLibraryLoader) |
+| Logging Library   | UntitledLog | [MadLadSquad](https://madladsquad.com)           | [GitHub](https://github.com/MadLadSquad/UntitledLog) |
+| SO Loader         | URLL        | [MadLadSquad](https://madladsquad.com)           | [GitHub](https://github.com/MadLadSquad/UntitledRuntimeLibraryLoader) |
 | Image Loader      | stb_image   | [nothings](https://github.com/nothings)          | [GitHub](https://github.com/nothings/stb)            |
 | YAML Parser       | yaml-cpp    | [jbeder](https://github.com/jbeder)              | [GitHub](https://github.com/jbeder/yaml-cpp)         |
 | Build System      | CMake       | [Kitware](https://www.kitware.com/)              | [Website](https://cmake.org/)                        |
