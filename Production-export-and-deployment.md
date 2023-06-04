@@ -99,7 +99,6 @@ Logger::setLogOperation(UVK_LOG_OPERATION_FILE_AND_TERMINAL); // Sets the loggin
 ```
 
 \* Please keep in mind that the terminal/console will be hidden when compiling for production on Windows
-```
 
 ## Define your application distribution type
 There are 2 variables that define your distribution type:
