@@ -59,3 +59,67 @@ additional-installs:
     - file: test.txt
       directory: "tmp/"
 ```
+
+Tip: When installing on Unix systems, try to also consider the [XDG Base directory specification](https://specifications.freedesktop.org/basedir-spec/latest/index.html) when deciding on installation directories.
+
+## Windows
+On Windows, there is no directory structure similar to that on Unix systems. For that reason, we install all files under `C:/Program Files/<Your application here>`, because most applications are installed there. Therefore, it makes sense to the user to also find your application there.
+
+As on Unix, you can also override this directory like this:
+```yaml
+install-override:
+  windows:
+    framework-library-dir: "C:/Program Files/"
+    framework-application-library-dir: "C:/Program Files/"
+    application-binary-dir: "C:/Program Files/"
+    config-dir: "C:/Program Files/"
+    content-dir: "C:/Program Files/"
+```
+The folder for the application will be created automatically.
+
+Furthermore, additional installation directives can also be added, just like on Unix:
+```yaml
+additional-installs:
+  window:
+    - file: test.txt
+      directory: "C:/"
+```
+
+# Compiling for production
+This section will detail all steps to compile your application for production
+
+## Files and directory access
+TODO: Document usage of directory constants
+
+## Enable file logging
+To enable file logging, call the following functions:
+```cpp
+Logger::setCurrentLogFile("log.txt"); // Replace this with any other file name and location
+Logger::setLogOperation(UVK_LOG_OPERATION_FILE_AND_TERMINAL); // Sets the logging mode to file and terminal
+```
+
+\* Please keep in mind that the terminal/console will be hidden when compiling for production on Windows
+```
+
+## Define your application distribution type
+There are 2 variables that define your distribution type:
+1. `vendored` - Means that all libraries including the framework will not be dynamically linked from the same libraries in PATH
+1. `static` - Will compile the framework, application library and executable into a single executable(libraries will be linked dynamically)
+
+This can be defined in the `uvproj.yaml` like this:
+```yaml
+name: "ude-welcome"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+vendored: false
+static: false
+```
+
+### Unix
+On Unix systems, it's recommended that you do not enable `vendored` builds, as the framework may already be installed globally.
+
+### Windows
+On Windows systems, it's recommended that you run a `vendored` build. Static builds are also recommended, except for cases where plugin support for the application is enabled
+
+## Export using the UVKBuildTool
+TODO
