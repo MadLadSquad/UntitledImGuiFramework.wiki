@@ -38,7 +38,7 @@
   - [Loading dynamic libraries at runtime](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Loading-dynamic-libraries-at-runtime)
   - [Understanding the library layout](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)
   - Adding plugin support to your application
-  - Production export and deployment
+  - [Production export and deployment](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment)
 - Developer and contributor resources
   - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
   - [Important internal classes](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes)
