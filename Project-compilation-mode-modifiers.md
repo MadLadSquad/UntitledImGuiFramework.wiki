@@ -38,7 +38,7 @@ option(BUILD_VARIANT_STATIC "Builds the Framework, application library(exists on
 ```
 
 ### Exports
-When enabled, the `BUILD_VARIANT_STATIC` macro is defined.
+When enabled, the `UIMGUI_BUILD_VARIANT_STATIC` macro is defined.
 
 ## `BUILD_VARIANT_VENDOR` option
 Coming soon!
