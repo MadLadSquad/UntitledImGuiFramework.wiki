@@ -37,8 +37,51 @@ option(BUILD_VARIANT_STATIC "Builds the Framework, application library(exists on
     executable binary" ON)
 ```
 
+---
+
+Additionally, to be able to export to production in static mode, overriding the default setting in the `uvproj.yaml` file is also needed. By default, it should look like this:
+```yaml
+name: "MyApplication"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+build-mode-static: false
+build-mode-vendor: true
+```
+Changing the `build-mode-static` field enabled/disables static mode
+
 ### Exports
 When enabled, the `UIMGUI_BUILD_VARIANT_STATIC` macro is defined.
 
 ## `BUILD_VARIANT_VENDOR` option
-Coming soon!
+The `BUILD_VARIANT_VENDOR` option allows the user to change which libraries the framework and application uses when compiling. By default, it is set to `ON`, which will use the framework's vendored third party libraries, otherwise it will search for the system equivalents.
+
+### Enabling static mode
+Note: Setting vendored mode to `OFF` is not supported on Windows. Changes to the setting will not take effect.
+
+To enable it, use the CMake CLI like this:
+```bash
+cmake .. -DBUILD_VARIANT_VENDOR=ON
+```
+or hardcode the `CMakeLists.txt` file where the following line:
+```cmake
+option(BUILD_VARIANT_VENDOR "If set to OFF will use the globally installed framework(not available on Windows)" ON)
+```
+should look like this:
+```cmake
+option(BUILD_VARIANT_VENDOR "If set to OFF will use the globally installed framework(not available on Windows)" OFF)
+```
+
+---
+
+Additionally, to be able to export to production in vendor mode, overriding the default setting in the `uvproj.yaml` file is also needed. By default, it should look like this:
+```yaml
+name: "MyApplication"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+build-mode-static: false
+build-mode-vendor: true
+```
+Changing the `build-mode-vendor` field enabled/disables static mode
+
+### Exports
+When enabled, the `UIMGUI_BUILD_VARIANT_VENDOR` macro is enabled.
