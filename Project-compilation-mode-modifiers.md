@@ -47,7 +47,7 @@ engine-version: "1.0.0.0"
 build-mode-static: false
 build-mode-vendor: true
 ```
-Changing the `build-mode-static` field enabled/disables static mode
+Changing the `build-mode-static` field, enabled/disables static mode
 
 ### Exports
 When enabled, the `UIMGUI_BUILD_VARIANT_STATIC` macro is defined.
@@ -81,7 +81,7 @@ engine-version: "1.0.0.0"
 build-mode-static: false
 build-mode-vendor: true
 ```
-Changing the `build-mode-vendor` field enabled/disables static mode
+Changing the `build-mode-vendor` field, enabled/disables static mode
 
 ### Exports
 When enabled, the `UIMGUI_BUILD_VARIANT_VENDOR` macro is enabled.
