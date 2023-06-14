@@ -48,7 +48,7 @@ public:
         static void setWindowShowingOnTaskbar(bool bShowOnTaskbar) noexcept;
         static bool getWindowShowingOnTaskbar() noexcept;
 
-        static void setWindowType(const char* type) noexcept;
+        static void setWindowType(String type) noexcept;
     };
 
     static void setWindowSizeInScreenCoords(FVector2 sz) noexcept;
@@ -107,7 +107,7 @@ public:
     static std::vector<FString>& getOSDragDropStrings() noexcept;
     static void pushWindowOSDragDropCallback(const std::function<void(std::vector<FString>&)>& f) noexcept;
 
-    static void pushWindowErrorCallback(const std::function<void(int, const char*)>& f) noexcept;
+    static void pushWindowErrorCallback(const std::function<void(int, String)>& f) noexcept;
 };
 ```
 The functions are self-explanatory in what they do. However, we have to make some distinctions.
