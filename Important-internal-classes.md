@@ -21,7 +21,6 @@ It also defines the following strings that can be used to set the semantic type 
 #define X11_WINDOW_TYPE_DIALOG "_NET_WM_WINDOW_TYPE_DIALOG"
 #define X11_WINDOW_TYPE_NORMAL "_NET_WM_WINDOW_TYPE_NORMAL"
 ```
-```
 
 ## Core/Global
 This class defines the `Global` class, which stores global data used internally, such as pointers to the `Instance` and `RendererInternal` classes and the single instances of the `WindowInternal` and `ModulesManager` classes.
