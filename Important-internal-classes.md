@@ -59,35 +59,48 @@ It also has the `init` member function, which is equivalent to the `Begin` event
 ## Core/Types.hpp
 It defines the following types:
 ```cpp
-struct UIMGUI_PUBLIC_API FVector2
-{
-    float x{};
-    float y{};
-};
-
-struct UIMGUI_PUBLIC_API FVector
-{
-    float x{};
-    float y{};
-    float z{};
-};
-
-struct UIMGUI_PUBLIC_API FVector4
-{
-    float x{};
-    float y{};
-    float z{};
-    float w{};
-};
+// Redefine for C++
+typedef UImGui_FVector2 FVector2;
+typedef UImGui_FVector FVector;
+typedef UImGui_FVector4 FVector4;
+typedef UImGui_String String;
+typedef std::string FString;
 
 YAML::Emitter& operator<<(YAML::Emitter& out, const FVector4& vect) noexcept;
 YAML::Emitter& operator<<(YAML::Emitter& out, const FVector& vect) noexcept;
 YAML::Emitter& operator<<(YAML::Emitter& out, const FVector2& vect) noexcept;
-
-typedef std::string FString;
-typedef const char* String;
 ```
-and also calls `using namespace UVKLog;` to remove the `UVKLog` namespace when logging
+and also calls `using namespace UVKLog;` to remove the `UVKLog` namespace when logging.
+
+The above type definitions are imported from the C API at `CTypes.h`, which looks like this:
+```cpp
+struct UIMGUI_PUBLIC_API UImGui_FVector2_I
+{
+    float x;
+    float y;
+};
+
+struct UIMGUI_PUBLIC_API UImGui_FVector_I
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct UIMGUI_PUBLIC_API UImGui_FVector4_I
+{
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+typedef const char* UImGui_String;
+
+typedef struct UImGui_FVector2_I UImGui_FVector2;
+typedef struct UImGui_FVector_I UImGui_FVector;
+typedef struct UImGui_FVector4_I UImGui_FVector4;
+```
 
 The 3 `operator<<` overrides allow our vector types to easily be output to YAML. Additionally, the following class definitions allow us to easily load YAML into those types:
 ```cpp
