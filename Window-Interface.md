@@ -275,3 +275,10 @@ maximised: false
 
 ## Event safety
 The entire module is flagged as event safe at `Begin`.
+
+## C API
+The C API is the same as the C++ API, except that all function names are prefixed with the following strings:
+1. `UImGui_Window_` - For regular window insterface functions
+1. `UImGui_Window_Platform_` - For platform functions
+
+Callbacks use the default C alternatives, as documented [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
