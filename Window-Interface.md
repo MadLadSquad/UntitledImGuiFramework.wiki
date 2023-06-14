@@ -139,7 +139,7 @@ By default errors are printed using the logger. To add additional handling use t
 ### Setting the X11 window type:
 The `Platform::setWindowType` function takes a C string that defines an X11 semantic window type as defined on [the X11 docs](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576). Each type is interpreted by the underlying window manager and handled with the correct features.
 
-Types defined as preprocessor definitions can be found in `Core/Defines.hpp` and look like this:
+Types defined as preprocessor definitions can be found in `CDefines.hpp` and look like this:
 ```cpp
 #define X11_WINDOW_TYPE_DESKTOP "_NET_WM_WINDOW_TYPE_DESKTOP"
 #define X11_WINDOW_TYPE_DOCK "_NET_WM_WINDOW_TYPE_DOCK"
