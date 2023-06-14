@@ -2,9 +2,13 @@ Here, we will document important internal classes.
 
 ## Core/Defines.hpp
 The `Defines.hpp` header contains the following definitions:
-1. Defines `__declspec(dllimport)`/`__declspec(dllexport)` when compiling for Windows
 1. Defines the `std_filesystem` macro, to make working with older compilers that support `std::filesystem` as part of `std::experimental::filesystem` possible
 1. Defines the `IMGUI_START` macro that is called as the first thing in the entry point.
+1. Creates C++ type definitions for `ComponentType` and `ComponentState`
+
+The C alternative, `CDefines.h`, defines the following:
+1. Defines `__declspec(dllimport)`/`__declspec(dllexport)` when compiling for Windows
+1. The C implementation of `UImGui_ComponentType` and `UImGui_ComponentState`.
 
 It also defines the following strings that can be used to set the semantic type of a window in X11(more info on the [Window Interface page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface#notable-functions)). They look like this:
 ```cpp
@@ -17,38 +21,6 @@ It also defines the following strings that can be used to set the semantic type 
 #define X11_WINDOW_TYPE_DIALOG "_NET_WM_WINDOW_TYPE_DIALOG"
 #define X11_WINDOW_TYPE_NORMAL "_NET_WM_WINDOW_TYPE_NORMAL"
 ```
-
-Additionally, it defines the `ComponentState` enum:
-```cpp
-/**
- * @brief The ComponentState enum defines 3 fields that represent the event state of the given component, the given
- * component can then check its own state(if in PAUSED or RUNNING state) and call specific components of its event
- * functions. The OFF state is there to make it easy to fully shut down a component until the program closes
- */
-enum ComponentState
-{
-    // The component is not running but its events are still running
-    UIMGUI_COMPONENT_STATE_PAUSED,
-    // The component is running
-    UIMGUI_COMPONENT_STATE_RUNNING,
-    // The component is not running and its events are not running, only the constructor and destructor are called
-    UIMGUI_COMPONENT_STATE_OFF,
-};
-```
-And the `ComponentType` enum:
-```cpp
-/**
- * @brief An enum that defines component types to be used by various functions
- * @var UIMGUI_COMPONENT_TYPE_INLINE - Defines an inline component
- * @var UIMGUI_COMPONENT_TYPE_TITLEBAR - Defines a titlebar component
- * @var UIMGUI_COMPONENT_PYE_WINDOW - Defines a window component
- */
-enum [[maybe_unused]] ComponentType
-{
-    UIMGUI_COMPONENT_TYPE_INLINE,
-    UIMGUI_COMPONENT_TYPE_TITLEBAR,
-    UIMGUI_COMPONENT_TYPE_WINDOW
-};
 ```
 
 ## Core/Global
