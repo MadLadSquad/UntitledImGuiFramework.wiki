@@ -1,24 +1,31 @@
-In order to allow for efficient C/C++ plugin support and distribution on platforms like Linux, the framework uses a specific build system and library layout.
+The framework has multiple packaging modes. This page serves as an introduction to them and their subsequent library and executable layouts.
 
-There are 3 binaries:
-1. The framework library
-1. The application library
-1. The application executable
+## Static vs. Shared mode
+When compiling in static mode, all framework, application and wrapper executable code is packaged into a single executable. In shared mode, depending on the platform, the framework, application and wrapper executable are separate atoms that are loaded at runtime. More information below:
 
-## The framework library
-The framework library is the code that the framework provides, which includes all modules and wrappers around them. For personal usage, you can customize the build system to disable the module at compile time. This can also be useful if compiling as a static application instead of a full library. Disabling features at compile time is also an OK thing to do on platforms like Windows.
+## Shared mode Windows
+On Windows, shared mode produces 2 binaries:
+1. The `framework-application` library
+1. The wrapper executable
 
-On Linux and other Unix-like systems where libraries are included globally, the global framework library shall be installed and be compiled with the complete module feature set, as to not result in breakages of software using the library.
+The `framework-application` library combines the code of the framework and application into a single DLL, which is then loaded by the wrapper executable or by plugins. 
 
-## The application library
-The application library contains all code for the application built on top of the framework, this includes all code under `Source/`.
+This approach is different from Unix, where there are 3 binaries. This is mainly caused by restrictions placed on us by MSVC and on us trying to discourage shipping the framework system-wide.
 
-In general, creating a C API as part of the application library is advised in cases where you might want to add modding/plugin support to it.
+---
 
-## The application executable
-The application executable is a simple executable that is created automatically by the `UVKBuildTool`, its entire job is to load the application and framework libraries and any mods/plugins that are provided using the standardized plugin interface under a `uvproj.yaml` file.
+Because the library is not supposed to be shipped globally, disabling modules at compile time is a fine thing to do.
 
-## Static compilation and notes for Windows
-In general if you don't want to add modding and want a completely self-contained application, you can completely compile the libraries as static ones, this way instead of 3 binaries you get only 1.
+## Shared mode on Unix
+On Unix-based systems, shared mode produces 3 binaries:
+1. Framework library
+1. Application library
+1. Wrapper executable
 
-On Windows, it's advisable you compile statically if you don't want mod support. If you want mod support, you can additionally compile your application in "2 in 1 mode" which compiles the application and framework libraries into a single library, or you can go the Unix route and compile all 3 binaries as specified above.
+In most cases, the framework library, produced by building the application locally, is used only in development, as the same application deployed as a production package may use the system-wide framework library.
+
+The application library is a shared library that contains all source code under `Source/`.
+
+---
+
+This layout is preferable on Unix systems, as the framework library can be shipped globally, while allowing plugins to access application code through the application library.
