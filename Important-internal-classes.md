@@ -154,6 +154,15 @@ namespace YAML
 }
 ```
 
+## Core/CDeallocation.hpp
+This file contains a struct that stores some intermediate data for the C API. The max memory complexity is estimated at somewhere below 100% more memory. THe struct currently looks like this:
+```cpp
+struct UIMGUI_PUBLIC_API CDeallocationStruct
+{
+    std::vector<FString> keyStrings;
+};
+```
+
 ## Modules/Manager/ModulesManager
 This file defines the internal `ModulesManager` class, the `Modules` interface and the `ModuleSettings` struct.
 
