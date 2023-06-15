@@ -23,8 +23,8 @@ Here is a list of the documentation for the different modules:
 ## Information before you start
 ### Modules interface and config
 Modules also have an interface related to them, the `Modules` interface. It controls the modules and their settings. There are 2 functions under it:
-1. `data`
-1. `save` - Saves the module settings to `Config/Core/Modules.yaml`
+1. `data` or `UImGui_Modules_data` in C
+1. `save` or `UImGui_Modules_save` in C - Saves the module settings to `Config/Core/Modules.yaml`
 1. `get` - Returns a reference to the backend class
 
 The `data` returns a reference of type `ModuleSettings` that looks like this:
@@ -32,9 +32,28 @@ The `data` returns a reference of type `ModuleSettings` that looks like this:
 struct ModuleSettings
 {
     size_t maxTransactions = 100;
+    
+    bool os;
+    bool dbus;
+    bool uexec;
+    bool theming;
+    bool notifications;
+    bool polkit;
+    bool ufont;
+    bool i18n;
+    bool undo_redo;
+    bool plotting;
+    bool knobs;
+    bool spinners;
+    bool toggles;
+    bool text_utils;
+    bool cli_parser;
 };
 ```
-Every module entry contains information on how to use the different data presented here.
+Every module entry contains information on how to use the different data presented here. 
 
-## Checking if a module is enabled at runtime
-Especially on Unix based systems, it often happens that the framework is packaged globally, this means, however, that you need to check for modules at run time, since they will all be enabled at compile time. To do this, use the static member variables of the `Module` interface. They map exactly 1:1 with the module names defined in `uvproj.yaml` file.
+---
+
+The booleans, at the bottom of the struct, can be used to check if a module is enabled at runtime. On Unix systems, where the 3-library layout is used(more information [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)), distributions may package the framework as a system-wide library. Because of this, however, all modules need to be enabled at compile time, as this may break specific applications.
+
+For exactly this reason, runtime module checking is needed for per-project module settings. These booleans map almost 1:1 to the ones in `uvproj.yaml`.
