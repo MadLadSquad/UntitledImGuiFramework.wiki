@@ -48,3 +48,21 @@ The following members of the `Renderer` interface are marked as `Any time`:
 1. `saveSettings()`
 
 The rest are marked as `Begin`.
+
+## C API
+The C API is the same as the C++ one, but using standard C API semantics such as prefixing each function with `UImGui_Renderer_`, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). The API looks like this:
+```cpp
+// Event Safety - Any time
+UImGui_RendererData* UImGui_Renderer_data();
+// Event Safety - Any time
+void UImGui_Renderer_saveSettings();
+
+// Event Safety - begin, post-begin
+UImGui_String UImGui_Renderer_getVendorString();
+// Event Safety - begin, post-begin
+UImGui_String UImGui_Renderer_getAPIVersion();
+// Event Safety - begin, post-begin
+UImGui_String UImGui_Renderer_getGPUName();
+// Event Safety - begin, post-begin
+UImGui_String UImGui_Renderer_getDriverVersion();
+```
