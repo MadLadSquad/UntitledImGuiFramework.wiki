@@ -118,3 +118,28 @@ The entire module is flagged as event safe at `Any time`, except for the followi
 1. `getRawMouseMotion`
 1. `setLockKeyMods`
 1. `getLockKeyMods`
+
+## C API
+The C API implements its own `InputAction` struct, called `UImGui_CInputAction`. It looks like this:
+```cpp
+struct UImGui_CInputAction_I
+{
+    const char* name;
+
+    uint16_t* keyCodes;
+    size_t keyCodesSize;
+
+    uint8_t state;
+};
+```
+
+The C API also defines the `UImGui_CursorVisibilityState` enum, which, in the C++ API, is `typedef`-ed to `CursorVisiblityState`:
+```cpp
+enum UImGui_CursorVisibilityState
+{
+    UIMGUI_CURSOR_VISIBILITY_STATE_NORMAL = 0x00034001,
+    UIMGUI_CURSOR_VISIBILITY_STATE_HIDDEN = 0x00034002,
+    UIMGUI_CURSOR_VISIBILITY_STATE_DISABLED = 0x00034003
+};
+```
+The functions, part of the C API, are the same, except that they are prefixed with `UImGui_Input_` and that the `getActions()` function is not available. They follow the basic C API development conventions, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
