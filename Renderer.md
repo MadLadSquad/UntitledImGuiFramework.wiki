@@ -25,7 +25,7 @@ struct RendererData
     float sampleRateShadingMult = 0.0f; // Multiplier for sample rate shading, the higher = less performance but more quality
 };
 ```
-You can see descriptions in the code comments above.
+You can see descriptions in the code comments above. It is defined as part of the C API under `C/Internal/RendererData.h`.
 
 The `saveSettings` function saves the settings in this struct to the Renderer config file under `Config/Core/Renderer.yaml`.
 
