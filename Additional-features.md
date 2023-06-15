@@ -99,6 +99,16 @@ The following are flagged as `Post-begin`:
 1. `load`
 1. `loadImGui`
 
+### Texture C API
+The C API for the texture uses the standard conventions for the C API, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). It uses the same function names as the C++ ones, but they are prefixed with `UImGui_Texture_`. 
+
+Additionally, because the C API uses functions instead of a class with members, the data for the texture must be managed by the user. This is why, all functions part of the Texture C API take `UImGui_TextureData*` as their first argument. Therefore, to create a texture in the C API, you need the following code:
+```cpp
+UImGui_TextureData data;
+UImGui_Texture_init(&data, "your-texture-here.png");
+... // load texture here
+```
+
 ## Overrides for functions with `bool* p_open`
 Each UI component has a `ComponentState` enum member that looks like this:
 ```cpp
