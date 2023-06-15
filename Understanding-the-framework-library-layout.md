@@ -1,7 +1,7 @@
 The framework has multiple packaging modes. This page serves as an introduction to them and their subsequent library and executable layouts.
 
 ## Static vs. Shared mode
-When compiling in static mode, all framework, application and wrapper executable code is packaged into a single executable. In shared mode, depending on the platform, the framework, application and wrapper executable are separate atoms that are loaded at runtime. More information below:
+When compiling in static mode, all framework, application and wrapper executable code is packaged into a single executable. In shared mode, depending on the platform, the framework, application and wrapper executable are separate atoms that are loaded at runtime. More information below.
 
 ## Shared mode Windows
 On Windows, shared mode produces 2 binaries:
