@@ -108,6 +108,7 @@ public:
     static void pushWindowOSDragDropCallback(const std::function<void(std::vector<FString>&)>& f) noexcept;
 
     static void pushWindowErrorCallback(const std::function<void(int, String)>& f) noexcept;
+    static WindowInternal& get() noexcept; // This returns the internal window data, do not use
 };
 ```
 The functions are self-explanatory in what they do. However, we have to make some distinctions.
