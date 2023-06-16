@@ -282,3 +282,7 @@ The C API is the same as the C++ API, except that all function names are prefixe
 1. `UImGui_Window_Platform_` - For platform functions
 
 Callbacks use the default C alternatives, as documented [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
+
+Functions not included in the C API:
+1. `getOsDragDropStrings`
+1. `get` - This is internal code
