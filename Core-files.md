@@ -48,3 +48,6 @@ The `Utils` folder contains the following files:
 
 ## Framework.hpp
 Includes header files that are going to be used by all files generated under the `Source` directory.
+
+## C/UImGuiCAPI.h
+Includes all header files part of the C API. Included by `Framework.hpp`.
