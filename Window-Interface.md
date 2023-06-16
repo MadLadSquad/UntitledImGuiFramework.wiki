@@ -241,6 +241,11 @@ enum MonitorState
 
 Once a monitor is retrieved, the `Window::setWindowMonitor` function can be used to move the window to another monitor. The underlying behaviour of this function moves the window to coordinates `(0;0)` of the new monitor, preserves the old width and height and uses the new monitor's refresh rate
 
+### Monitor C API
+The Monitor C API is the same as the C++ one, except for the naming changes in functions and the need for the developer to manually store a monitor data struct. All member functions are prefixed with `UImGui_Monitor_`.
+
+When fetching a monitor from the window, a struct of type `UImGui_CMonitorData` is returned. Passing this struct to `UImGui_Monitor_*` functions modifies this monitor. The struct itself has 3 fields, but only `additionalData` and `additionalDataSize` should be touched. These 2 fields are the same as the ones in the C++ API.
+
 ## Settings
 Window settings are saved to `Config/Core/Window.yaml` and look like this:
 ```yaml
@@ -280,6 +285,7 @@ The entire module is flagged as event safe at `Begin`.
 The C API is the same as the C++ API, except that all function names are prefixed with the following strings:
 1. `UImGui_Window_` - For regular window insterface functions
 1. `UImGui_Window_Platform_` - For platform functions
+1. `UImGui_Monitor_` - For functions and variables part of the Monitor API
 
 Callbacks use the default C alternatives, as documented [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
 
