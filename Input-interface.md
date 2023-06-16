@@ -51,7 +51,7 @@ The following functions can be used to track keyboard + some mouse key events:
 1. `getAction`
 1. `getActions`
 
-The `getKey` function takes a key code for which to return an event type. Key codes can be found under the `Keys` namespace and represent the keys on a standard full width QWERTY keyboard, custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
+The `getKey` function takes a key code for which to return an event type. Key codes can be found under the `Keys` namespace(or as `Keys_` enum members in the C API) and represent the keys on a standard full width QWERTY keyboard, custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
 
 The function returns an integer, which you can check to find what the event type for the current key is. There are currently 3 events:
 1. `KeyReleased`
@@ -143,3 +143,5 @@ enum UImGui_CursorVisibilityState
 };
 ```
 The functions, part of the C API, are the same, except that they are prefixed with `UImGui_Input_` and that the `getActions()` function is not available. They follow the basic C API development conventions, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
+
+The C API has its own key constants, defined in the `CKeys` enum, which are the same constants as in the `Keys` namespace, but prefixed with `Keys_`.
