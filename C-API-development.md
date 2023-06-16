@@ -10,4 +10,39 @@ The C API defines the `UImGui_FVector2`, `UImGui_FVector` and `UImGui_FVector4` 
 
 The `FString` type is not available in the C API, as templates are not a feature of C. Because of this, we're forced to only use `UImGui_String` for C string representations and `char*` for mutable character arrays. `UImGui_String` is defined as `String` in the `UImGui` namespace when using the C++ API
 
-## Coming soon!
+## Classes/structs with member functions
+Some classes/structs with member functions may have a custom data-only C adapter struct. This struct is then passed to the C alternatives of the same member functions to manipulate the data. Here is a C++ example:
+```cpp
+struct doStuffWithMembers
+{
+    size_t num1;
+    size_t num2;
+
+    void f();
+    void g();
+};
+```
+This struct can then be converted to a C one like this:
+```cpp
+struct doStuffWithMembersC
+{
+    size_t num1;
+    size_t num2;
+};
+
+void doStuffWithMembersC_f(doStuffWithMembersC* data);
+void doStuffWithMembersC_g(doStuffWithMembersC* data);
+```
+Now, using the struct in both the C++ and C way:
+```cpp
+// C++
+doStuffWithMembers cppStruct = { 0, 1 };
+cppStruct.f();
+cppStruct.g();
+
+// C
+doStuffWithMembersC cStruct = { 0, 1 };
+doStuffWithMembersC_f(&cStruct);
+doStuffWithMembersC_g(&cStruct)
+```
+This is a really common pattern used in places like the `Texture` and `Monitor` C APIs.
