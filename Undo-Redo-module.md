@@ -82,3 +82,19 @@ and you should get the appropriate output logged to the console.
 To check for the module at compile time, use the `UIMGUI_UNDO_MODULE_ENABLED` macro.
 
 At runtime, use the `undo_redo` public boolean constant member of `ModulesManager`.
+
+## C API
+The undo module contains a C API, which uses the standard C API development principles, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). Here is how they differ:
+1. `TransactionPayload` is renamed to `UImGui_TransactionPayload` - same content
+1. `push`, `undo` and `redo` functions are prefixed with `UImGui_StateTracker_`
+1. `push` takes `UImGui_CTransaction` instead of `Transaction`
+1. `UImGui_CTransaction` instead of `Transaction`. It looks like this:
+```cpp
+typedef struct UIMGUI_PUBLIC_API UImGui_CTransaction
+{
+    UImGui_CTransactionCallbackFun undoFunc;
+    UImGui_CTransactionCallbackFun redoFunc;
+    UImGui_TransactionPayload payload;
+} UImGui_CTransaction;
+```
+where `UImGui_CTransactionCallbackFun` is a C function pointer of type `void(UImGui_TransactionPayload*)`.
