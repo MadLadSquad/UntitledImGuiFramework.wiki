@@ -165,7 +165,8 @@ This file contains a struct that stores some intermediate data for the C API. Th
 ```cpp
 struct UIMGUI_PUBLIC_API CDeallocationStruct
 {
-    std::vector<FString> keyStrings;
+    std::vector<FString> keyStrings; // Stores temporary strings
+    std::vector<UImGui_CMonitorData> monitors; // Stores temporary C monitor structs
 };
 ```
 
@@ -244,6 +245,23 @@ Reference:
 1. `shutdown` - Cleans up imgui resources + save the layout to the specified location in the `Window.yaml` config file
 
 ## Renderer/Utils/Window
+### Internal monitor C and C++ API bridge
+The `Monitor` class contains the `CInternalGetMonitorClassDoNotTouch` member class, which looks like this:
+```cpp
+class CInternalGetMonitorClassDoNotTouch
+{
+public:
+    static UImGui_CMonitorData UImGui_Window_getWindowMonitor();
+    static void pushGlobalMonitorCallbackFun(UImGui::Monitor& monitor, UImGui::MonitorState state,
+                                             UImGui_Window_pushGlobalMonitorCallbackFun f);
+    static void UImGui_Monitor_pushEvent(UImGui_CMonitorData* data, UImGui_Monitor_EventsFun f);
+    static void UImGui_Monitor_setWindowMonitor(UImGui_CMonitorData* monitor);
+    static UImGui_CMonitorData* UImGui_Window_getMonitors(size_t* size);
+};
+```
+It is here, mostly because of our header file design, which prevents us from using friend functions for accessing the private `GLFWmonitor*`. This class exists to store these functions, which will have access to the private `GLFWmonitor*`. These will then be called from the implementation of the C API functions.
+
+### Internal window
 The internal `Window` class looks like this:
 ```cpp
 class WindowInternal
