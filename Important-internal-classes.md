@@ -270,6 +270,9 @@ public:
     [[nodiscard]] GLFWwindow* data() const noexcept;
     bool& resized() noexcept;
     void close() noexcept;
+
+    // For consumption by the C API
+    std::vector<std::function<void(const char**, size_t size)>> dragDropPathCCallbackList;
 private:
     void updateKeyState() noexcept;
 
