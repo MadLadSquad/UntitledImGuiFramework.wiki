@@ -9,6 +9,8 @@ struct InitInfo
     // Provide a global data struct to be shared with all components
     void* globalData = nullptr;
     bool bGlobalAllocatedOnHeap = true; // Set this to false if the global is a stack pointer
+
+    UImGui_CInitInfo* cInitInfo = nullptr;
 };
 ```
 The 3 arrays contain generic pointers to the different components that should be rendered.
@@ -16,6 +18,8 @@ The 3 arrays contain generic pointers to the different components that should be
 The `globalData` void pointer contains data that you can fetch on demand in any component by calling `UImGui::Instance::getGlobal()`.
 
 When cleaning up the `globalData`, we will automatically default to calling `free` on it. If the pointer is stack allocated, however, this will result in a segmentation fault. For that reason, you need to set `bGlobalAllocatedOnHeap` to `false`.
+
+The `cInitInfo` variable is explained in the [C API section]().
 
 ## Rendering the Hello, World application
 2 entries ago, we started a hello world application, but we still haven't initialized it yet. Let's render that text! Enter your `Instance.hpp` file under `Source`. It should look like this:
@@ -55,3 +59,58 @@ And run your application. We have a hello world message!
 
 ## Event safety
 The entire module is flagged as event safe at `Any time`.
+
+## C API
+### The `UImGui_CInitInfo` struct
+The C++ version of `InitInfo` contains a pointer to a struct of type `UImGui_CInitInfo`, which is the C API version of the `InitInfo` struct. The 2 structs are completely separate and are not replaced by one another at any point.
+
+The `UImGui_CInitInfo` struct looks like this:
+```cpp
+typedef struct UImGui_CInitInfo
+{
+    UImGui_CComponentHandle* inlineComponents;
+    size_t inlineComponentsSize;
+
+    UImGui_CComponentHandle* titlebarComponents;
+    size_t titlebarComponentsSize;
+
+    UImGui_CComponentHandle* windowComponents;
+    size_t windowComponentsSize;
+
+    UImGui_CInstanceRegularFun* constructFuncs;
+    size_t constructSize;
+
+    UImGui_CInstanceRegularFun* beginFuncs;
+    size_t beginSize;
+
+    UImGui_CInstanceTickFun* tickFuncs;
+    size_t tickSize;
+
+    UImGui_CInstanceRegularFun* endFuncs;
+    size_t endSize;
+
+    UImGui_CInstanceRegularFun* destructFuncs;
+    size_t destructSize;
+
+    void* globalData;
+    bool bGlobalAllocatedOnHeap;
+} UImGui_CInitInfo;
+```
+Here there are the familiar 3 events, which store C component handles. Additionally, there are the 2 variables related to global data, `globalData` and `bGlobalAllocatedOnHeap`, which are separate from their C++ equivalents.
+
+Finally, there are the `Instance` events, which can be used to bind to the global instance's events. They are the following:
+1. `constructFuncs` - Called in the constructor
+1. `beginFuncs` - Called on begin event
+1. `tickFuncs` - Called on tick event
+1. `endFuncs` - Called on end event
+1. `destructFuncs` - Called in the destructor
+
+These events are of type `UImGui_CInstanceRegularFun`, which expands to `void(*)(UImGui_CInitInfo*)`, except for `tickFuncs`, which is of type `UImGui_CInstanceTickFun`, which expands to `void(*)(UImGui_CInitInfo*, float)`.
+
+All arrays, have their according size variables of type `size_t`, which must be set correctly.
+
+### Interacting with the C API
+There are 3 functions that can be used to interact with the C `Instance` and `InitInfo` API:
+1. `UImGui_Instance_setCInitInfo` - given a pointer to a `UImGui_CInitInfo` struct, it sets the C init info
+1. `UImGui_Instance_getCppInitInfoGlobalData` - Returns the global data pointer from the C++ side, given a pointer to a `bool` that will be populated with the C++ value of `bGlobalAllocatedOnHeap`
+1. `UImGui_Instance_getCLIArguments` - Returns the array of CLI arguments of type `char**`, given a pointer to an `int`, which will be set to the number of arguments.
