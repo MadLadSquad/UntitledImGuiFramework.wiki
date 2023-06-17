@@ -138,3 +138,71 @@ Oh... there is no text here. That's because you haven't initialized the framewor
 
 ## Event safety
 The `begin` and `tick` members are flagged as `All ready` and `end` is flagged as `Pre-destruct`. The rest are flagged as `Any time`.
+
+## C API
+### `CComponentData` and `CComponentData_P`
+The `UImGui_CComponentData` is only used when initializing a component from C. It looks like this:
+```c
+typedef struct UImGui_CComponentData
+{
+    UImGui_ComponentState state;
+
+    UImGui_String name;
+    uint64_t id;
+} UImGui_CComponentData;
+```
+These variables will be copied into the class.
+
+---
+
+The `UImGui_CComponentData_P` struct is almost the same as the `UImGui_CComponentData` struct, except that all variables are pointers, and it is missing the `name` string. It looks like this:
+```c
+typedef struct UImGui_CComponentData_P
+{
+    UImGui_ComponentState* state;
+    uint64_t* id;
+} UImGui_CComponentData_P;
+```
+This struct is used to give a handle to the same internal variables, part of the given component.
+
+### Creating a component through the C API
+All components have the following functions:
+1. `UImGui_X_makeCXComponent`
+1. `UImGui_X_getCXComponentData`
+1. `UImGui_X_getCXComponentName`
+1. `UImGui_X_destroyCXComponentName`
+
+Here, `X` is one of the following:
+1. `Titlebar`
+1. `WindowComponent`
+1. `Inline`
+
+In this example, we'll be using an inline component, but the setup is the same with other components. The names are just changed in the above specified way.
+
+---
+
+To create an `Inline` component call `UImGui_Inline_makeCInlineComponent`, which looks like this:
+```cpp
+UImGui_CComponentHandle UImGui_Inline_makeCInlineComponent(UImGui_ComponentRegularFun construct,
+                                                           UImGui_ComponentRegularFun begin, UImGui_ComponentTickFun tick, UImGui_ComponentRegularFun end,
+                                                           UImGui_ComponentRegularFun destruct, UImGui_CComponentData data);
+```
+It takes 5 function pointers, 4 of type `UImGui_ComponentRegularFun` and 1 of type `UImGui_ComponentTickFun`. The last parameter is a struct of type `UImGui_CComponentData`, which will define the data of the class.
+
+A `UImGui_ComponentRegularFun` function expands to `void(*)(UImGui_CComponentData_P*)`, while `UImGui_ComponentTickFun` expands to `void(*)(UImGui_CComponentData_P*, float)`.
+
+These are the functions' event placement:
+1. `construct` - Called in the constructor
+1. `begin` - Called on begin event
+1. `tick` - Called on tick event
+1. `end` - Called on end event
+1. `destruct` - Called in the destructor
+
+Finally, the function returns a component handle of type `UImGui_CComponentHandle`. You need to store this handle to interact with this component.
+
+### Other functions
+There are 2 data-related functions that can be used on any component:
+1. `UImGui_X_getCXComponentData` - given a valid handle, returns a pointer to the `UImGui_CComponentData_P` struct of the class
+1. `UImGui_X_getCXComponentName` - given a valid handle, returns the name of the class as an `UImGui_String`
+
+There is also the `UImGui_X_destroyCXComponent` function, which, given a handle, deallocates and destroys the component.
