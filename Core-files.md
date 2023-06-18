@@ -17,9 +17,6 @@ The `Interfaces` directory contains the following files:
 1. `RendererInterface` - Defines the `Renderer` interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer)
 1. `WindowInterface` - Defines the `Window`. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
 
-## Core/Threads
-The `Threads` directory contains the code behind logic threads.
-
 ## Core/
 The `Core` directory contains the following files:
 1. `Core.hpp` - A bunch of header files that are widely used internally
