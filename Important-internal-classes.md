@@ -28,7 +28,6 @@ This class defines the `Global` class, which stores global data used internally.
 1. Pointer to the current `RendererInternal` class, which represents the renderer
 1. A single instance of `WindowInternal`
 1. A single instance of `ModulesManager`
-1. A single instance of `LogicThreadsManager`
 1. A single instance of the `CDeallocationStruct` - More information [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#corecdeallocationhpp)
 
 It also has the `init` member function, which is equivalent to the `Begin` event listed on the [Internal Event Safety page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety).
