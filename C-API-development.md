@@ -46,3 +46,6 @@ doStuffWithMembersC_f(&cStruct);
 doStuffWithMembersC_g(&cStruct)
 ```
 This is a really common pattern used in places like the `Texture` and `Monitor` C APIs.
+
+## Dear imgui C API
+The C API for dear imgui we use is based on [dear_bindings](https://github.com/dearimgui/dear_bindings/). Differences in code formatting are listed [here](https://github.com/dearimgui/dear_bindings#generated-code-differences).
