@@ -14,11 +14,22 @@
 - Vulkan-Loader and GPU drivers
 - A GPU that supports Vulkan 1.2
 
-#### Ubuntu and other binary distros
-On Ubuntu and maybe countless other binary distros, you are going to need some additional packages. For Ubuntu listed below:
+#### Dependencies on Linux systems
+Additional developer packages may be required, especially when compiling with system-wide libraries.
+
+Debian/Ubuntu:
 ```sh
-sudo apt-get install x11-xserver-utils libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev gcc make g++ libxmu-dev libxi-dev libgl-dev libglu1-mesa-dev libvulkan1 mesa-vulkan-drivers vulkan-utils libvulkan-dev libasound2-dev libflac-dev libogg-dev libtool libvorbis-dev libopus-dev libsndfile1-dev libglew-dev libssl-dev
+sudo apt-get install x11-xserver-utils libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev gcc make g++ libxmu-dev libxi-dev libgl-dev libglu1-mesa-dev libvulkan1 mesa-vulkan-drivers vulkan-utils libvulkan-dev libtool libglew-dev libglfw3 libglfw3-dev libyaml-cpp-dev
 ```
+
+Fedora: Coming soon!
+
+Gentoo/Funtoo: Coming soon!
+
+Arch: Coming soon!
+
+Void: Coming soon!
+
 
 ## Install
 1. Clone the framework using `git`: `git clone https://github.com/MadLadSquad/UntitledImGuiFramework.git --recursive`
