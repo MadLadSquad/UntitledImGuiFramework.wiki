@@ -12,14 +12,10 @@ Due to our work on the [UntitledPackageGenerator](https://github.com/MadLadSquad
 
 Because of this, we release our own official packages of the UntitledImGuiFramework in these formats(except for winget as we do not support system libraries on Windows).
 
-## Creating a package
-If an official package does not exist, you can always create one. If possible, it's recommended that you try to contribute your package format to [UntitledPackageGenerator](https://github.com/MadLadSquad/UntitledPackageGenerator), but it's not required.
-
----
-
-To package the framework, your compilation script has to do the following things:
-1. Make sure all dependencies are installed and selected in your script.
-1. [Go through the installation guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide)
-1. Once done compiling your example project, create a new directory, enter it and generate cmake with all [modules](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system) enabled at compile time, then compile the project again.
-1. Once the project is compiled, copy all the source code to your source code directory and the framework library to your libraries' directory.
+## Exporting for production manually
+You can also create a package manually using the following steps:
+1. Find the dependencies as listed on the [installation guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide#dependencies-on-linux-systems)
+1. Download the framework source code. Download the tarball published to the GitHub releases page. Do not download the tarball provided by GitHub, instead use the artefact published from the CI system, as it has the git modules checked out
+1. Run `./install.sh` and `./create-project tmp`
+1. Go to the `UVKBuildTool/build` directory and run `./UVKBuildTool --build <installation prefix> <location of the project>`
 
