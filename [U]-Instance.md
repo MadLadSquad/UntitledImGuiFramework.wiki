@@ -50,6 +50,21 @@ std::vector<WindowComponent*> windowComponents; // list of window components
 
 // Provide a global data struct to be shared with all components
 void* globalData = nullptr;
+bool bGlobalAllocatedOnHeap = true; // Set this to false if the global is a stack pointer
+
+UImGui_CInitInfo* cInitInfo = nullptr;
+
+FString frameworkLibraryDir;
+FString applicationDir;
+FString applicationLibraryDir;
+
+FString configDir;
+FString projectDir;
+
+FString contentDir;
+
+FString frameworkIncludeDir;
+FString applicationIncludeDir;
 ```
 Finally, the `ComponentType` enum looks like this:
 ```cpp
