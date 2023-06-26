@@ -188,9 +188,9 @@ private:
     StateTracker stateTracker{};
 #endif
 
-    void init();
-    void initModules();
-    void save() const noexcept;
+    void init(const FString& configDir);
+    void initModules(const FString& projectDir);
+    void save(const FString& configDir) const noexcept;
 };
 ```
 Reference:
