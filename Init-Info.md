@@ -1,4 +1,4 @@
-The `InitInfo` struct in the `Instance.hpp` header is responsible for data needed to initialize the framework. The members of the struct can be seen below:
+The `InitInfo` struct in the `Instance.hpp` header is responsible for data needed to initialise the framework. The members of the struct can be seen below:
 ```cpp
 struct InitInfo
 {
@@ -11,6 +11,18 @@ struct InitInfo
     bool bGlobalAllocatedOnHeap = true; // Set this to false if the global is a stack pointer
 
     UImGui_CInitInfo* cInitInfo = nullptr;
+
+    FString frameworkLibraryDir;
+    FString applicationDir;
+    FString applicationLibraryDir;
+
+    FString configDir;
+    FString projectDir;
+
+    FString contentDir;
+
+    FString frameworkIncludeDir;
+    FString applicationIncludeDir;
 };
 ```
 The 3 arrays contain generic pointers to the different components that should be rendered.
@@ -21,8 +33,80 @@ When cleaning up the `globalData`, we will automatically default to calling `fre
 
 The `cInitInfo` variable is explained in the [C API section]().
 
+### Directory strings
+The following members of the `InitInfo` struct are used to access framework configuration and resource files:
+```cpp
+FString frameworkLibraryDir;
+FString applicationDir;
+FString applicationLibraryDir;
+
+FString configDir;
+FString projectDir;
+
+FString contentDir;
+
+FString frameworkIncludeDir;
+FString applicationIncludeDir;
+```
+When an instance is generated from the `UVKBuildTool`, the constructor contains the following code, which initialises the variables above:
+```cpp
+MyProject::Instance::Instance()
+{
+    initInfo =
+    {
+        UIMGUI_INIT_INFO_DEFAULT_DIRS,
+    };
+}
+```
+This macro and other directory macros can be found under the `Generated/Config.hpp` file, which looks like this:
+```cpp
+#pragma once
+
+// Default defines for these directories. They will only be defined while compiling for production
+#ifndef UIMGUI_FRAMEWORK_LIBRARY_DIR
+    #define UIMGUI_FRAMEWORK_LIBRARY_DIR "."
+#endif
+
+#ifndef UIMGUI_APPLICATION_DIR
+    #define UIMGUI_APPLICATION_DIR "."
+#endif
+
+#ifndef UIMGUI_APPLICATION_LIBRARY_DIR
+    #define UIMGUI_APPLICATION_LIBRARY_DIR "."
+#endif
+
+#ifndef UIMGUI_CONFIG_DIR
+    #define UIMGUI_CONFIG_DIR "../Config/"
+    #define UIMGUI_PROJECT_DIR "../"
+#endif
+
+#ifndef UIMGUI_CONTENT_DIR
+    #define UIMGUI_CONTENT_DIR "../Content/"
+#endif
+
+#ifndef UIMGUI_FRAMEWORK_INCLUDE_DIR
+    #define UIMGUI_FRAMEWORK_INCLUDE_DIR "../Framework/"
+#endif
+
+#ifndef UIMGUI_APPLICATION_INCLUDE_DIR
+    #define UIMGUI_APPLICATION_INCLUDE_DIR "../Source/"
+#endif
+
+#define UIMGUI_INIT_INFO_DEFAULT_DIRS                           \
+    .frameworkLibraryDir = UIMGUI_FRAMEWORK_LIBRARY_DIR,        \
+    .applicationDir = UIMGUI_APPLICATION_DIR,                   \
+    .applicationLibraryDir = UIMGUI_APPLICATION_LIBRARY_DIR,    \
+    .configDir = UIMGUI_CONFIG_DIR,                             \
+    .projectDir = UIMGUI_PROJECT_DIR,                           \
+    .contentDir = UIMGUI_CONTENT_DIR,                           \
+    .frameworkIncludeDir = UIMGUI_FRAMEWORK_INCLUDE_DIR,        \
+    .applicationIncludeDir = UIMGUI_APPLICATION_INCLUDE_DIR
+
+```
+When compiling for production, these compiler definitions change to the prefix and configuration in the `uvproj.yaml` file. More on production deployment [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment).
+
 ## Rendering the Hello, World application
-2 entries ago, we started a hello world application, but we still haven't initialized it yet. Let's render that text! Enter your `Instance.hpp` file under `Source`. It should look like this:
+2 entries ago, we started a hello world application, but we still haven't initialised it yet. Let's render that text! Enter your `Instance.hpp` file under `Source`. It should look like this:
 ```cpp
 #pragma once
 #include <Framework.hpp>
@@ -114,3 +198,4 @@ There are 3 functions that can be used to interact with the C `Instance` and `In
 1. `UImGui_Instance_setCInitInfo` - given a pointer to a `UImGui_CInitInfo` struct, it sets the C init info
 1. `UImGui_Instance_getCppInitInfoGlobalData` - Returns the global data pointer from the C++ side, given a pointer to a `bool` that will be populated with the C++ value of `bGlobalAllocatedOnHeap`
 1. `UImGui_Instance_getCLIArguments` - Returns the array of CLI arguments of type `char**`, given a pointer to an `int`, which will be set to the number of arguments.
+1. The rest - Returns a `UImGui_String` pointing to the directory strings in the C++ `InitInfo` struct
