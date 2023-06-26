@@ -31,7 +31,7 @@ The `globalData` void pointer contains data that you can fetch on demand in any 
 
 When cleaning up the `globalData`, we will automatically default to calling `free` on it. If the pointer is stack allocated, however, this will result in a segmentation fault. For that reason, you need to set `bGlobalAllocatedOnHeap` to `false`.
 
-The `cInitInfo` variable is explained in the [C API section]().
+The `cInitInfo` variable is explained in the [C API section](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#c-api).
 
 ### Directory strings
 The following members of the `InitInfo` struct are used to access framework configuration and resource files:
