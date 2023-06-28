@@ -6,6 +6,7 @@
 - CMake
 - Git (including the git bash)
 - GitLFS
+- Vulkan SDK
 
 ### Linux
 - make
@@ -14,31 +15,30 @@
 - Vulkan-Loader and GPU drivers
 - A GPU that supports Vulkan 1.2
 
-#### Dependencies on Linux systems
 Additional developer packages may be required, especially when compiling with system-wide libraries.
 
-Debian/Ubuntu:
+#### Debian/Ubuntu:
 ```sh
 sudo apt-get install git gcc make g++ cmake libglew-dev libglfw3 libglfw3-dev libyaml-cpp-dev libvulkan-dev libvulkan1 libxinerama-dev libxcursor-dev libxi-dev pkgconf libfreetype-dev libdbus-dev policykit-1 libpolkit-agent-1-dev libpolkit-gobject-1-dev libfontconfig-dev vulkan-validationlayers vulkan-validationlayers-dev
 ```
 
-Fedora:
+#### Fedora:
 ```sh
 sudo dnf install git gcc make g++ cmake glfw glfw-devel glew glew-devel freetype freetype-devel vulkan vulkan-devel yaml-cpp yaml-cpp-devel dbus dbus-devel polkit polkit-devel fontconfig-devel vulkan-validation-layers-devel
 ```
 
-Gentoo/Funtoo:
+#### Gentoo/Funtoo:
 ```sh
 doas emerge glfw vulkan-layers vulkan-loader xorg-x11 glew freetype yaml-cpp sys-apps/dbus polkit fontconfig
 ```
 
-Arch:
+#### Arch:
 ```sh
 sudo pacman -S base-devel cmake git glfw glew freetype2 yaml-cpp dbus polkit fontconfig vulkan-headers vulkan-validation-layers make gcc xorg-server libxinerama libxcursor libxi pkgconf 
 ```
 \* For Vulkan packages and drivers, refer to the manual on the [arch wiki](https://wiki.archlinux.org/title/Vulkan).
 
-Void:
+#### Void:
 ```sh
 sudo xbps-install git gcc make cmake glfw glew freetype yaml-cpp dbus polkit fontconfig pkgconf Vulkan-Headers Vulkan-ValidationLayers xorg libX11 libX11-devel yaml-cpp-devel glfw-devel glew-devel freetype-devel dbus-devel polkit-devel fontconfig-devel
 ```
