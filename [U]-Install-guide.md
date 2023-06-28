@@ -19,16 +19,29 @@ Additional developer packages may be required, especially when compiling with sy
 
 Debian/Ubuntu:
 ```sh
-sudo apt-get install x11-xserver-utils libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev gcc make g++ libxmu-dev libxi-dev libgl-dev libglu1-mesa-dev libvulkan1 mesa-vulkan-drivers vulkan-utils libvulkan-dev libtool libglew-dev libglfw3 libglfw3-dev libyaml-cpp-dev
+sudo apt-get install git gcc make g++ cmake libglew-dev libglfw3 libglfw3-dev libyaml-cpp-dev libvulkan-dev libvulkan1 libxinerama-dev libxcursor-dev libxi-dev pkgconf libfreetype-dev libdbus-dev policykit-1 libpolkit-agent-1-dev libpolkit-gobject-1-dev libfontconfig-dev vulkan-validationlayers vulkan-validationlayers-dev
 ```
 
-Fedora: Coming soon!
+Fedora:
+```sh
+sudo dnf install git gcc make g++ cmake glfw glfw-devel glew glew-devel freetype freetype-devel vulkan vulkan-devel yaml-cpp yaml-cpp-devel dbus dbus-devel polkit polkit-devel fontconfig-devel vulkan-validation-layers-devel
+```
 
-Gentoo/Funtoo: Coming soon!
+Gentoo/Funtoo:
+```sh
 
-Arch: Coming soon!
+```
 
-Void: Coming soon!
+Arch:
+```sh
+pacman -S 
+```
+\* For Vulkan packages and drivers, refer to the manual on the [arch wiki](https://wiki.archlinux.org/title/Vulkan).
+
+Void:
+```sh
+
+```
 
 
 ## Install
