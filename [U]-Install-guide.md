@@ -34,7 +34,7 @@ Gentoo/Funtoo:
 
 Arch:
 ```sh
-sudo pacman -S 
+sudo pacman -S base-devel cmake git glfw glew freetype2 yaml-cpp dbus polkit fontconfig vulkan-headers vulkan-validation-layers make gcc xorg-server libxinerama libxcursor libxi pkgconf 
 ```
 \* For Vulkan packages and drivers, refer to the manual on the [arch wiki](https://wiki.archlinux.org/title/Vulkan).
 
