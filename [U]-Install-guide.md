@@ -34,7 +34,7 @@ Gentoo/Funtoo:
 
 Arch:
 ```sh
-pacman -S 
+sudo pacman -S 
 ```
 \* For Vulkan packages and drivers, refer to the manual on the [arch wiki](https://wiki.archlinux.org/title/Vulkan).
 
