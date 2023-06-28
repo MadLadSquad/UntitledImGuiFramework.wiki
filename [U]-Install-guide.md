@@ -29,7 +29,7 @@ sudo dnf install git gcc make g++ cmake glfw glfw-devel glew glew-devel freetype
 
 Gentoo/Funtoo:
 ```sh
-
+doas emerge glfw vulkan-layers vulkan-loader xorg-x11 glew freetype yaml-cpp sys-apps/dbus polkit fontconfig
 ```
 
 Arch:
@@ -40,9 +40,8 @@ sudo pacman -S base-devel cmake git glfw glew freetype2 yaml-cpp dbus polkit fon
 
 Void:
 ```sh
-
+sudo xbps-install git gcc make cmake glfw glew freetype yaml-cpp dbus polkit fontconfig pkgconf Vulkan-Headers Vulkan-ValidationLayers xorg libX11 libX11-devel yaml-cpp-devel glfw-devel glew-devel freetype-devel dbus-devel polkit-devel fontconfig-devel
 ```
-
 
 ## Install
 1. Clone the framework using `git`: `git clone https://github.com/MadLadSquad/UntitledImGuiFramework.git --recursive`
