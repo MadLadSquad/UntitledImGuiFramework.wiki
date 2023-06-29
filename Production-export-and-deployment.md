@@ -47,8 +47,10 @@ install-override:
     framework-library-dir: "lib/"
     framework-application-library-dir: "lib/"
     application-binary-dir: "bin/"
-    config-dir: "etc/"
-    content-dir: "share/"
+    config-dir: "etc/my-application/"
+    content-dir: "share/my-application/"
+    framework-include-dir: "include/my-application/"
+    application-include-dir: "include/my-application/"
 ```
 This example uses the default directories. For example, you can change the `application-binary-dir` to `libexec` when developing an ibus engine
 
@@ -58,7 +60,12 @@ additional-installs:
   unix:
     - file: test.txt
       directory: "tmp/"
+      macro-name: UNIX_TEST_INSTALL_DIR
+      is-directory: false
 ```
+The `macro-name` string field is used to generate a compiler macro definition that points to the directory listed.
+
+The `is-directory` boolean field is used to define whether the `file` field points to a file or `directory` so that the right installation algorithm is used.
 
 Tip: When installing on Unix systems, try to also consider the [XDG Base directory specification](https://specifications.freedesktop.org/basedir-spec/latest/index.html) when deciding on installation directories.
 
@@ -69,11 +76,12 @@ As on Unix, you can also override this directory like this:
 ```yaml
 install-override:
   windows:
-    framework-library-dir: "C:/Program Files/"
-    framework-application-library-dir: "C:/Program Files/"
-    application-binary-dir: "C:/Program Files/"
-    config-dir: "C:/Program Files/"
-    content-dir: "C:/Program Files/"
+    framework-library-dir: "Program Files/my-application/"
+    framework-application-library-dir: "Program Files/my-application/"
+    application-binary-dir: "Program Files/my-application/"
+    config-dir: "Program Files/my-application/"
+    content-dir: "Program Files/my-application/"
+    framework-include-dir: "Program Files/my-application/"
 ```
 The folder for the application will be created automatically.
 
@@ -83,6 +91,8 @@ additional-installs:
   window:
     - file: test.txt
       directory: "C:/"
+      macro-name: WINDOWS_TEST_INSTALL_DIR
+      is-directory: false
 ```
 
 # Compiling for production
