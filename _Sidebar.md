@@ -46,6 +46,7 @@
   - [Important internal classes](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes)
   - [Main.cpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Main.cpp)
   - [BuildDef.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-build-def-file)
+  - [Config.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config.hpp)
 - Misc
   - [UX Tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/UX-Tips-and-MadLadSquad-UI-UX-design-guidelines)
   - [Applications using the framework](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Applications-using-the-framework)
