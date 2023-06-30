@@ -34,3 +34,6 @@ The `Core` directory stores the following files:
 - `Window.yaml` - The settings for the window, detailed in later entries
 
 The `Translation` folder initially stores just one file, `translation-base.yaml`. This file defines all strings that can be translated by the localization module. Additionally, you can create additional files using the standard locale naming structure for creating translations. More info can be found in later entries
+
+## Directory prefix macros
+Check out the [Directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings) and [Config.hpp page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config.hpp).
