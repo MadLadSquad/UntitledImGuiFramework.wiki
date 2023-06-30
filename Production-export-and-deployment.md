@@ -99,29 +99,31 @@ additional-installs:
 This section will detail all steps to compile your application for production
 
 ## Files and directory access
-TODO: Document usage of directory constants
+Check for any cases where a file is not using predefined directory prefix macros. Documentation can be found on the [directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings) and [Config.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config.hpp) pages.
 
 ## Enable file logging
-To enable file logging, call the following functions:
+It may be useful to log the state of the application to a file. To enable file logging, call the following functions:
 ```cpp
 Logger::setCurrentLogFile("log.txt"); // Replace this with any other file name and location
 Logger::setLogOperation(UVK_LOG_OPERATION_FILE_AND_TERMINAL); // Sets the logging mode to file and terminal
 ```
 
-\* Please keep in mind that the terminal/console will be hidden when compiling for production on Windows
+\* Please keep in mind that the terminal/console will be hidden when compiling for production on Windows.
 
 ## Define your application distribution type
-There are 2 variables that define your distribution type:
+There are 3 variables that define your distribution type:
 1. `vendored` - Means that all libraries including the framework will not be dynamically linked from the same libraries in PATH
 1. `static` - Will compile the framework, application library and executable into a single executable(libraries will be linked dynamically)
+1. `system-wide` - When this is set to `true` it enables every module, regardless of settings. This is useful when the framework library has to be shipped system-wide on a Unix system
 
 This can be defined in the `uvproj.yaml` like this:
 ```yaml
 name: "ude-welcome"
 version: "1.0.0.0"
 engine-version: "1.0.0.0"
-vendored: false
-static: false
+build-mode-vendored: false
+build-mode-static: false
+system-wide: false
 ```
 
 ### Unix
@@ -131,4 +133,4 @@ On Unix systems, it's recommended that you do not enable `vendored` builds, as t
 On Windows systems, it's recommended that you run a `vendored` build. Static builds are also recommended, except for cases where plugin support for the application is enabled
 
 ## Export using the UVKBuildTool
-TODO
+Once configured, go to the `UVKBuildTool` folder and run `./UVKBuildTool --build <prefix> <directory to project>`. The build tool will then compile and install everything as expected.
