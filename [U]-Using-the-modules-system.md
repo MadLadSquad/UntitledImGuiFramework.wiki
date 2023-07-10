@@ -18,7 +18,7 @@ Here is a list of the documentation for the different modules:
   - Unix
     - DBus utilities
     - Polkit utilities
-    - XDG integration
+    - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
 
 ## Information before you start
 ### Modules interface and config
