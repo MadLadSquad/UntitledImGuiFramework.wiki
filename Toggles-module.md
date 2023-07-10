@@ -93,4 +93,4 @@ To learn more about this third party library, check out the [imgui_toggle GitHub
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_TOGGLES_MODULE_ENABLED` macro.
 
-At runtime, use the `toggles` public boolean constant member of `ModulesManager`.
+Runtime checking can be done using the `toggles` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
