@@ -48,6 +48,7 @@ struct ModuleSettings
     bool toggles;
     bool text_utils;
     bool cli_parser;
+    bool xdg;
 };
 ```
 Every module entry contains information on how to use the different data presented here. 
