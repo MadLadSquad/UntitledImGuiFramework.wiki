@@ -62,4 +62,4 @@ To learn more about using plotting, check out the [implot GitHub repository](htt
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_PLOTTING_MODULE_ENABLED` macro.
 
-At runtime, use the `plotting` public boolean constant member of `ModulesManager`.
+Runtime checking can be done using the `plotting` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
