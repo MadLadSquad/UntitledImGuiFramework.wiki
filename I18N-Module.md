@@ -89,4 +89,4 @@ Coming soon!
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_I18N_MODULE_ENABLED` macro.
 
-At runtime, use the `i18n` public boolean constant member of `ModulesManager`.
+Runtime checking can be done using the `i18n` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
