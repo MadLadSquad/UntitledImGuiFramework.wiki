@@ -16,10 +16,6 @@ Alternatively, you can also enable it through the CMake CLI:
 cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_SPINNER_MODULE=ON
 ```
 
-## Checking for the module
-To check for the module at compile time, use the `UIMGUI_SPINNERS_MODULE_ENABLED` macro.
-
-At runtime, use the `spinners` public boolean constant member of `ModulesManager`.
 Finally, update your `uvproj.yaml` so that the `spinners` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
@@ -48,3 +44,8 @@ This will display all the available spinners, like the image at the start of the
 
 ## Learning the module
 To learn more about this third party library, check out the [imspinner GitHub repository](https://github.com/dalerank/imspinner).
+
+## Checking for the module
+To check for the module at compile time, use the `UIMGUI_SPINNERS_MODULE_ENABLED` macro.
+
+Runtime checking can be done using the `spinners` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
