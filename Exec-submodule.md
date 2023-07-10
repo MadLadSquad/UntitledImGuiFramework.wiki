@@ -1,5 +1,5 @@
 In this page, we will detail the cross-platform exec module provided by our own [UntitledExec](https://github.com/MadLadSquad/UntitledExec) library.
-
+Runtime checking can be done using the `xdg` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
 ## Enabling in the build system
 To enable it, simply change the source code of the `CMakeLists.txt` file to this:
 ```cmake
@@ -26,4 +26,4 @@ The library has already been documented on its own GitHub repo's wiki [here](htt
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_UEXEC_SUBMODULE_ENABLED` macro.
 
-At runtime, use the `uexec` public boolean constant member of `ModulesManager`.
+Runtime checking can be done using the `uexec` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
