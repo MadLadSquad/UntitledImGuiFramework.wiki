@@ -20,7 +20,7 @@
     - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
     - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
     - [Toggles](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Toggles-module)
-    - Text Utils
+    - [Text Utils](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Text-utils-module)
     - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
     - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
     - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
