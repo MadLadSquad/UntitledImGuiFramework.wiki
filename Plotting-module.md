@@ -57,7 +57,7 @@ and if you run your application, you will get some type of output like this:
 ![image](https://user-images.githubusercontent.com/40400590/201493596-53101e75-11ed-4acb-87b7-09a1da771902.png)
 
 ## Learning the module
-To learn more about using plotting, check out the [implot GitHub repository](https://github.com/epezent/implot)
+To learn more about using implot, check out the [implot GitHub repository](https://github.com/epezent/implot).
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_PLOTTING_MODULE_ENABLED` macro.
