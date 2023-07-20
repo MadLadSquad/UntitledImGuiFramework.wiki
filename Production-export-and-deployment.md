@@ -47,7 +47,7 @@ install-override:
     framework-library-dir: "lib/"
     framework-application-library-dir: "lib/"
     application-binary-dir: "bin/"
-    config-dir: "etc/my-application/"
+    config-dir: "share/config/my-application/"
     content-dir: "share/my-application/"
     framework-include-dir: "include/my-application/"
     application-include-dir: "include/my-application/"
