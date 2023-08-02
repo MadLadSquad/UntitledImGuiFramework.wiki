@@ -42,6 +42,9 @@ public:
     // Returns the size of the image
     [[nodiscard]] const FVector2& size() const noexcept;
 
+    template<TextureFormat format>
+    bool saveToFile(String location, TextureFormat fmt = format, uint8_t jpegQuality = 100) noexcept;
+
     // Cleans up the image data
     void clear() noexcept;
 
@@ -49,7 +52,7 @@ public:
     ~Texture() noexcept;
 };
 ```
-to use the `Texture` class to load images into dear imgui simply initialize the class like this:
+to use the `Texture` class to load images into dear imgui simply initialise the class like this:
 ```cpp
 Texture texture;
 texture.init("image.png");
@@ -82,6 +85,26 @@ texture.loadImGui(data, x, y, depth, false)
 ... // Free image data here
 ```
 When the `bFreeImageData` argument is set to `false` we will not call the free function on the data in the `load` and `loadImGui` functions. If set to `true`, it calls the default free function, which simply calls the C `free` function. Alternatively, you can overload the `freeFunc` argument to include a custom free function.
+
+### Saving an image to a file
+The `saveToFile` function can be used to save an image to a file. To save an image, make sure that you load your image with `bFreeImageData` being set to `false`. Next, call the `saveToFile` function.
+
+The function takes a file location as a string, a format of the texture and a `uint8_t` representing the JPEG quality. By default, JPEGs are saved with maximum quality of `100`, the lowest quality is `0`.
+
+The `TextureFormat` struct looks like this:
+```cpp
+enum UImGui_TextureFormat
+{
+    UIMGUI_TEXTURE_FORMAT_PNG,
+    UIMGUI_TEXTURE_FORMAT_BMP,
+    UIMGUI_TEXTURE_FORMAT_TGA,
+    UIMGUI_TEXTURE_FORMAT_JPEG,
+    UIMGUI_TEXTURE_FORMAT_OTHER
+};
+```
+When the template parameter is set to `UIMGUI_TEXTURE_FORMAT_OTHER` a check of the `fmt` variable will be run. Since the `fmt` variable defaults to the value of the template parameter, `UIMGUI_TEXTURE_FORMAT_OTHER` will run the custom save function. You can also override the `fmt` default argument to another value for setting the format at runtime.
+
+To set the custom save function, call the `setCustomSaveFunction` function. It takes an argument of type `CustomSaveFunction`, which is simply a C function pointer of type `bool(UImGui_TextureData* data, UImGui_String location)`.
 
 ### Event safety
 The following functions are flagged as `Any time`:
