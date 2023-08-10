@@ -78,5 +78,6 @@ For more information on the InitInfo, go [here](https://github.com/MadLadSquad/U
 
 ## Event safety
 The entire module is flagged as event safe at `Any time`, except for the following members of the `Instance`:
+
 1. `getComponentByIDs()` - `Post-startup`
 1. `onEventConfigureStyle` - `GUI`

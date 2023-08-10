@@ -17,6 +17,7 @@ class Input
 
 ### Mouse
 The following functions can be used to track mouse movements:
+
 1. `getMousePositionChange`
 1. `getCurrentMousePosition`
 1. `getLastMousePosition`
@@ -26,6 +27,7 @@ These functions return 2D vectors, where X is left/right and Y is up/down/forwar
 
 #### Cursor and motion
 Additionally, the following functions can be used to change the type of motion and cursor state:
+
 1. `setCursorVisibility` - Sets the visibility of the cursor
 1. `getCurrentCursorVisibility` - Returns the current cursor's visibility
 1. `setRawMouseMotion` - Can be used to set the raw motion to raw. If set to true, this will only get enabled on compatible platforms and if the mouse state is equal to `UIMGUI_CURSOR_VISIBILITY_STATE_DISABLED`
@@ -41,12 +43,14 @@ enum CursorVisibilityState
 };
 ```
 States:
+
 1. `UIMGUI_CURSOR_VISIBILITY_STATE_NORMAL` - Cursor is visible and can leave the window area at any point. Set by default and enough for most GUI applications
 1. `UIMGUI_CURSOR_VISIBILITY_STATE_HIDDEN` - Cursor is hidden when over the window, but can leave the window area at any point.
 1. `UIMGUI_CURSOR_VISIBILITY_STATE_DISABLED` - Cursor is hidden and cannot leave the window area. This is useful for 3D camera controls used in games
 
 ### Keyboard
 The following functions can be used to track keyboard + some mouse key events:
+
 1. `getKey`
 1. `getAction`
 1. `getActions`
@@ -54,6 +58,7 @@ The following functions can be used to track keyboard + some mouse key events:
 The `getKey` function takes a key code for which to return an event type. Key codes can be found under the `Keys` namespace(or as `Keys_` enum members in the C API) and represent the keys on a standard full width QWERTY keyboard, custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
 
 The function returns an integer, which you can check to find what the event type for the current key is. There are currently 3 events:
+
 1. `KeyReleased`
 1. `KeyPressed`
 1. `KeyRepeat`
@@ -89,6 +94,7 @@ This binding will be for the key combination of `A` and `B`. Key codes can be fo
 ---
 
 We don't recommend using this method, however, and we recommend that you implement a custom solution to manage keys graphically. Thankfully, the `Utility` class provides 4 functions for converting a key to text. All you need to do it iterate all input actions, then use the `Utility::keyToText` functions to convert your key event to a string. There are 4 variants of this function, as can be seen below:
+
 1. `static void keyToText(FString& text, const uint16_t& key, bool bLong) noexcept;`
 1. `static FString keyToText(const uint16_t& key, bool bLong) noexcept;`
 1. `static void keyToText(FString& text, const InputAction& action, bool bLong) noexcept`
@@ -103,6 +109,7 @@ A small peculiarity to our architecture is that technically Windows own the inpu
 
 ## Modifying keyboard behaviour
 Using the following functions, you can modify key behaviour:
+
 1. `setStickyKeys` - Sets sticky keys
 1. `getStickyKeys` - Returns whether sticky keys are currently enabled
 1. `setLockKeyMods` - Sets lock key modifiers
@@ -110,6 +117,7 @@ Using the following functions, you can modify key behaviour:
 
 ## Event safety
 The entire module is flagged as event safe at `Any time`, except for the following functions, which are rated as `begin`, `style` and `post-begin`:
+
 1. `setCursorVisibility`
 1. `getCurrentCursorVisibility`
 1. `setStickyKeys`

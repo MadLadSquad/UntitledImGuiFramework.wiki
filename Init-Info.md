@@ -183,6 +183,7 @@ typedef struct UImGui_CInitInfo
 Here there are the familiar 3 events, which store C component handles. Additionally, there are the 2 variables related to global data, `globalData` and `bGlobalAllocatedOnHeap`, which are separate from their C++ equivalents.
 
 Finally, there are the `Instance` events, which can be used to bind to the global instance's events. They are the following:
+
 1. `constructFuncs` - Called in the constructor
 1. `beginFuncs` - Called on begin event
 1. `tickFuncs` - Called on tick event
@@ -195,7 +196,9 @@ All arrays, have their according size variables of type `size_t`, which must be 
 
 ### Interacting with the C API
 There are 3 functions that can be used to interact with the C `Instance` and `InitInfo` API:
+
 1. `UImGui_Instance_setCInitInfo` - given a pointer to a `UImGui_CInitInfo` struct, it sets the C init info
 1. `UImGui_Instance_getCppInitInfoGlobalData` - Returns the global data pointer from the C++ side, given a pointer to a `bool` that will be populated with the C++ value of `bGlobalAllocatedOnHeap`
 1. `UImGui_Instance_getCLIArguments` - Returns the array of CLI arguments of type `char**`, given a pointer to an `int`, which will be set to the number of arguments.
 1. The rest - Returns a `UImGui_String` pointing to the directory strings in the C++ `InitInfo` struct
+

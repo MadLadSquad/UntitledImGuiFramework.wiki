@@ -1,4 +1,5 @@
 This is a list of all applications, we know of, that use the framework:
+
 | Type          | Name                          | Developer   | Links                                                               |
 |---------------|-------------------------------|-------------|---------------------------------------------------------------------|
 | Image Viewer  | UntitledImageViewer           | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledImageViewer)        |
@@ -39,6 +40,7 @@ Core:
 | Unix Shell        | Bash        | [GNU](https://www.gnu.org/)                      | [Website](https://www.gnu.org/software/bash/)        |
 
 Single dependency modules:
+
 | Module | Type       | Name         | Developer                                   | Links                                                 |
 | -------|------------|--------------|---------------------------------------------|-------------------------------------------------------|
 | CLI    | CLI Parser | UCLI Parser  | [MadLadSquad](https://madladsquad.com)      | [GitHub](https://github.com/MadLadSquad/UntitledCLIParser) |
@@ -50,6 +52,7 @@ Single dependency modules:
 | Toggle | Widget     | imgui_toggle | [cmdwtf](https://github.com/cmdwtf)         | [GitHub](https://github.com/cmdwtf/imgui_toggle)      |
 
 OS Module:
+
 | Module | Type    | Name           | Developer                               | Links                                                        |
 | -------|---------|----------------|-----------------------------------------|--------------------------------------------------------------|
 | Notify | Notify  | UNotify        | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledNotify)      |

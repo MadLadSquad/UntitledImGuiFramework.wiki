@@ -63,6 +63,7 @@ target_link_libraries(UntitledImGuiFramework glfw GLEW OpenGL util pthread yaml-
 
 ### Adding code to deal with ibus
 Now that you have all things set up to build. You can add the ibus code. There are 2 components:
+
 1. The ibus callbacks
 1. The ibus initialization code
 
@@ -125,6 +126,7 @@ Check out Engine.hpp and Engine.cpp of the [UntitledIBusHandwriting](https://git
 
 ### Setting up the window
 Finally, you have to add additional settings to make the window be compatible with ibus conventions. The properties of the window should be the following:
+
 1. The window should be always on top
 1. The window should not be able to be minimised, maxmised, iconified, etc.
 1. The window should not take focus away from the other window, even when events are active

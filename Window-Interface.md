@@ -120,6 +120,7 @@ The following functions are notable.
 By default errors are printed using the logger. To add additional handling use the `pushWindowErrorCallback` function with a callback of type `std::function<void(int, const char*)>`, where the first argument is the error code and the second is the UTF-8 error string
 
 ### Window settings:
+
 1. `setTitle` - Sets the title of the window
 1. `setIcon` - Sets the icon of the window
 1. `aspectRatio` - Returns the aspect ratio of the window
@@ -130,6 +131,7 @@ By default errors are printed using the logger. To add additional handling use t
 1. `close` - Closes the window and therefore the application.
 
 ### Platform:
+
 1. `Platform::setWindowAlwaysOnTop` - Makes the window be always at the top of the screen. Useful for applications acting like status bars, IBus GUIs, etc. Currently, this is only supported on X11. Wayland and Win32 support is coming soon.
 1. `Platform::setWindowAlwaysOnBottom` - Makes the window be always below all other windows. Useful for applications like desktop widgets and wallpaper managers. Currently, this is only supported on X11. Wayland and Win32 is coming soon.
 1. `Platform::setWindowShowingOnPager` - Toggles whether the window is shown on the pager. The default settings for the window are always `true`. Currently, this is only supported on X11. Wayland and Win32 support is coming soon.
@@ -197,6 +199,7 @@ Read [the X11 documentation](https://specifications.freedesktop.org/wm-spec/1.3/
 
 ### Monitor API
 The monitor API allows the developer to control the monitor state and get data about monitors on the user's system. A monitor can be fetched using the following functions:
+
 1. `getWindowMonitor` - Returns the monitor of the current window
 1. `getMonitors` - Returns a list of all available monitors. The first monitor is the primary monitor, i.e. the monitor where global UI elements like taskbars spawn
 
@@ -220,6 +223,7 @@ public:
 };
 ```
 The member functions are like this:
+
 1. `getPhysicalSize` - Returns the approximate physical size of the monitor
 1. `getContentScale` - Returns the content scale parameter of the monitor
 1. `getVirtualPosition` - Returns the OS virtual position of the monitor
@@ -265,6 +269,7 @@ aspect-ratio-size-limit: [ -1, -1 ]
 decorated: false
 maximised: false
 ``` 
+
 1. `layout-location` - Sets the location of the UI layout config file, set to `DefaultLayout` by default. Prepends `../Config/` and appends `.ini` internally
 1. `icon` - The window icon file name. Prepends `../Config/` internally
 1. `width`, `height` - Width and height of the window as an integer of pixels
@@ -284,6 +289,7 @@ The entire module is flagged as event safe at `Begin`.
 
 ## C API
 The C API is the same as the C++ API, except that all function names are prefixed with the following strings:
+
 1. `UImGui_Window_` - For regular window insterface functions
 1. `UImGui_Window_Platform_` - For platform functions
 1. `UImGui_Monitor_` - For functions and variables part of the Monitor API
@@ -291,5 +297,6 @@ The C API is the same as the C++ API, except that all function names are prefixe
 Callbacks use the default C alternatives, as documented [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
 
 Functions not included in the C API:
+
 1. `getOsDragDropStrings`
 1. `get` - This is internal code

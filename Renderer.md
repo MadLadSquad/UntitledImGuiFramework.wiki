@@ -44,6 +44,7 @@ And corresponds directly to the `RendererData` struct documented above.
 
 ## Event safety
 The following members of the `Renderer` interface are marked as `Any time`:
+
 1. `data()`
 1. `saveSettings()`
 

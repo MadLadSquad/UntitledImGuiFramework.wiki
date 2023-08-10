@@ -4,6 +4,7 @@ Event safety is documented both on the wiki and in code as comments. If you find
 
 ## Internal Events
 Currently, we have the following internal events:
+
 1. Startup - This is when the application first starts, the constructor of the Instance is called at this point
 1. Post-Startup - At any point after startup
 1. Begin - Window, renderer and modules are instantiated

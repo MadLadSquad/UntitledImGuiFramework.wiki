@@ -108,17 +108,20 @@ To set the custom save function, call the `setCustomSaveFunction` function. It t
 
 ### Event safety
 The following functions are flagged as `Any time`:
+
 1. Constructors
 1. `init`
 1. `get`
 1. `size`
 
 The following are flagged as `All initiated`:
+
 1. `use`
 1. `clear`
 1. Destructor
 
 The following are flagged as `Post-begin`:
+
 1. `load`
 1. `loadImGui`
 

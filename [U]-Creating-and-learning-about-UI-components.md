@@ -1,11 +1,13 @@
 Before we begin with setting up the UI components, we first need to talk about where your source files as a framework programmer go.
  
 There are 3 types of files
+
 1. UI Components
 1. The Instance
 1. Wrapper functions
  
 Each type is located in a specific directory as follows:
+
 1. Instance and UI Components: `Source/`
 1. Wrapper Functions: `WrapperSource/`
  
@@ -36,6 +38,7 @@ The following arguments generate source files for UI components:
 UVKBuild tool, made by MadLad Squad, developed and maintained by Stanislav Vasilev(Madman10K)
 ```
 As you can see from the output there are 3 possible types of UI Components:
+
 1. Inline
 1. Window
 1. TitleBar
@@ -46,6 +49,7 @@ Additionally another scriptable class is the `Instance`, which defines which com
 Components work in the following way:
 
 Every component is a subclass of their respective interface, this class overrides the default pure virtual functions a.k.a. its events. Any code called in the events of a component gets called at some point in the application's render loop. All components have the following events
+
 - Constructor
 - begin
 - tick
@@ -57,6 +61,7 @@ The constructor and destructor are self-explanatory, the `begin` function gets c
 ***
 
 The `tick` function is called in the render loop at this specific order
+
 1. `tick` of the titlebar components
 1. `tick` of the inline components
 1. `tick` of the window components
@@ -69,7 +74,8 @@ The `end` is called after the render loop is closed before destroying any resour
 
 ## Further learning and documentation
 Documentation and reference on all types of UI components and the Instance can be found here, if you **ARE** a new developer to the framework **READ** the following pages before continuing with the roadmap:
-1. [Instance]()
+
+1. [Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/[U]-Instance)
 1. [Inline Component]()
 1. [Titlebar Component]()
 1. [Window Component]()

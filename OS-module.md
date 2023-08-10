@@ -1,4 +1,5 @@
 The OS module provides many utility headers and functions for working with the underlying operating system. The module also includes a wide variety of submodules:
+
 - DBusUtils - Includes the UntitledDBusUtils library to make dealing with the C DBus API safer and easier
 - UExec - Includes the [UntitledExec](https://github.com/MadLadSquad/UntitledExec) library for a cross-platform `exec`-like functions and utilities
 - Theming - Includes the UntitledDETheme library and additional utilities for automatically dealing with system and application themes

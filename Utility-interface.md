@@ -25,6 +25,7 @@ public:
 };
 ```
 Reference for the functions:
+
 1. `toUpper` - Converts a string to all uppercase characters
 1. `toLower` - Converts a string to all lowercase characters
 1. `removeConsole` - Removes the console window on Windows

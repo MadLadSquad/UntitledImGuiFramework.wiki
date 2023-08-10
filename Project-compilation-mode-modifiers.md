@@ -4,19 +4,21 @@ Compilation mode modifiers are compilation options that modify the way the proje
 By default, `BUILD_VARIANT_STATIC` is left to `OFF`. When set to `ON` all shared libraries are converted to static ones, including the framework and project libraries. 
 
 When set to `OFF` the behaviour is the following:
+
 - Any platform
-  - Shared `yaml-cpp`
-  - Shared `freetype`
-  - Any other library is compiled statically
+    - Shared `yaml-cpp`
+    - Shared `freetype`
+    - Any other library is compiled statically
 - Unix systems
-  - Shared Framework library
-  - Shared Application library
-  - Application executable
+    - Shared Framework library
+    - Shared Application library
+    - Application executable
 - Windows systems
-  - Shared Framework library
-  - Application executable
+    - Shared Framework library
+    - Application executable
 
 Meanwhile, when set to `ON`:
+
 - Any platform - All libraries are compiled statically
 - Unix systems - Framework, Application and Executable are compiled into the executable
 - Windows systems - Framework and Executable are compiled into the executable
@@ -58,6 +60,7 @@ The `BUILD_VARIANT_VENDOR` option allows the user to change which libraries the 
 ---
 
 Some libraries may be vendored even if system equivalents are there. In most cases, this is due to code incompatibility between the last release version and latest commit version. The following libraries are always vendored:
+
 1. [yaml-cpp](https://github.com/jbeder/yaml-cpp) - due to compilation issues with version `0.7.0`.
 
 \* This wiki will be updated when a library is moved to an "always-vendored" state.

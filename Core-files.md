@@ -2,6 +2,7 @@ In this page, we will list and explain what each of these core files does.
 
 ## Core/Components
 The `Components` directory has the following files:
+
 1. `InlineComponent` - Defines the abstract class for inline components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
 1. `WindowComponent` - Defines the abstract class for window components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
 1. `TitlebarComponent` - Defines the abstract class for titlebar components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
@@ -9,16 +10,19 @@ The `Components` directory has the following files:
 
 ## Core/Events
 The `Events` directory contains the following files:
+
 1. `Input` - Defines the Input interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
 1. `Keys` - Defines key code constants for every key on a standard QWERTY keyboard.
 
 ## Core/Interfaces
 The `Interfaces` directory contains the following files:
+
 1. `RendererInterface` - Defines the `Renderer` interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer)
 1. `WindowInterface` - Defines the `Window`. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
 
 ## Core/
 The `Core` directory contains the following files:
+
 1. `Core.hpp` - A bunch of header files that are widely used internally
 1. `Defines.hpp` - Defines and constants that are used internally. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coredefineshpp)
 1. `Global` - Defines the global internal variable. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coreglobal)
@@ -40,6 +44,7 @@ This class defines internal code that sets up dear imgui. [Documentation](https:
 
 ### Renderer/Utils
 The `Utils` folder contains the following files:
+
 1. `Texture` - The texture class used to load images. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Additional-ImGui-features#texture-class)
 1. `Window` - The internal Window class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererutilswindow)
 

@@ -2,11 +2,13 @@ Here, we will document important internal classes.
 
 ## Core/Defines.hpp
 The `Defines.hpp` header contains the following definitions:
+
 1. Defines the `std_filesystem` macro, to make working with older compilers that support `std::filesystem` as part of `std::experimental::filesystem` possible
 1. Defines the `IMGUI_START` macro that is called as the first thing in the entry point.
 1. Creates C++ type definitions for `ComponentType` and `ComponentState`
 
 The C alternative, `CDefines.h`, defines the following:
+
 1. Defines `__declspec(dllimport)`/`__declspec(dllexport)` when compiling for Windows
 1. The C implementation of `UImGui_ComponentType` and `UImGui_ComponentState`.
 
@@ -24,6 +26,7 @@ It also defines the following strings that can be used to set the semantic type 
 
 ## Core/Global
 This class defines the `Global` class, which stores global data used internally. It has the following members:
+
 1. Pointer to the current `Instance`
 1. Pointer to the current `RendererInternal` class, which represents the renderer
 1. A single instance of `WindowInternal`
@@ -194,6 +197,7 @@ private:
 };
 ```
 Reference:
+
 1. `init` - Loads module settings
 1. `initModules` - Initializes modules with the settings
 1. `save` - saves settings to `Modules.yaml`
@@ -219,6 +223,7 @@ private:
 };
 ```
 Reference:
+
 1. `start` - Initializes and starts the renderer
 1. `stop` - Destroys the renderer and deallocates all renderer data
 1. The 4 strings - GPU information that can be fetched using the renderer interface
@@ -238,6 +243,7 @@ public:
 };
 ```
 Reference:
+
 1. `init` - Creates an imgui context, sets up themes and style, calls the `begin` events of the components and the instance
 1. `beginUI` - Called at the beginning of every render loop iteration
 1. `beginFrame` - Starts a new imgui frame
@@ -362,6 +368,7 @@ private:
 };
 ```
 Functions:
+
 1. `data` - Returns the internal GLFW window context
 1. `resized` - Resized a boolean reference to check if the window was resized
 1. `close` - Close the window
@@ -383,6 +390,7 @@ Functions:
 1. The rest - Callbacks for window events.
 
 Variables:
+
 1. `windowSize` - The size of the window as a `FVector2`
 1. `windowSizeInScreenCoords` - The size of the window in screen coordinates as an `FVector2`
 1. `keys` - An array of events on a given key code

@@ -2,6 +2,7 @@ This page is designed as a resource for distribution maintainers that want to pa
 
 ## Already available packages
 Due to our work on the [UntitledPackageGenerator](https://github.com/MadLadSquad/UntitledPackageGenerator), we have implemented the following package formats:
+
 1. DEBs
 1. Ebuilds for Gentoo and Funtoo(includes autogens)
 1. Pacman pkgbuilds
@@ -14,6 +15,7 @@ Because of this, we release our own official packages of the UntitledImGuiFramew
 
 ## Exporting for production manually
 You can also create a package manually using the following steps:
+
 1. Find the dependencies as listed on the [installation guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide#dependencies-on-linux-systems)
 1. Download the framework source code. Download the tarball published to the GitHub releases page. Do not download the tarball provided by GitHub, instead use the artefact published from the CI system, as it has the git modules checked out
 1. Run `./install.sh ci` and 

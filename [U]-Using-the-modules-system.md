@@ -1,4 +1,5 @@
 Here is a list of the documentation for the different modules:
+
 - [I18N](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/I18N-Module)
 - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
 - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
@@ -8,21 +9,22 @@ Here is a list of the documentation for the different modules:
 - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
 - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
 - OS
-  - Native bar interactions
-  - Notifications
-  - System wide theming
-  - Opening links and URLs
-  - Native file picker menus
-  - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
-  - Fonts
-  - Unix
-    - DBus utilities
-    - Polkit utilities
-    - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
+    - Native bar interactions
+    - Notifications
+    - System wide theming
+    - Opening links and URLs
+    - Native file picker menus
+    - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
+    - Fonts
+    - Unix
+        - DBus utilities
+        - Polkit utilities
+        - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
 
 ## Information before you start
 ### Modules interface and config
 Modules also have an interface related to them, the `Modules` interface. It controls the modules and their settings. There are 2 functions under it:
+
 1. `data` or `UImGui_Modules_data` in C
 1. `save` or `UImGui_Modules_save` in C - Saves the module settings to `Config/Core/Modules.yaml`
 1. `get` - Returns a reference to the backend class

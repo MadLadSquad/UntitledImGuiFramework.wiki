@@ -5,6 +5,7 @@ When compiling in static mode, all framework, application and wrapper executable
 
 ## Shared mode Windows
 On Windows, shared mode produces 2 binaries:
+
 1. The `framework-application` library
 1. The wrapper executable
 
@@ -18,6 +19,7 @@ Because the library is not supposed to be shipped globally, disabling modules at
 
 ## Shared mode on Unix
 On Unix-based systems, shared mode produces 3 binaries:
+
 1. Framework library
 1. Application library
 1. Wrapper executable

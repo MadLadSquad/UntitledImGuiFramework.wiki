@@ -19,12 +19,14 @@ The `--install` command is used to generate project files for first time install
 The `--build` argument builds a given project for production.
 
 Finally, we have the 3 component commands, when given a name and a path to a project they generate different components:
+
 1. `--inline` for creating inline components
 1. `--window` for creating window components
 1. `--title-bar` for creating title bar components
 
 ### Component types
 There are 3 component types:
+
 1. `--inline`
 1. `--window`
 1. `--title-bar`
@@ -73,6 +75,7 @@ namespace UntitledTextEditor
 }
 ```
 It contains the essential event functions: the constructor, destructor, `begin`, `end` and `tick` functions. Here is information on them:
+
 1. `begin` - gets called when the application is opened
 1. `tick` - gets called every frame and takes the `float deltaTime` parameter that is equal to the current delta time
 1. `end` - gets called when the application closes or the widget is destroyed
@@ -167,12 +170,14 @@ This struct is used to give a handle to the same internal variables, part of the
 
 ### Creating a component through the C API
 All components have the following functions:
+
 1. `UImGui_X_makeCXComponent`
 1. `UImGui_X_getCXComponentData`
 1. `UImGui_X_getCXComponentName`
 1. `UImGui_X_destroyCXComponentName`
 
 Here, `X` is one of the following:
+
 1. `Titlebar`
 1. `WindowComponent`
 1. `Inline`
@@ -192,6 +197,7 @@ It takes 5 function pointers, 4 of type `UImGui_ComponentRegularFun` and 1 of ty
 A `UImGui_ComponentRegularFun` function expands to `void(*)(UImGui_CComponentData_P*)`, while `UImGui_ComponentTickFun` expands to `void(*)(UImGui_CComponentData_P*, float)`.
 
 These are the functions' event placement:
+
 1. `construct` - Called in the constructor
 1. `begin` - Called on begin event
 1. `tick` - Called on tick event
@@ -202,6 +208,7 @@ Finally, the function returns a component handle of type `UImGui_CComponentHandl
 
 ### Other functions
 There are 2 data-related functions that can be used on any component:
+
 1. `UImGui_X_getCXComponentData` - given a valid handle, returns a pointer to the `UImGui_CComponentData_P` struct of the class
 1. `UImGui_X_getCXComponentName` - given a valid handle, returns the name of the class as an `UImGui_String`
 

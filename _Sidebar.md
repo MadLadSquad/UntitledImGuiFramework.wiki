@@ -1,53 +1,54 @@
+
 - [Home](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Home)
 - Beginner content
-  - [Install guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide)
-  - [Creating and using the UI components](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
-  - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
-  - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
-  - [Additional features](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Additional-features)
-  - [Custom type definitions](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-types)
-  - [C API development](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development)
-  - [Config files and Folders](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure)
-  - [Interfaces](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Interfaces)
-    - [Windows](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
-    - [Input](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
-    - [Renderer](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer)
-    - [Utility](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Utility-interface)
-  - [Internal Event safety](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety)
-  - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
-    - [I18N](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/I18N-Module)
-    - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
-    - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
-    - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
-    - [Toggles](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Toggles-module)
-    - [Text Utils](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Text-utils-module)
-    - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
-    - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
-    - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
-      - Notifications
-      - System wide theming
-      - Opening links and URLs
-      - Native file picker menus
-      - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
-      - Fonts
-      - Unix
-        - DBus utilities
-        - Polkit utilities
-        - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
+    - [Install guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide)
+    - [Creating and using the UI components](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
+    - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
+    - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
+    - [Additional features](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Additional-features)
+    - [Custom type definitions](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-types)
+    - [C API development](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development)
+    - [Config files and Folders](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure)
+    - [Interfaces](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Interfaces)
+        - [Windows](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
+        - [Input](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
+        - [Renderer](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer)
+        - [Utility](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Utility-interface)
+    - [Internal Event safety](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety)
+    - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
+        - [I18N](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/I18N-Module)
+        - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
+        - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
+        - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
+        - [Toggles](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Toggles-module)
+        - [Text Utils](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Text-utils-module)
+        - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
+        - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
+        - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
+            - Notifications
+            - System wide theming
+            - Opening links and URLs
+            - Native file picker menus
+            - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
+            - Fonts
+                - Unix
+                - DBus utilities
+                - Polkit utilities
+                - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
 - Advanced content
-  - [Loading dynamic libraries at runtime](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Loading-dynamic-libraries-at-runtime)
-  - [Understanding the library layout](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)
-  - [Compilation mode modifiers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Project-compilation-mode-modifiers)
-  - Adding plugin support to your application
-  - [Production export and deployment](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment)
+    - [Loading dynamic libraries at runtime](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Loading-dynamic-libraries-at-runtime)
+    - [Understanding the library layout](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)
+    - [Compilation mode modifiers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Project-compilation-mode-modifiers)
+    - Adding plugin support to your application
+    - [Production export and deployment](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment)
 - Developer and contributor resources
-  - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
-  - [Important internal classes](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes)
-  - [Main.cpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Main.cpp)
-  - [BuildDef.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-build-def-file)
-  - [Config.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config.hpp)
+    - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
+    - [Important internal classes](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes)
+    - [Main.cpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Main.cpp)
+    - [BuildDef.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-build-def-file)
+    - [Config.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config.hpp)
 - Misc
-  - [UX Tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/UX-Tips-and-MadLadSquad-UI-UX-design-guidelines)
-  - [Applications using the framework](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Applications-using-the-framework)
-  - [Development tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Developer-tips)
-  - [For distro maintainers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Distributing-the-framework-in-a-package-manager)
+    - [UX Tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/UX-Tips-and-MadLadSquad-UI-UX-design-guidelines)
+    - [Applications using the framework](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Applications-using-the-framework)
+    - [Development tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Developer-tips)
+    - [For distro maintainers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Distributing-the-framework-in-a-package-manager)

@@ -1,5 +1,6 @@
 ## Dependencies
 ### Windows
+
 - Visual Studio
 - MSVC
 - A GPU that supports Vulkan 1.3
@@ -9,6 +10,7 @@
 - Vulkan SDK
 
 ### Linux
+
 - make
 - gcc compiler/libc that supports C++ 17
 - CMake
@@ -44,16 +46,18 @@ sudo xbps-install git gcc make cmake glfw glew freetype yaml-cpp dbus polkit fon
 ```
 
 ## Install
+
 1. Clone the framework using `git`: `git clone https://github.com/MadLadSquad/UntitledImGuiFramework.git --recursive`
 1. Enter the new folder
 1. Run the `install.sh` script. This will install the necessary files for the framework, but will not compile it. If the script failed, check out how to clean up your environment in the troubleshooting section below. Run instructions below:
-   - On Windows, git bundles Git Bash which emulates the bash shell found on Linux, so you can run it with `./install.sh` or run `bash install.sh` into CMD
-   - On Linux, just run it with the terminal by using `./install.sh`
+    - On Windows, git bundles Git Bash which emulates the bash shell found on Linux, so you can run it with `./install.sh` or run `bash install.sh` into CMD
+    - On Linux, just run it with the terminal by using `./install.sh`
 5. Answer the prompts
 6. Wait
 7. If there is an error, read through the error log and go to [Troubleshooting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BEU%5D-Install-guide#troubleshooting).
 
 After the `install` script is finished, you can now create your project. To create a project, use the same script running instructions below and do the following:
+
 1. Run `./create-project.sh`
 2. Enter your application's name
 3. Wait
@@ -62,6 +66,7 @@ After the `install` script is finished, you can now create your project. To crea
 ## Troubleshooting
 ### Cleaning up your environment when the installation fails
 Builds sometimes fail and while it's important to report build problems to us here, it's also important to know how to rebuild once the problem is resolved. The issue is, without proper cleanup, you can't rerun the `./install.sh` script. Below are some things you can do:
+
 1. Delete the `build` folders under the `UVKBuildTool` folder
 1. Delete the `Projects` folder
 1. Go back to the framework directory
