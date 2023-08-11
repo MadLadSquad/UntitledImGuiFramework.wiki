@@ -30,7 +30,7 @@
             - Native file picker menus
             - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
             - Fonts
-                - Unix
+            - Unix
                 - DBus utilities
                 - Polkit utilities
                 - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
