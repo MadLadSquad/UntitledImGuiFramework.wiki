@@ -10,7 +10,6 @@ Here is a list of the documentation for the different modules:
 - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
 - OS
     - Native bar interactions
-    - Notifications
     - System wide theming
     - Opening links and URLs
     - Native file picker menus
