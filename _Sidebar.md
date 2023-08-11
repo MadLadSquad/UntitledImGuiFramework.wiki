@@ -25,7 +25,6 @@
         - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
         - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
         - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
-            - Notifications
             - System wide theming
             - Opening links and URLs
             - Native file picker menus
