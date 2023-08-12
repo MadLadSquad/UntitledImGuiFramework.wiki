@@ -17,7 +17,7 @@ Because of this, we release our own official packages of the UntitledImGuiFramew
 You can also create a package manually using the following steps:
 
 1. Find the dependencies as listed on the [installation guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide#dependencies-on-linux-systems)
-1. Find the dependencies of our shared modules. A list can be found here.
+1. Find the dependencies of our shared modules. A list can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#shared-modules).
 1. Download the framework source code. Download the tarball published to the GitHub releases page. Do not download the tarball provided by GitHub. Instead, use the artefact published from the CI system, as it has the git modules checked out
 1. Run `./install.sh ci` and 
 1. Run `./create-project tmp` to create a project called `tmp`
