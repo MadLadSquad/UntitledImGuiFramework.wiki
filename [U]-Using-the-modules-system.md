@@ -21,6 +21,19 @@ Here is a list of the documentation for the different modules:
         - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
 
 ## Information before you start
+### Shared modules
+Shared modules are modules that are comprised of third party libraries that do not need to be compiled statically into the framework.
+
+The following modules are library modules:
+1. OS/Exec module
+1. OS/Unix/XDGBasedir module
+1. OS/Unix/DBusUtils module
+1. CLIParser module
+
+When compiling in non-vendored mode, make sure that those libraries are available system-wide.
+
+Additionally, package maintainers using source-based packaging formats should make sure that all library features are enabled.
+
 ### Modules interface and config
 Modules also have an interface related to them, the `Modules` interface. It controls the modules and their settings. There are 2 functions under it:
 
