@@ -5,7 +5,7 @@ Here is a list of the documentation for the different modules:
 - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
 - [Spinners](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Spinners-module)
 - [Toggles](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Toggles-module)
-- Text Utils
+- [Text Utils]()
 - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
 - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
 - OS
@@ -17,7 +17,6 @@ Here is a list of the documentation for the different modules:
     - Fonts
     - Unix
         - DBus utilities
-        - Polkit utilities
         - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
 
 ## Information before you start
