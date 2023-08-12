@@ -17,11 +17,10 @@ Because of this, we release our own official packages of the UntitledImGuiFramew
 You can also create a package manually using the following steps:
 
 1. Find the dependencies as listed on the [installation guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide#dependencies-on-linux-systems)
-1. Download the framework source code. Download the tarball published to the GitHub releases page. Do not download the tarball provided by GitHub, instead use the artefact published from the CI system, as it has the git modules checked out
+1. Find the dependencies of our shared modules. A list can be found here.
+1. Download the framework source code. Download the tarball published to the GitHub releases page. Do not download the tarball provided by GitHub. Instead, use the artefact published from the CI system, as it has the git modules checked out
 1. Run `./install.sh ci` and 
 1. Run `./create-project tmp` to create a project called `tmp`
 1. Set application compilation mode as noted on the [Production export and deployment page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment#define-your-application-distribution-type). If packaging the framework in system-wide mode, where there is only 1 framework for all applications, set `system-wide` to `true`
 1. Go to the `UVKBuildTool/build` directory and run `./UVKBuildTool --build <installation prefix> <location of the project>`
 1. Remove any installed files that do not belong to the framework
-
-
