@@ -32,7 +32,6 @@
             - Fonts
             - Unix
                 - DBus utilities
-                - Polkit utilities
                 - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
 - Advanced content
     - [Loading dynamic libraries at runtime](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Loading-dynamic-libraries-at-runtime)
