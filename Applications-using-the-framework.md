@@ -8,12 +8,7 @@ This is a list of all applications, we know of, that use the framework:
 | Documentation | UntitledDEWelcome             | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEWelcome)          |
 | Utility       | UntitledDESessionLogout       | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDESessionLogout)    |
 | Utility       | UntitledDEPolkitAgent \*      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEPolkitAgent)      |
-| File manager  | UntitledFileManager \*        | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledFileManager)        |
-| Utility       | UntitledDESessionManager \*   | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDESessionManager)   |
-| Utility       | UntitledDEPowerManager \*     | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEPowerManager)     |
 | Wallpapers    | UntitledDEWallpaperManager \* | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEWallpaperManager) |
-| Settings      | UntitledDESettingsManager \*  | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDESettings)         |
-| Calculator    | UntitledCalculator            | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledCalculator)         |
 | Utility       | UntitledDesktopCompat \*      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDesktopCompat)      |
 
 \* Not yet released
@@ -55,10 +50,8 @@ OS Module:
 
 | Module | Type    | Name           | Developer                               | Links                                                        |
 | -------|---------|----------------|-----------------------------------------|--------------------------------------------------------------|
-| Notify | Notify  | UNotify        | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledNotify)      |
 | Theme  | Theming | UTheme \*      | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledDETheme)     |
 | Font   | Utility | UFontUtils     | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledFontUtils)   |
-| Polkit | Utility | UPolkitUtils \*| [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledPolkitUtils) |
 | Polkit | Polkit  | Polkit         | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/polkit/polkit)       |
 | DBus   | Utility | UDBusUtils     | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledDBusUtils)   |
 | DBus   | DBus    | DBus           | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/dbus/dbus)           |
