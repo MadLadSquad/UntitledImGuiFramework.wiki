@@ -2,14 +2,13 @@ This is a list of all applications, we know of, that use the framework:
 
 | Type          | Name                          | Developer   | Links                                                               |
 |---------------|-------------------------------|-------------|---------------------------------------------------------------------|
-| Image Viewer  | UntitledImageViewer           | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledImageViewer)        |
 | Game Manager  | UntitledLinuxGameManager      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledLinuxGameManager)   |
-| Text Editor   | UntitledTextEditor            | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledTextEditor)         |
 | Documentation | UntitledDEWelcome             | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEWelcome)          |
 | Utility       | UntitledDESessionLogout       | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDESessionLogout)    |
 | Utility       | UntitledDEPolkitAgent \*      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEPolkitAgent)      |
 | Wallpapers    | UntitledDEWallpaperManager \* | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEWallpaperManager) |
 | Utility       | UntitledDesktopCompat \*      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDesktopCompat)      |
+| IBus IM       | UntitledIBusHandwriting       | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledIBusHandwriting)    |
 
 \* Not yet released
 
