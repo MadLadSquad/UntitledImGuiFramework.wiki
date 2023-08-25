@@ -6,8 +6,6 @@ This is a list of all applications, we know of, that use the framework:
 | Documentation | UntitledDEWelcome             | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEWelcome)          |
 | Utility       | UntitledDESessionLogout       | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDESessionLogout)    |
 | Utility       | UntitledDEPolkitAgent \*      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEPolkitAgent)      |
-| Wallpapers    | UntitledDEWallpaperManager \* | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEWallpaperManager) |
-| Utility       | UntitledDesktopCompat \*      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDesktopCompat)      |
 | IBus IM       | UntitledIBusHandwriting       | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledIBusHandwriting)    |
 
 \* Not yet released
@@ -49,9 +47,7 @@ OS Module:
 
 | Module | Type    | Name           | Developer                               | Links                                                        |
 | -------|---------|----------------|-----------------------------------------|--------------------------------------------------------------|
-| Theme  | Theming | UTheme \*      | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledDETheme)     |
 | Font   | Utility | UFontUtils     | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledFontUtils)   |
-| Polkit | Polkit  | Polkit         | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/polkit/polkit)       |
 | DBus   | Utility | UDBusUtils     | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledDBusUtils)   |
 | DBus   | DBus    | DBus           | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/dbus/dbus)           |
 | Exec   | Utility | UExec          | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledExec)        |
