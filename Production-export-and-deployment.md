@@ -117,7 +117,7 @@ There are 3 variables that define your distribution type:
 1. `vendored` - Means that all libraries including the framework will not be dynamically linked from the same libraries in PATH
 1. `static` - Will compile the framework, application library and executable into a single executable(libraries will be linked dynamically)
 1. `system-wide` - When this is set to `true` it enables every module, regardless of settings. This is useful when the framework library has to be shipped system-wide on a Unix system
-1. `framework-install` - When set to `true`, the framework headers will be installed. Defaults to `false`
+1. `install-framework` - When set to `true`, the framework headers will be installed. Defaults to `false`
 
 This can be defined in the `uvproj.yaml` like this:
 ```yaml
