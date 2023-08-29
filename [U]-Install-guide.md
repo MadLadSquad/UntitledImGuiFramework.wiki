@@ -62,6 +62,7 @@ After the `install` script is finished, you can now create your project. To crea
 2. Enter your application's name
 3. Wait
 4. If there was an error, read the error log and go to [Troubleshooting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BEU%5D-Install-guide#troubleshooting).
+5. Your project will be built under the `Projects/<project name>/build` directory
 
 ## Troubleshooting
 ### Cleaning up your environment when the installation fails
