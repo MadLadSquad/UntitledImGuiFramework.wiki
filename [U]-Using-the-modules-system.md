@@ -8,7 +8,7 @@ Here is a list of the documentation for the different modules:
 - [Text Utils](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Text-utils-module)
 - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
 - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
-- Theming
+- [Theming](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Theme-module)
 - OS
     - Native bar interactions
     - Opening links and URLs
