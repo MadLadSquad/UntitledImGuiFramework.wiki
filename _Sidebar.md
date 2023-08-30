@@ -24,7 +24,7 @@
         - [Text Utils](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Text-utils-module)
         - [Undo/Redo](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Undo-Redo-module)
         - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
-        - Themes
+        - Theming
         - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
             - Opening links and URLs
             - Native file picker menus
