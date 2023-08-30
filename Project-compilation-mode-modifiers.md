@@ -61,7 +61,7 @@ The `BUILD_VARIANT_VENDOR` option allows the user to change which libraries the 
 
 Some libraries may be vendored even if system equivalents are there. In most cases, this is due to code incompatibility between the last release version and latest commit version. The following libraries are always vendored:
 
-1. [yaml-cpp](https://github.com/jbeder/yaml-cpp) - due to compilation issues with version `0.7.0`.
+1. No libraries right now!
 
 \* This wiki will be updated when a library is moved to an "always-vendored" state.
 
