@@ -2,7 +2,6 @@ The OS module provides many utility headers and functions for working with the u
 
 - DBusUtils - Includes the UntitledDBusUtils library to make dealing with the C DBus API safer and easier
 - UExec - Includes the [UntitledExec](https://github.com/MadLadSquad/UntitledExec) library for a cross-platform `exec`-like functions and utilities
-- Theming - Includes the UntitledDETheme library and additional utilities for automatically dealing with system and application themes
 - UFontUtils - Includes the [UntitledFontUtils](https://github.com/MadLadSquad/UntitledFontUtils) library to make dealing with system fonts easier
 - XDG Integration - Includes the [UntitledXDGBasedir](https://github.com/MadLadSquad/UntitledXDGBasedirs) library for handling usage of XDG base directories
 
