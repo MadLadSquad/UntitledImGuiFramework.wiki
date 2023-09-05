@@ -26,7 +26,7 @@
         - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
         - [Theming](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Theme-module)
         - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
-            - Opening URLs and using file pickers
+            - [Opening URLs and using file pickers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Opening-URLs-and-using-file-pickers)
             - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
             - Fonts
             - Unix
