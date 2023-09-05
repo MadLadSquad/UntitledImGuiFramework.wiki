@@ -4,6 +4,7 @@ The OS module provides many utility headers and functions for working with the u
 - UExec - Includes the [UntitledExec](https://github.com/MadLadSquad/UntitledExec) library for a cross-platform `exec`-like functions and utilities
 - UFontUtils - Includes the [UntitledFontUtils](https://github.com/MadLadSquad/UntitledFontUtils) library to make dealing with system fonts easier
 - XDG Integration - Includes the [UntitledXDGBasedir](https://github.com/MadLadSquad/UntitledXDGBasedirs) library for handling usage of XDG base directories
+- Open module - Integrates the [UntitledOpen](https://github.com/MadLadSquad/UntitledOpen) library for opening URIs and files using a default application or native file picker
 
 To enable the module, modify your `CMakeLists.txt` file so that the following line:
 ```cmake
