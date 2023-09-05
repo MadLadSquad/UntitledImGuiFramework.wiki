@@ -10,7 +10,7 @@ Here is a list of the documentation for the different modules:
 - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
 - [Theming](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Theme-module)
 - OS
-    - Opening URLs and using file pickers
+    - [Opening URLs and using file pickers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Opening-URLs-and-using-file-pickers)
     - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
     - Fonts
     - Unix
