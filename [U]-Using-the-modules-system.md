@@ -10,9 +10,7 @@ Here is a list of the documentation for the different modules:
 - [CLI Parser](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/CLI-Parser-module)
 - [Theming](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Theme-module)
 - OS
-    - Native bar interactions
-    - Opening links and URLs
-    - Native file picker menus
+    - Opening URLs and using file pickers
     - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
     - Fonts
     - Unix
@@ -28,6 +26,7 @@ The following modules are library modules:
 1. OS/Unix/XDGBasedir module
 1. OS/Unix/DBusUtils module
 1. CLIParser module
+1. OS/Open module
 
 When compiling in non-vendored mode, make sure that those libraries are available system-wide.
 
@@ -62,6 +61,7 @@ struct ModuleSettings
     bool text_utils;
     bool cli_parser;
     bool xdg;
+    bool open;
 };
 ```
 Every module entry contains information on how to use the different data presented here. 
