@@ -1,18 +1,5 @@
 This page is designed as a resource for distribution maintainers that want to package the UntitledImGuiFramework as a system library.
 
-## Already available packages
-Due to our work on the [UntitledPackageGenerator](https://github.com/MadLadSquad/UntitledPackageGenerator), we have implemented the following package formats:
-
-1. DEBs
-1. Ebuilds for Gentoo and Funtoo(includes autogens)
-1. Pacman pkgbuilds
-1. Void templates
-1. Flatpaks
-1. RPMs
-1. Winget
-
-Because of this, we release our own official packages of the UntitledImGuiFramework in these formats(except for winget as we do not support system libraries on Windows).
-
 ## Exporting for production manually
 You can also create a package manually using the following steps:
 
