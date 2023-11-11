@@ -51,7 +51,9 @@ The following members of the `Renderer` interface are marked as `Any time`:
 The rest are marked as `Begin`.
 
 ## C API
-The C API is the same as the C++ one, but using standard C API semantics such as prefixing each function with `UImGui_Renderer_`, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). The API looks like this:
+The C API is the same as the C++ one, but using standard C API semantics such as prefixing each function with 
+`UImGui_Renderer_`, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). 
+The API looks like this:
 ```cpp
 // Event Safety - Any time
 UImGui_RendererData* UImGui_Renderer_data();

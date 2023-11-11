@@ -17,7 +17,8 @@
 - Vulkan-Loader and GPU drivers
 - A GPU that supports Vulkan 1.2
 
-Additional developer packages may be required, especially when compiling with system-wide libraries. Packages are listed below. You will also need an installation of the rust programming language to use the `Open` module.
+Additional developer packages may be required, especially when compiling with system-wide libraries. Packages are listed below. 
+You will also need an installation of the rust programming language to use the `Open` module.
 
 #### Debian/Ubuntu:
 ```sh
@@ -56,7 +57,8 @@ sudo xbps-install git gcc make cmake glfw glew freetype yaml-cpp dbus polkit fon
 6. Wait
 7. If there is an error, read through the error log and go to [Troubleshooting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BEU%5D-Install-guide#troubleshooting).
 
-After the `install` script is finished, you can now create your project. To create a project, use the same script running instructions below and do the following:
+After the `install` script is finished, you can now create your project. To create a project, use the same script 
+running instructions below and do the following:
 
 1. Run `./create-project.sh`
 2. Enter your application's name
@@ -66,7 +68,9 @@ After the `install` script is finished, you can now create your project. To crea
 
 ## Troubleshooting
 ### Cleaning up your environment when the installation fails
-Builds sometimes fail and while it's important to report build problems to us here, it's also important to know how to rebuild once the problem is resolved. The issue is, without proper cleanup, you can't rerun the `./install.sh` script. Below are some things you can do:
+Builds sometimes fail and while it's important to report build problems to us here, it's also important to know how 
+to rebuild once the problem is resolved. The issue is, without proper cleanup, you can't rerun the `./install.sh` 
+script. Below are some things you can do:
 
 1. Delete the `build` folders under the `UVKBuildTool` folder
 1. Delete the `Projects` folder
@@ -74,11 +78,15 @@ Builds sometimes fail and while it's important to report build problems to us he
 1. Rerun `install.sh`
 
 ### Visual Studio: Command Line error /02 and /RTC1 options are incompatible
-This is a very common generation error. To fix it, right-click on the `UntitledImGuiFramework` project in the `Solution Explorer` then click the `Properties` button. 
+This is a very common generation error. To fix it, right-click on the `UntitledImGuiFramework` project in the 
+`Solution Explorer` then click the `Properties` button. 
 
-Next, navigate to the `C/C++` section, expand the list and click on `Code Generation`. Inside the list view, you should see a setting called `Basic Runtime Checks`, which you need to set to `Default`.
+Next, navigate to the `C/C++` section, expand the list and click on `Code Generation`. Inside the list view, 
+you should see a setting called `Basic Runtime Checks`, which you need to set to `Default`.
 
 ![image](https://user-images.githubusercontent.com/40400590/169692438-93c1015e-53f8-4a3e-8e87-4a9fc568df56.png)
 
 ### Other errors
-Don't see your error here? Please create an issue to [the GitHub issue tracker](https://github.com/MadLadSquad/UntitledImGuiFramework/issues) and send us your build log with your system information. This way, we can resolve your problem, and if needed, document it here if needed. Thanks for using the UntitledImGuiFramework :grinning: 
+Don't see your error here? Please create an issue to [the GitHub issue tracker](https://github.com/MadLadSquad/UntitledImGuiFramework/issues) and send us your build log with 
+your system information. This way, we can resolve your problem, and if needed, document it here if needed. 
+Thanks for using the UntitledImGuiFramework :grinning: 

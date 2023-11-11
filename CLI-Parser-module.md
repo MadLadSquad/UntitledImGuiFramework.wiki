@@ -30,10 +30,13 @@ Next, in your source file, include the `Modules.hpp` header:
 ```
 
 ## Event safety
-The entire module is flagged as event safe at `Any time`. It is recommended that you use the module during the `Startup` event.
+The entire module is flagged as event safe at `Any time`. It is recommended that you use the module during the 
+`Startup` event.
 
 ## Using the module
-For documentation, head to the [project's GitHub repository](https://github.com/MadLadSquad/UntitledCLIParser). Remember that CLI arguments are stored as `argv` and `argc` in the `Instance`(this is easier to use than the `std::vector<FString> arguments` member that is also provided).
+For documentation, head to the [project's GitHub repository](https://github.com/MadLadSquad/UntitledCLIParser). 
+Remember that CLI arguments are stored as `argv` and `argc` in the `Instance`(this is easier to use than the 
+`std::vector<FString> arguments` member that is also provided).
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_CLI_PARSER_MODULE_ENABLED` macro.

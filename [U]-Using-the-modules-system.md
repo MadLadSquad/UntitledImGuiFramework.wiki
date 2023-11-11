@@ -19,7 +19,8 @@ Here is a list of the documentation for the different modules:
 
 ## Information before you start
 ### Shared modules
-Shared modules are modules that are comprised of third party libraries that do not need to be compiled statically into the framework.
+Shared modules are modules that are comprised of third party libraries that do not need to be compiled statically into 
+the framework.
 
 The following modules are library modules:
 1. OS/Exec module
@@ -30,10 +31,12 @@ The following modules are library modules:
 
 When compiling in non-vendored mode, make sure that those libraries are available system-wide.
 
-Additionally, package maintainers using source-based packaging formats should make sure that all library features are enabled.
+Additionally, package maintainers using source-based packaging formats should make sure that all library features are 
+enabled.
 
 ### Modules interface and config
-Modules also have an interface related to them, the `Modules` interface. It controls the modules and their settings. There are 2 functions under it:
+Modules also have an interface related to them, the `Modules` interface. It controls the modules and their settings. 
+There are 2 functions under it:
 
 1. `data` or `UImGui_Modules_data` in C
 1. `save` or `UImGui_Modules_save` in C - Saves the module settings to `Config/Core/Modules.yaml`
@@ -68,6 +71,10 @@ Every module entry contains information on how to use the different data present
 
 ---
 
-The booleans, at the bottom of the struct, can be used to check if a module is enabled at runtime. On Unix systems, where the 3-library layout is used(more information [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)), distributions may package the framework as a system-wide library. Because of this, however, all modules need to be enabled at compile time, as this may break specific applications.
+The booleans, at the bottom of the struct, can be used to check if a module is enabled at runtime. 
+On Unix systems, where the 3-library layout is used(more information [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)), distributions may package the 
+framework as a system-wide library. Because of this, however, all modules need to be enabled at compile time, as this 
+may break specific applications.
 
-For exactly this reason, runtime module checking is needed for per-project module settings. These booleans map almost 1:1 to the ones in `uvproj.yaml`.
+For exactly this reason, runtime module checking is needed for per-project module settings. These booleans map 
+almost 1:1 to the ones in `uvproj.yaml`.

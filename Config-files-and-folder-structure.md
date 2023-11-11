@@ -1,7 +1,8 @@
 Here we will detail the different folder and config file locations and their purpose.
 
 ## Folders and general files
-The core framework directory, a.k.a. the one you see first on the GitHub web interface, contains the following folders and files:
+The core framework directory, a.k.a. the one you see first on the GitHub web interface, contains the following folders 
+and files:
 
 - `.github` - For GitHub and git specific data, GitHub actions workflows, issue and PR templates
 - `Config` - The default config folder containing the default config files
@@ -36,7 +37,9 @@ The `Core` directory stores the following files:
 - `Renderer.yaml` - The settings for the renderer, detailed in later entries
 - `Window.yaml` - The settings for the window, detailed in later entries
 
-The `Translation` folder initially stores just one file, `translation-base.yaml`. This file defines all strings that can be translated by the localization module. Additionally, you can create additional files using the standard locale naming structure for creating translations. More info can be found in later entries
+The `Translation` folder initially stores just one file, `translation-base.yaml`. This file defines all strings 
+that can be translated by the localization module. Additionally, you can create additional files using the standard 
+locale naming structure for creating translations. More info can be found in later entries
 
 ## Directory prefix macros
 Check out the [Directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings) and [Config.hpp page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config.hpp).

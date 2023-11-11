@@ -1,7 +1,8 @@
 The undo/redo module provides support for undo/redo operations.
 
 ## Enabling the module
-To enable the plotting module, you can either hard-code the `USE_UNDO_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+To enable the plotting module, you can either hard-code the `USE_UNDO_MODULE` option in your `CMakeLists.txt` 
+file by finding the following line:
 ```cmake
 option(USE_UNDO_MODULE "Use the undo module" OFF)
 ```
@@ -44,7 +45,8 @@ struct UIMGUI_PUBLIC_API Transaction
 ```
 The 2 functions are the events to be called on undo and redo, respectively.
 
-The `payload` member is of type `TransactionPayload` which is a simple struct storing a `void*` for a buffer and its size like this:
+The `payload` member is of type `TransactionPayload` which is a simple struct storing a `void*` for a buffer and 
+its size like this:
 ```cpp
 struct UIMGUI_PUBLIC_API TransactionPayload
 {
@@ -52,7 +54,8 @@ struct UIMGUI_PUBLIC_API TransactionPayload
     size_t size;
 };
 ```
-So to push a transaction create a transaction, initialize the events and the payload and push it as an argument to the `push` function like this:
+So to push a transaction create a transaction, initialize the events and the payload and push it as an argument to 
+the `push` function like this:
 ```cpp
 Transaction transaction = 
 {
@@ -81,10 +84,12 @@ and you should get the appropriate output logged to the console.
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_UNDO_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `undo_redo` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+Runtime checking can be done using the `undo_redo` member of the `ModuleSettings` struct. More info can be found
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
 
 ## C API
-The undo module contains a C API, which uses the standard C API development principles, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). Here is how they differ:
+The undo module contains a C API, which uses the standard C API development principles, as defined 
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). Here is how they differ:
 
 1. `TransactionPayload` is renamed to `UImGui_TransactionPayload` - same content
 1. `push`, `undo` and `redo` functions are prefixed with `UImGui_StateTracker_`

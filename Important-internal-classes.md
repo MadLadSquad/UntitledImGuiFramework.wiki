@@ -12,7 +12,9 @@ The C alternative, `CDefines.h`, defines the following:
 1. Defines `__declspec(dllimport)`/`__declspec(dllexport)` when compiling for Windows
 1. The C implementation of `UImGui_ComponentType` and `UImGui_ComponentState`.
 
-It also defines the following strings that can be used to set the semantic type of a window in X11(more info on the [Window Interface page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface#notable-functions)). They look like this:
+It also defines the following strings that can be used to set the semantic type of window in X11(more info on the 
+[Window Interface page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface#notable-functions)). 
+They look like this:
 ```cpp
 #define X11_WINDOW_TYPE_DESKTOP "_NET_WM_WINDOW_TYPE_DESKTOP"
 #define X11_WINDOW_TYPE_DOCK "_NET_WM_WINDOW_TYPE_DOCK"
@@ -33,7 +35,8 @@ This class defines the `Global` class, which stores global data used internally.
 1. A single instance of `ModulesManager`
 1. A single instance of the `CDeallocationStruct` - More information [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#corecdeallocationhpp)
 
-It also has the `init` member function, which is equivalent to the `Begin` event listed on the [Internal Event Safety page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety).
+It also has the `init` member function, which is equivalent to the `Begin` event listed on the 
+[Internal Event Safety page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety).
 
 ## Core/Types.hpp
 It defines the following types:
@@ -81,7 +84,8 @@ typedef struct UImGui_FVector_I UImGui_FVector;
 typedef struct UImGui_FVector4_I UImGui_FVector4;
 ```
 
-The 3 `operator<<` overrides allow our vector types to easily be output to YAML. Additionally, the following class definitions allow us to easily load YAML into those types:
+The 3 `operator<<` overrides allow our vector types to easily be output to YAML. Additionally, the following class 
+definitions allow us to easily load YAML into those types:
 ```cpp
 namespace YAML
 {
@@ -163,7 +167,8 @@ namespace YAML
 ```
 
 ## Core/CDeallocation.hpp
-This file contains a struct that stores some intermediate data for the C API. The max memory complexity is estimated at somewhere below 100% more memory. THe struct currently looks like this:
+This file contains a struct that stores some intermediate data for the C API. The max memory complexity is estimated 
+at somewhere below 100% more memory. THe struct currently looks like this:
 ```cpp
 struct UIMGUI_PUBLIC_API CDeallocationStruct
 {
@@ -175,7 +180,8 @@ struct UIMGUI_PUBLIC_API CDeallocationStruct
 ## Modules/Manager/ModulesManager
 This file defines the internal `ModulesManager` class, the `Modules` interface and the `ModuleSettings` struct.
 
-The `ModulesManager` class manages module settings, which module is enabled at runtime and at compile time, and managing the modules' lifetime.
+The `ModulesManager` class manages module settings, which module is enabled at runtime and at compile time, 
+and managing the modules' lifetime.
 
 It looks like this:
 ```cpp
@@ -231,7 +237,8 @@ Reference:
 1. `saveConfig` - Saves the renderer data stored in the `data` field to `Renderer.yaml`
 
 ## Renderer/ImGui/ImGui
-The `GUIRenderer` class contains internal functions that set up dear imgui through the different stages of the render loop. It looks like this:
+The `GUIRenderer` class contains internal functions that set up dear imgui through the different stages of 
+the render loop. It looks like this:
 ```cpp
 class GUIRenderer
 {
@@ -264,7 +271,9 @@ public:
     static UImGui_CMonitorData* UImGui_Window_getMonitors(size_t* size);
 };
 ```
-It is here, mostly because of our header file design, which prevents us from using friend functions for accessing the private `GLFWmonitor*`. This class exists to store these functions, which will have access to the private `GLFWmonitor*`. These will then be called from the implementation of the C API functions.
+It is here, mostly because of our header file design, which prevents us from using friend functions for accessing the
+private `GLFWmonitor*`. This class exists to store these functions, which will have access to the private 
+`GLFWmonitor*`. These will then be called from the implementation of the C API functions.
 
 ### Internal window
 The internal `Window` class looks like this:

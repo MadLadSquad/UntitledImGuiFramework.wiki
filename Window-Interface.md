@@ -1,4 +1,5 @@
-The Window interface provides a bunch of utility functions to modify the state of your window. Here is what the class looks like:
+The Window interface provides a bunch of utility functions to modify the state of your window. 
+Here is what the class looks like:
 ```cpp
 class Window
 {
@@ -117,7 +118,9 @@ The functions are self-explanatory in what they do. However, we have to make som
 The following functions are notable.
 
 ### Error handling:
-By default errors are printed using the logger. To add additional handling use the `pushWindowErrorCallback` function with a callback of type `std::function<void(int, const char*)>`, where the first argument is the error code and the second is the UTF-8 error string
+By default, errors are printed using the logger. To add additional handling use the `pushWindowErrorCallback` 
+function with a callback of type `std::function<void(int, const char*)>`, where the first argument is the error code 
+and the second is the UTF-8 error string.
 
 ### Window settings:
 
@@ -140,7 +143,9 @@ By default errors are printed using the logger. To add additional handling use t
 1. `Platform::getWindowShowingOnTaskbar` - Returns a bool used to check if the window is shown on the taskbar. The underlying boolean is toggled by `setWindowShowingOnTaskbar` even if the platform is not supported
 
 ### Setting the X11 window type:
-The `Platform::setWindowType` function takes a C string that defines an X11 semantic window type as defined on [the X11 docs](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576). Each type is interpreted by the underlying window manager and handled with the correct features.
+The `Platform::setWindowType` function takes a C string that defines an X11 semantic window type as defined on 
+[the X11 docs](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576). 
+Each type is interpreted by the underlying window manager and handled with the correct features.
 
 Types defined as preprocessor definitions can be found in `CDefines.hpp` and look like this:
 ```cpp
@@ -153,7 +158,8 @@ Types defined as preprocessor definitions can be found in `CDefines.hpp` and loo
 #define X11_WINDOW_TYPE_DIALOG "_NET_WM_WINDOW_TYPE_DIALOG"
 #define X11_WINDOW_TYPE_NORMAL "_NET_WM_WINDOW_TYPE_NORMAL"
 ```
-Read [the X11 documentation](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576) on this feature for more information on what is enabled/disabled with each window type.
+Read [the X11 documentation](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576) 
+on this feature for more information on what is enabled/disabled with each window type.
 
 ### Resize:
 1. `setWindowResizeable` - Changes resize-ability of the window, not the setting
@@ -198,12 +204,14 @@ Read [the X11 documentation](https://specifications.freedesktop.org/wm-spec/1.3/
 1. `pushWindowOSDragDropCallback` - Adds a callback function to be called when the window receives an OS drag drop event
 
 ### Monitor API
-The monitor API allows the developer to control the monitor state and get data about monitors on the user's system. A monitor can be fetched using the following functions:
+The monitor API allows the developer to control the monitor state and get data about monitors on the user's system. 
+A monitor can be fetched using the following functions:
 
 1. `getWindowMonitor` - Returns the monitor of the current window
 1. `getMonitors` - Returns a list of all available monitors. The first monitor is the primary monitor, i.e. the monitor where global UI elements like taskbars spawn
 
-These 2 functions return a `Monitor` struct and an array of `Monitor` structs, respectively. The `Monitor` struct looks like this:
+These 2 functions return a `Monitor` struct and an array of `Monitor` structs, respectively. 
+The `Monitor` struct looks like this:
 ```cpp
 struct Monitor
 {
@@ -233,7 +241,9 @@ The member functions are like this:
 
 The member variables `additionalData` and `additionalDataSize` are there to provide additional data to be used by events.
 
-To push a global event, use `Window::pushGlobalMonitorCallback`. All events take a function of type `std::function<void(Monitor&, MonitorState)>`. The first argument is the `Monitor` struct itself and the second is the state of the monitor as defined in the `MonitorState` enum, which looks like this:
+To push a global event, use `Window::pushGlobalMonitorCallback`. All events take a function of type 
+`std::function<void(Monitor&, MonitorState)>`. The first argument is the `Monitor` struct itself and the second is the 
+state of the monitor as defined in the `MonitorState` enum, which looks like this:
 ```cpp
 enum MonitorState
 {
@@ -244,12 +254,17 @@ enum MonitorState
 
 ---
 
-Once a monitor is retrieved, the `Window::setWindowMonitor` function can be used to move the window to another monitor. The underlying behaviour of this function moves the window to coordinates `(0;0)` of the new monitor, preserves the old width and height and uses the new monitor's refresh rate
+Once a monitor is retrieved, the `Window::setWindowMonitor` function can be used to move the window to another monitor. 
+The underlying behaviour of this function moves the window to coordinates `(0;0)` of the new monitor, 
+preserves the old width and height and uses the new monitor's refresh rate
 
 ### Monitor C API
-The Monitor C API is the same as the C++ one, except for the naming changes in functions and the need for the developer to manually store a monitor data struct. All member functions are prefixed with `UImGui_Monitor_`.
+The Monitor C API is the same as the C++ one, except for the naming changes in functions and the need for the 
+developer to manually store a monitor data struct. All member functions are prefixed with `UImGui_Monitor_`.
 
-When fetching a monitor from the window, a struct of type `UImGui_CMonitorData` is returned. Passing this struct to `UImGui_Monitor_*` functions modifies this monitor. The struct itself has 3 fields, but only `additionalData` and `additionalDataSize` should be touched. These 2 fields are the same as the ones in the C++ API.
+When fetching a monitor from the window, a struct of type `UImGui_CMonitorData` is returned. Passing this struct to 
+`UImGui_Monitor_*` functions modifies this monitor. The struct itself has 3 fields, but only `additionalData` and 
+`additionalDataSize` should be touched. These 2 fields are the same as the ones in the C++ API.
 
 ## Settings
 Window settings are saved to `Config/Core/Window.yaml` and look like this:
@@ -290,7 +305,7 @@ The entire module is flagged as event safe at `Begin`.
 ## C API
 The C API is the same as the C++ API, except that all function names are prefixed with the following strings:
 
-1. `UImGui_Window_` - For regular window insterface functions
+1. `UImGui_Window_` - For regular window interface functions
 1. `UImGui_Window_Platform_` - For platform functions
 1. `UImGui_Monitor_` - For functions and variables part of the Monitor API
 

@@ -1,7 +1,8 @@
 Compilation mode modifiers are compilation options that modify the way the project is compiled in some way.
 
 ## `BUILD_VARIANT_STATIC` option
-By default, `BUILD_VARIANT_STATIC` is left to `OFF`. When set to `ON` all shared libraries are converted to static ones, including the framework and project libraries. 
+By default, `BUILD_VARIANT_STATIC` is left to `OFF`. When set to `ON` all shared libraries are converted to static ones, 
+including the framework and project libraries. 
 
 When set to `OFF` the behaviour is the following:
 
@@ -41,7 +42,8 @@ option(BUILD_VARIANT_STATIC "Builds the Framework, application library(exists on
 
 ---
 
-Additionally, to be able to export to production in static mode, overriding the default setting in the `uvproj.yaml` file is also needed. By default, it should look like this:
+Additionally, to be able to export to production in static mode, overriding the default setting in the 
+`uvproj.yaml` file is also needed. By default, it should look like this:
 ```yaml
 name: "MyApplication"
 version: "1.0.0.0"
@@ -55,11 +57,14 @@ Changing the `build-mode-static` field, enabled/disables static mode
 When enabled, the `UIMGUI_BUILD_VARIANT_STATIC` macro is defined.
 
 ## `BUILD_VARIANT_VENDOR` option
-The `BUILD_VARIANT_VENDOR` option allows the user to change which libraries the framework and application uses when compiling. By default, it is set to `ON`, which will use the framework's vendored third party libraries, otherwise it will search for the system equivalents.
+The `BUILD_VARIANT_VENDOR` option allows the user to change which libraries the framework and application uses when 
+compiling. By default, it is set to `ON`, which will use the framework's vendored third party libraries, 
+otherwise it will search for the system equivalents.
 
 ---
 
-Some libraries may be vendored even if system equivalents are there. In most cases, this is due to code incompatibility between the last release version and latest commit version. The following libraries are always vendored:
+Some libraries may be vendored even if system equivalents are there. In most cases, this is due to code incompatibility 
+between the last release version and latest commit version. The following libraries are always vendored:
 
 1. No libraries right now!
 
@@ -83,7 +88,8 @@ option(BUILD_VARIANT_VENDOR "If set to OFF will use the globally installed frame
 
 ---
 
-Additionally, to be able to export to production in vendor mode, overriding the default setting in the `uvproj.yaml` file is also needed. By default, it should look like this:
+Additionally, to be able to export to production in vendor mode, overriding the default setting in the `uvproj.yaml` 
+file is also needed. By default, it should look like this:
 ```yaml
 name: "MyApplication"
 version: "1.0.0.0"

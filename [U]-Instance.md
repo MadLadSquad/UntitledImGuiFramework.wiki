@@ -1,4 +1,5 @@
-The Instance is the class that handles most of the operation of your application, as it is responsible for setting up core settings and UI events.
+The Instance is the class that handles most of the operation of your application, as it is responsible for setting up 
+core settings and UI events.
 
 The instance persists through the whole runtime of the application and is used to instantiate UI components and global data.
 
@@ -45,7 +46,7 @@ char** argv;
 Additionally, the `InitInfo` struct looks like this:
 ```cpp
 std::vector<InlineComponent*> inlineComponents; // list of inline components
-std::vector<TitlebarComponent*> titlebarComponents; // list of titlebar components
+std::vector<TitlebarComponent*> titlebarComponents; // list of title bar components
 std::vector<WindowComponent*> windowComponents; // list of window components
 
 // Provide a global data struct to be shared with all components
@@ -72,7 +73,8 @@ UIMGUI_COMPONENT_TYPE_INLINE,
 UIMGUI_COMPONENT_TYPE_TITLEBAR,
 UIMGUI_COMPONENT_TYPE_WINDOW
 ``` 
-The `InitInfo` struct and `ComponentType` enum are closely tied with the `Instance`. Comments for all of those classes are provided in the code.
+The `InitInfo` struct and `ComponentType` enum are closely tied with the `Instance`. Comments for all of those classes 
+are provided in the code.
 
 For more information on the InitInfo, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info), for more information on component types, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components).
 

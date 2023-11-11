@@ -3,7 +3,8 @@ The [imgui_toggle](https://github.com/cmdwtf/imgui_toggle) library, adds toggle 
 ![toggle](https://github.com/cmdwtf/imgui_toggle/blob/main/.meta/imgui_toggle_example.gif)
 
 ## Enabling the module
-To enable the toggles module, you can either hardcode the `USE_TOGGLES_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+To enable the toggles module, you hardcode the `USE_TOGGLES_MODULE` option in your `CMakeLists.txt` file by 
+finding the following line:
 ```cmake
 option(USE_TOGGLES_MODULE "Use the toggles module" OFF)
 ```
@@ -65,7 +66,7 @@ ImGui::Toggle("Bordered Knob", &values[value_index++], ImGuiToggleFlags_Bordered
 ImGui::PushStyleColor(ImGuiCol_BorderShadow, green_shadow);
 ImGui::Toggle("Shadowed Knob", &values[value_index++], ImGuiToggleFlags_Shadowed, 1.0f);
 
-// this toggle draws the shadow & and the border around it's frame and knob.
+// this toggle draws the shadow & and the surrounding border's frame and knob.
 ImGui::Toggle("Bordered + Shadowed Knob", &values[value_index++], ImGuiToggleFlags_Bordered | ImGuiToggleFlags_Shadowed, 1.0f);
 ImGui::PopStyleColor(1);
 
@@ -88,9 +89,11 @@ after compiling and running, the result should look like this:
 ![image](https://user-images.githubusercontent.com/40400590/229295458-a2c37c05-fd9c-4555-ba07-8decd9fb9cad.png)
 
 ## Learning the module
-To learn more about this third party library, check out the [imgui_toggle GitHub repository](https://github.com/cmdwtf/imgui_toggle)
+To learn more about this third party library, check out the 
+[imgui_toggle GitHub repository](https://github.com/cmdwtf/imgui_toggle)
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_TOGGLES_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `toggles` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+Runtime checking can be done using the `toggles` member of the `ModuleSettings` struct. More info can be found 
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).

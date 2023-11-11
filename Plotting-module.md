@@ -1,7 +1,9 @@
-The plotting module provides a bunch of plotting widgets to imgui. We use the [implot library](https://github.com/epezent/implot) to handle this functionality.
+The plotting module provides a bunch of plotting widgets to imgui. We use the 
+[implot library](https://github.com/epezent/implot) to handle this functionality.
 
 ## Enabling the module
-To enable the plotting module, you can either hard-code the `USE_PLOTTING_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+To enable the plotting module, you can either hard-code the `USE_PLOTTING_MODULE` option in your `CMakeLists.txt` 
+file by finding the following line:
 ```cmake
 option(USE_PLOTTING_MODULE "Use the plotting module" OFF)
 ```
@@ -62,4 +64,5 @@ To learn more about using implot, check out the [implot GitHub repository](https
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_PLOTTING_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `plotting` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+Runtime checking can be done using the `plotting` member of the `ModuleSettings` struct. More info can be found 
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).

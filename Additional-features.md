@@ -1,10 +1,13 @@
 This page showcases a bunch of small features that are really useful.
 
 # Logging
-We use the [UntitledLog](https://github.com/MadLadSquad/UntitledLog) library, to facilitate logging. The library also includes a small timer class and an imgui widget for that displays the messages in the console. Documentation can be found on the [UntitledLog GitHub repository](https://github.com/MadLadSquad/UntitledLog).
+We use the [UntitledLog](https://github.com/MadLadSquad/UntitledLog) library, to facilitate logging. The library also includes a small timer class and an imgui
+widget for that displays the messages in the console. Documentation can be found on the 
+[UntitledLog GitHub repository](https://github.com/MadLadSquad/UntitledLog).
 
 # ImGui and rendering
-While dear imgui provides a lot of features, we decided to add some additional features on top of it to improve the development experience.
+While dear imgui provides a lot of features, we decided to add some additional features on top of it to improve the 
+development experience.
 
 ## Texture class
 The `Texture` class is an abstraction that allows easy loading of textures in the graphics API. It looks like this:
@@ -63,7 +66,8 @@ Texture texture("image.png");
 ```
 This will only set the image file location.
 
-Next, to load the image call `loadImGui` when loading for rendering in dear imgui, or `load` when loading for rendering in an OpenGL or Vulkan context.
+Next, to load the image call `loadImGui` when loading for rendering in dear imgui, or `load` when loading for rendering 
+in an OpenGL or Vulkan context.
 
 When loading for an OpenGL or Vulkan context, the `use` function can be used to apply the texture.
 
@@ -84,12 +88,16 @@ Texture texture;
 texture.loadImGui(data, x, y, depth, false)
 ... // Free image data here
 ```
-When the `bFreeImageData` argument is set to `false` we will not call the free function on the data in the `load` and `loadImGui` functions. If set to `true`, it calls the default free function, which simply calls the C `free` function. Alternatively, you can overload the `freeFunc` argument to include a custom free function.
+When the `bFreeImageData` argument is set to `false` we will not call the free function on the data in the `load` and 
+`loadImGui` functions. If set to `true`, it calls the default free function, which simply calls the C `free` function. 
+Alternatively, you can overload the `freeFunc` argument to include a custom free function.
 
 ### Saving an image to a file
-The `saveToFile` function can be used to save an image to a file. To save an image, make sure that you load your image with `bFreeImageData` being set to `false`. Next, call the `saveToFile` function.
+The `saveToFile` function can be used to save an image to a file. To save an image, make sure that you load your image 
+with `bFreeImageData` being set to `false`. Next, call the `saveToFile` function.
 
-The function takes a file location as a string, a format of the texture and a `uint8_t` representing the JPEG quality. By default, JPEGs are saved with maximum quality of `100`, the lowest quality is `0`.
+The function takes a file location as a string, a format of the texture and a `uint8_t` representing the JPEG quality. 
+By default, JPEGs are saved with maximum quality of `100`, the lowest quality is `0`.
 
 The `TextureFormat` struct looks like this:
 ```cpp
@@ -102,9 +110,13 @@ enum UImGui_TextureFormat
     UIMGUI_TEXTURE_FORMAT_OTHER
 };
 ```
-When the template parameter is set to `UIMGUI_TEXTURE_FORMAT_OTHER` a check of the `fmt` variable will be run. Since the `fmt` variable defaults to the value of the template parameter, `UIMGUI_TEXTURE_FORMAT_OTHER` will run the custom save function. You can also override the `fmt` default argument to another value for setting the format at runtime.
+When the template parameter is set to `UIMGUI_TEXTURE_FORMAT_OTHER` a check of the `fmt` variable will be run. Since 
+the `fmt` variable defaults to the value of the template parameter, `UIMGUI_TEXTURE_FORMAT_OTHER` will run the custom 
+save function. You can also override the `fmt` default argument to another value for setting the format at runtime.
 
-To set the custom save function, call the `setCustomSaveFunction` function. It takes an argument of type `CustomSaveFunction`, which is simply a C function pointer of type `bool(UImGui_TextureData* data, UImGui_String location)`.
+To set the custom save function, call the `setCustomSaveFunction` function. It takes an argument of type 
+`CustomSaveFunction`, which is simply a C function pointer of type 
+`bool(UImGui_TextureData* data, UImGui_String location)`.
 
 ### Event safety
 The following functions are flagged as `Any time`:
@@ -126,9 +138,12 @@ The following are flagged as `Post-begin`:
 1. `loadImGui`
 
 ### Texture C API
-The C API for the texture uses the standard conventions for the C API, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). It uses the same function names as the C++ ones, but they are prefixed with `UImGui_Texture_`. 
+The C API for the texture uses the standard conventions for the C API, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). It uses the same 
+function names as the C++ ones, but they are prefixed with `UImGui_Texture_`. 
 
-Additionally, because the C API uses functions instead of a class with members, the data for the texture must be managed by the user. This is why, all functions part of the Texture C API take `UImGui_TextureData*` as their first argument. Therefore, to create a texture in the C API, you need the following code:
+Additionally, because the C API uses functions instead of a class with members, the data for the texture must be 
+managed by the user. This is why, all functions part of the Texture C API take `UImGui_TextureData*` as their first 
+argument. Therefore, to create a texture in the C API, you need the following code:
 ```cpp
 UImGui_TextureData data;
 UImGui_Texture_init(&data, "your-texture-here.png");
@@ -145,13 +160,19 @@ enum UImGui_ComponentState
     UIMGUI_COMPONENT_STATE_OFF,
 };
 ```
-When set to `RUNNING`(the default mode) it's shown to the screen. If set to `PAUSED` it's not shown but is expected to be rendered at some point. If set to `OFF` it's not supposed to be active.
+When set to `RUNNING`(the default mode) it's shown to the screen. If set to `PAUSED` it's not shown but is expected 
+to be rendered at some point. If set to `OFF` it's not supposed to be active.
 
 ---
 
-Since UI components have this state enum, we can use it to enable/disable rendering of components. Because it's an enum, however, we cannot pass it directly as `p_open` since dear imgui requires `p_open` to be a `bool*`.
+Since UI components have this state enum, we can use it to enable/disable rendering of components. Because it's an enum, 
+however, we cannot pass it directly as `p_open` since dear imgui requires `p_open` to be a `bool*`.
 
-To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/core/custom_funcs.hpp).
+To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly 
+without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/core/custom_funcs.hpp).
 
 ## Custom cursor patch
-The custom cursor patch at commit [6f5e729](https://github.com/MadLadSquad/imgui/commit/6f5e7292d2585eb46ac4e3e6477d915939a330b5) to our custom fork modifies some core imgui functions so that the correct custom cursors are shown on buttons, sliders, drag widgets, etc. The patch is still experimental and not part of the mainline imgui repository. This patch doesn't break or change any user facing API, so nothing has to be done on your part.
+The custom cursor patch at commit [6f5e729](https://github.com/MadLadSquad/imgui/commit/6f5e7292d2585eb46ac4e3e6477d915939a330b5) to our custom fork modifies some core imgui functions so that the 
+correct custom cursors are shown on buttons, sliders, drag widgets, etc. The patch is still experimental and not part 
+of the mainline imgui repository. This patch doesn't break or change any user facing API, 
+so nothing has to be done on your part.

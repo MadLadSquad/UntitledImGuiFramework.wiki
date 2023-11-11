@@ -1,6 +1,7 @@
 Before we get into modules, here is a great place to introduce you to the internal even system and event safety. 
 
-Event safety is documented both on the wiki and in code as comments. If you find a class or function missing such information, please make an issue or submit a pull request.
+Event safety is documented both on the wiki and in code as comments. If you find a class or function missing such 
+information, please make an issue or submit a pull request.
 
 ## Internal Events
 Currently, we have the following internal events:
@@ -14,5 +15,6 @@ Currently, we have the following internal events:
 1. Pre-destruct - Before all systems are shut down
 1. Destruct - When the destructor of the Instance is called
 
-Additionally, you may notice and event named `Any time`, which means that the given function can be called safely at any point
+Additionally, you may notice and event named `Any time`, which means that the given function can be called safely at 
+any point.
 

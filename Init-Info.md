@@ -1,4 +1,5 @@
-The `InitInfo` struct in the `Instance.hpp` header is responsible for data needed to initialise the framework. The members of the struct can be seen below:
+The `InitInfo` struct in the `Instance.hpp` header is responsible for data needed to initialise the framework. 
+The members of the struct can be seen below:
 ```cpp
 struct InitInfo
 {
@@ -27,11 +28,15 @@ struct InitInfo
 ```
 The 3 arrays contain generic pointers to the different components that should be rendered.
 
-The `globalData` void pointer contains data that you can fetch on demand in any component by calling `UImGui::Instance::getGlobal()`.
+The `globalData` void pointer contains data that you can fetch on demand in any component by calling 
+`UImGui::Instance::getGlobal()`.
 
-When cleaning up the `globalData`, we will automatically default to calling `free` on it. If the pointer is stack allocated, however, this will result in a segmentation fault. For that reason, you need to set `bGlobalAllocatedOnHeap` to `false`.
+When cleaning up the `globalData`, we will automatically default to calling `free` on it. If the pointer is stack 
+allocated, however, this will result in a segmentation fault. For that reason, you need to set 
+`bGlobalAllocatedOnHeap` to `false`.
 
-The `cInitInfo` variable is explained in the [C API section](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#c-api).
+The `cInitInfo` variable is explained in the 
+[C API section](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#c-api).
 
 ### Directory strings
 The following members of the `InitInfo` struct are used to access framework configuration and resource files:
@@ -48,7 +53,8 @@ FString contentDir;
 FString frameworkIncludeDir;
 FString applicationIncludeDir;
 ```
-When an instance is generated from the `UVKBuildTool`, the constructor contains the following code, which initialises the variables above:
+When an instance is generated from the `UVKBuildTool`, the constructor contains the following code, which initialises 
+the variables above:
 ```cpp
 MyProject::Instance::Instance()
 {
@@ -103,10 +109,13 @@ This macro and other directory macros can be found under the `Generated/Config.h
     .applicationIncludeDir = UIMGUI_APPLICATION_INCLUDE_DIR
 
 ```
-When compiling for production, these compiler definitions change to the prefix and configuration in the `uvproj.yaml` file. More on production deployment [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment).
+When compiling for production, these compiler definitions change to the prefix and configuration in the `uvproj.yaml` 
+file. More on production deployment 
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment).
 
 ## Rendering the Hello, World application
-2 entries ago, we started a hello world application, but we still haven't initialised it yet. Let's render that text! Enter your `Instance.hpp` file under `Source`. It should look like this:
+2 entries ago, we started a hello world application, but we still haven't initialised it yet. Let's render that text! 
+Enter your `Instance.hpp` file under `Source`. It should look like this:
 ```cpp
 #pragma once
 #include <Framework.hpp>
@@ -129,7 +138,8 @@ namespace UntitledTextEditor
 ```
 First, include the `hello.hpp` file above and create an instance of the `hello` class as a member variable.
 
-In your `Instance.cpp` file, all you need to do is modify the `InitInfo`. Simply put this line into your constructor so that it looks like this:
+In your `Instance.cpp` file, all you need to do is modify the `InitInfo`. Simply put this line into your constructor 
+so that it looks like this:
 ```cpp
 UntitledTextEditor::Instance::Instance()
 {
@@ -146,7 +156,8 @@ The entire module is flagged as event safe at `Any time`.
 
 ## C API
 ### The `UImGui_CInitInfo` struct
-The C++ version of `InitInfo` contains a pointer to a struct of type `UImGui_CInitInfo`, which is the C API version of the `InitInfo` struct. The 2 structs are completely separate and are not replaced by one another at any point.
+The C++ version of `InitInfo` contains a pointer to a struct of type `UImGui_CInitInfo`, which is the C API version of 
+the `InitInfo` struct. The 2 structs are completely separate and are not replaced by one another at any point.
 
 The `UImGui_CInitInfo` struct looks like this:
 ```cpp
@@ -180,9 +191,11 @@ typedef struct UImGui_CInitInfo
     bool bGlobalAllocatedOnHeap;
 } UImGui_CInitInfo;
 ```
-Here there are the familiar 3 events, which store C component handles. Additionally, there are the 2 variables related to global data, `globalData` and `bGlobalAllocatedOnHeap`, which are separate from their C++ equivalents.
+Here there are the familiar 3 events, which store C component handles. Additionally, there are the 2 variables 
+related to global data, `globalData` and `bGlobalAllocatedOnHeap`, which are separate from their C++ equivalents.
 
-Finally, there are the `Instance` events, which can be used to bind to the global instance's events. They are the following:
+Finally, there are the `Instance` events, which can be used to bind to the global instance's events. 
+They are the following:
 
 1. `constructFuncs` - Called in the constructor
 1. `beginFuncs` - Called on begin event
@@ -190,7 +203,8 @@ Finally, there are the `Instance` events, which can be used to bind to the globa
 1. `endFuncs` - Called on end event
 1. `destructFuncs` - Called in the destructor
 
-These events are of type `UImGui_CInstanceRegularFun`, which expands to `void(*)(UImGui_CInitInfo*)`, except for `tickFuncs`, which is of type `UImGui_CInstanceTickFun`, which expands to `void(*)(UImGui_CInitInfo*, float)`.
+These events are of type `UImGui_CInstanceRegularFun`, which expands to `void(*)(UImGui_CInitInfo*)`, 
+except for `tickFuncs`, which is of type `UImGui_CInstanceTickFun`, which expands to `void(*)(UImGui_CInitInfo*, float)`.
 
 All arrays, have their according size variables of type `size_t`, which must be set correctly.
 

@@ -1,7 +1,8 @@
 The text utils module provides a number of rich text rendering widgets to imgui. We use our [UntitledImGuiTextUtils library](https://github.com/MadLadSquad/UntitledImGuiTextUtils) to handle this functionality.
 
 ## Enabling the module
-To enable the text utils module, you can either hard-code the `USE_TEXT_UTILS_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+To enable the text utils module, you can either hard-code the `USE_TEXT_UTILS_MODULE` option in your `CMakeLists.txt` 
+file by finding the following line:
 ```cmake
 option(USE_TEXT_UTILS_MODULE "Use the text utils module" OFF)
 ```
@@ -35,9 +36,11 @@ Next, in your source file, include the `Modules.hpp` header in your components l
 The entire module is flagged as event safe at `All ready`
 
 ## Learning the module
-To learn more about using the text utils module, check out the [UntitledImGuiTextUtils GitHub wiki](https://github.com/MadLadSquad/UntitledImGuiTextUtils/wiki/Home).
+To learn more about using the text utils module, check out the 
+[UntitledImGuiTextUtils GitHub wiki](https://github.com/MadLadSquad/UntitledImGuiTextUtils/wiki/Home).
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_TEXT_UTILS_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `text_utils` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+Runtime checking can be done using the `text_utils` member of the `ModuleSettings` struct. More info can be found 
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).

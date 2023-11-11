@@ -1,10 +1,14 @@
 This page details the ways you can export your application for distribution
 
 # Installation directories and configuration
-This part of the page expects full knowledge of the [Config files and folder structure](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure) page.
+This part of the page expects full knowledge of the 
+[Config files and folder structure](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure) 
+page.
 
 ## Unix
-On Unix systems such as Linux, the [FHS(Filesystem Hierarchy Standard)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) defines installation directories. The following directories are of interest:
+On Unix systems such as Linux, the 
+[FHS(Filesystem Hierarchy Standard)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) 
+defines installation directories. The following directories are of interest:
 
 - `/bin` - Essential system binaries like `cat` and `ls`. Most applications shouldn't install here
 - `/etc` - System wide configuration files, `Config` may be installed here in some
@@ -16,13 +20,16 @@ On Unix systems such as Linux, the [FHS(Filesystem Hierarchy Standard)](https://
     - `/bin` - When compiling in `unvendored` mode or in `static` mode, your application binary will be installed there
     - `/include` - Headers for your application will be installed there
     - `/lib` - When compiling in `unvendored` mode without being in `static` mode, framework libraries will be installed there
-    - `/libexec` - An alternative directory to `bin` for cases where the application is made to be executed by another application(e.g. ibus engines)
+    - `/libexec` - An alternative directory to `bin` for cases where the application is made to be executed by another application(e.g. IBus engines)
     - `/local` - Local host data directory. Same as `/usr` in structure. This may be used to debug deployment without polluting your main `/usr` directory
     - `/sbin` - Non-essential system binaries
     - `/share` - Architecture-independent data. By default, `Content` is installed here
     - `/src` - This can store full source code of your application or the framework
 
-By default, no user interaction is needed to control installation directories, since we already have enough metadata to calculate correct file placement. However, in some cases, it may be useful to override these locations(e.g. in cases where you're developing a plugin for an application). This can be achieved by modifying your `uvproj.yaml` file to look like this:
+By default, no user interaction is needed to control installation directories, since we already have enough 
+metadata to calculate correct file placement. However, in some cases, it may be useful to override these 
+locations(e.g. in cases where you're developing a plugin for an application). This can be achieved by modifying your 
+`uvproj.yaml` file to look like this:
 ```yaml
 name: "my-application"
 version: "1.0.0.0"
@@ -53,7 +60,8 @@ install-override:
     framework-include-dir: "include/my-application/"
     application-include-dir: "include/my-application/"
 ```
-This example uses the default directories. For example, you can change the `application-binary-dir` to `libexec` when developing an ibus engine
+This example uses the default directories. For example, you can change the `application-binary-dir` to `libexec` when 
+developing an IBus engine
 
 Additionally, you can add custom install directives for files. For example, using the following config:
 ```yaml
@@ -66,12 +74,17 @@ additional-installs:
 ```
 The `macro-name` string field is used to generate a compiler macro definition that points to the directory listed.
 
-The `is-directory` boolean field is used to define whether the `file` field points to a file or `directory` so that the right installation algorithm is used.
+The `is-directory` boolean field is used to define whether the `file` field points to a file or `directory` so that the 
+right installation algorithm is used.
 
-Tip: When installing on Unix systems, try to also consider the [XDG Base directory specification](https://specifications.freedesktop.org/basedir-spec/latest/index.html) when deciding on installation directories.
+Tip: When installing on Unix systems, try to also consider the 
+[XDG Base directory specification](https://specifications.freedesktop.org/basedir-spec/latest/index.html) when deciding 
+on installation directories.
 
 ## Windows
-On Windows, there is no directory structure similar to that on Unix systems. For that reason, we install all files under `C:/Program Files/<Your application here>`, because most applications are installed there. Therefore, it makes sense to the user to also find your application there.
+On Windows, there is no directory structure similar to that on Unix systems. For that reason, we install all files under 
+`C:/Program Files/<Your application here>`, because most applications are installed there. Therefore, it makes sense to 
+the user to also find your application there.
 
 As on Unix, you can also override this directory like this:
 ```yaml
@@ -100,7 +113,9 @@ additional-installs:
 This section will detail all steps to compile your application for production
 
 ## Files and directory access
-Check for any cases where a file is not using predefined directory prefix macros. Documentation can be found on the [directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings) and [Config.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config.hpp) pages.
+Check for any cases where a file is not using predefined directory prefix macros. Documentation can be found on the 
+[directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings) and 
+[Config.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config.hpp) pages.
 
 ## Enable file logging
 It may be useful to log the state of the application to a file. To enable file logging, call the following functions:
@@ -130,10 +145,13 @@ system-wide: false
 ```
 
 ### Unix
-On Unix systems, it's recommended that you do not enable `vendored` builds, as the framework may already be installed globally.
+On Unix systems, it's recommended that you do not enable `vendored` builds, as the framework may already be 
+installed globally.
 
 ### Windows
-On Windows systems, it's recommended that you run a `vendored` build. Static builds are also recommended, except for cases where plugin support for the application is enabled
+On Windows systems, it's recommended that you run a `vendored` build. Static builds are also recommended, 
+except for cases where plugin support for the application is enabled
 
 ## Export using the UVKBuildTool
-Once configured, go to the `UVKBuildTool` folder and run `./UVKBuildTool --build <prefix> <directory to project>`. The build tool will then compile and install everything as expected.
+Once configured, go to the `UVKBuildTool` folder and run `./UVKBuildTool --build <prefix> <directory to project>`. 
+The build tool will then compile and install everything as expected.

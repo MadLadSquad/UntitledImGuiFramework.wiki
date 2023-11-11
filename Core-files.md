@@ -5,7 +5,7 @@ The `Components` directory has the following files:
 
 1. `InlineComponent` - Defines the abstract class for inline components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
 1. `WindowComponent` - Defines the abstract class for window components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
-1. `TitlebarComponent` - Defines the abstract class for titlebar components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
+1. `TitlebarComponent` - Defines the abstract class for title bar components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
 1. `Instance` - Defines the base `Instance` class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
 
 ## Core/Events
@@ -31,16 +31,21 @@ The `Core` directory contains the following files:
 1. `CDeallocation.hpp` - A header containing a struct that stores intermediate data for the C API. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#corecdeallocationhpp)
 
 ## Modules/
-The `Modules` folder contains the modules + `Modules.hpp` which includes all modules. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
+The `Modules` folder contains the modules + `Modules.hpp` which includes all modules. 
+[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
 
 ### Modules/Manager
-The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system), [Internal Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#modulesmanagermodulesmanager)
+The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes. 
+[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system), 
+[Internal Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#modulesmanagermodulesmanager)
 
 ## Renderer
-The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererrenderer)
+The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct. 
+[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererrenderer)
 
 ### Renderer/ImGui/ImGui
-This class defines internal code that sets up dear imgui. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
+This class defines internal code that sets up dear imgui. 
+[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
 
 ### Renderer/Utils
 The `Utils` folder contains the following files:

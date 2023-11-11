@@ -55,9 +55,12 @@ The following functions can be used to track keyboard + some mouse key events:
 1. `getAction`
 1. `getActions`
 
-The `getKey` function takes a key code for which to return an event type. Key codes can be found under the `Keys` namespace(or as `Keys_` enum members in the C API) and represent the keys on a standard full width QWERTY keyboard, custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
+The `getKey` function takes a key code for which to return an event type. Key codes can be found under the `Keys` 
+namespace(or as `Keys_` enum members in the C API) and represent the keys on a standard full width QWERTY keyboard, 
+custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
 
-The function returns an integer, which you can check to find what the event type for the current key is. There are currently 3 events:
+The function returns an integer, which you can check to find what the event type for the current key is. 
+There are currently 3 events:
 
 1. `KeyReleased`
 1. `KeyPressed`
@@ -76,9 +79,12 @@ struct InputAction
     uint8_t state{};
 };
 ```
-You can use the `state` member variable to check against the same key events mentioned above. To get all input actions simply call `Input::getActions()`
+You can use the `state` member variable to check against the same key events mentioned above. To get all input actions 
+simply call `Input::getActions()`.
 
-`InputAction`s were created so that you can provide a config file to the user to can create custom keybindings. To create keybindings, simply open your project's keybindings file under `Config/Core/Keybindings.yaml`. It should look like this:
+`InputAction`s were created so that you can provide a config file to the user to can create custom keybindings. 
+To create keybindings, simply open your project's keybindings file under `Config/Core/Keybindings.yaml`. 
+It should look like this:
 ```yaml
 bindings:
   - key: empty-binding
@@ -89,23 +95,31 @@ all you need to do is create a new list entry, give it a name and a value like t
 - key: another-binding
   val: [ 65, 66 ]
 ```
-This binding will be for the key combination of `A` and `B`. Key codes can be found under the `Framework/Core/Events/Keys.hpp` header that defines the `Keys` namespace.
+This binding will be for the key combination of `A` and `B`. Key codes can be found under the 
+`Framework/Core/Events/Keys.hpp` header that defines the `Keys` namespace.
 
 ---
 
-We don't recommend using this method, however, and we recommend that you implement a custom solution to manage keys graphically. Thankfully, the `Utility` class provides 4 functions for converting a key to text. All you need to do it iterate all input actions, then use the `Utility::keyToText` functions to convert your key event to a string. There are 4 variants of this function, as can be seen below:
+We don't recommend using this method, however, and we recommend that you implement a custom solution to manage keys 
+graphically. Thankfully, the `Utility` class provides 4 functions for converting a key to text. All you need to do it 
+iterate all input actions, then use the `Utility::keyToText` functions to convert your key event to a string. 
+There are 4 variants of this function, as can be seen below:
 
 1. `static void keyToText(FString& text, const uint16_t& key, bool bLong) noexcept;`
 1. `static FString keyToText(const uint16_t& key, bool bLong) noexcept;`
 1. `static void keyToText(FString& text, const InputAction& action, bool bLong) noexcept`
 1. `static FString keyToText(const InputAction& action, bool bLong) noexcept`
 
-The difference between the 2 is that the first one uses a reference to a string buffer, while the second just returns a new string. 
+The difference between the 2 is that the first one uses a reference to a string buffer, while the second just 
+returns a new string. 
 
-The `bLong` boolean controls whether to return long or short names. Generally you would like to use short names for places where you need to save space, like menus, menu bar dropdowns, etc. 
+The `bLong` boolean controls whether to return long or short names. Generally you would like to use short names 
+for places where you need to save space, like menus, menu bar dropdowns, etc. 
 
 ## Saving keybindings
-A small peculiarity to our architecture is that technically Windows own the input, so input settings are controlled by the Window interface. This means that to save the keybindings, you need to call `Window::saveSettings` with an argument of `true` or `false` if you don't want to save them.
+A small peculiarity to our architecture is that technically Windows own the input, so input settings are controlled 
+by the Window interface. This means that to save the keybindings, you need to call `Window::saveSettings` with an 
+argument of `true` or `false` if you don't want to save them.
 
 ## Modifying keyboard behaviour
 Using the following functions, you can modify key behaviour:
@@ -116,7 +130,8 @@ Using the following functions, you can modify key behaviour:
 1. `getLockKeyMods` - Returns whether lock key modifiers are enabled
 
 ## Event safety
-The entire module is flagged as event safe at `Any time`, except for the following functions, which are rated as `begin`, `style` and `post-begin`:
+The entire module is flagged as event safe at `Any time`, except for the following functions, which are rated as 
+`begin`, `style` and `post-begin`:
 
 1. `setCursorVisibility`
 1. `getCurrentCursorVisibility`
@@ -141,7 +156,8 @@ struct UImGui_CInputAction_I
 };
 ```
 
-The C API also defines the `UImGui_CursorVisibilityState` enum, which, in the C++ API, is `typedef`-ed to `CursorVisiblityState`:
+The C API also defines the `UImGui_CursorVisibilityState` enum, which, in the C++ API, is `typedef`-ed to 
+`CursorVisiblityState`:
 ```cpp
 enum UImGui_CursorVisibilityState
 {
@@ -150,6 +166,9 @@ enum UImGui_CursorVisibilityState
     UIMGUI_CURSOR_VISIBILITY_STATE_DISABLED = 0x00034003
 };
 ```
-The functions, part of the C API, are the same, except that they are prefixed with `UImGui_Input_` and that the `getActions()` function is not available. They follow the basic C API development conventions, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
+The functions, part of the C API, are the same, except that they are prefixed with `UImGui_Input_` and that the 
+`getActions()` function is not available. They follow the basic C API development conventions, as defined 
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
 
-The C API has its own key constants, defined in the `CKeys` enum, which are the same constants as in the `Keys` namespace, but prefixed with `Keys_`.
+The C API has its own key constants, defined in the `CKeys` enum, which are the same constants as in the `Keys` 
+namespace, but prefixed with `Keys_`.

@@ -1,4 +1,5 @@
-The OS module provides many utility headers and functions for working with the underlying operating system. The module also includes a wide variety of submodules:
+The OS module provides many utility headers and functions for working with the underlying operating system. 
+The module also includes a wide variety of submodules:
 
 - DBusUtils - Includes the UntitledDBusUtils library to make dealing with the C DBus API safer and easier
 - UExec - Includes the [UntitledExec](https://github.com/MadLadSquad/UntitledExec) library for a cross-platform `exec`-like functions and utilities
@@ -35,4 +36,5 @@ Coming soon!
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_OS_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `os` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+Runtime checking can be done using the `os` member of the `ModuleSettings` struct. More info can be found 
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).

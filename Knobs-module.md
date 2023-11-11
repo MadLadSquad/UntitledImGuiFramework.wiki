@@ -3,7 +3,8 @@ The [imgui-knobs](https://github.com/altschuler/imgui-knobs) library provides kn
 ![knobs](https://user-images.githubusercontent.com/956928/164050142-96a8dde4-7d2e-43e4-9afe-14ab48eac243.png)
 
 # Enabling the module
-To enable the knobs module, you can either hard-code the `USE_KNOBS_MODULE` option in your `CMakeLists.txt` file by finding the following line:
+To enable the knobs module, you can either hard-code the `USE_KNOBS_MODULE` option in your `CMakeLists.txt` file by 
+finding the following line:
 ```cmake
 option(USE_KNOBS_MODULE "Use the knobs module" OFF)
 ```
@@ -51,4 +52,5 @@ To learn more about the knobs module, navigate to the [imgui-knobs GitHub reposi
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_KNOBS_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `knobs` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+Runtime checking can be done using the `knobs` member of the `ModuleSettings` struct. More info can be found 
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
