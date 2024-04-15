@@ -8,6 +8,7 @@ This is a list of all applications, we know of, that use the framework:
 | Utility       | UntitledDEPolkitAgent \*      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEPolkitAgent)      |
 | IBus IM       | UntitledIBusHandwriting       | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledIBusHandwriting)    |
 | Panel         | UDFPanel                      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UDFPanel)                   |
+| Debugging     | LuaDebugger                   | ElCapor     | [GitHub](https://github.com/ElCapor/LuaDebugger)                    |
 
 \* Not yet released
 
