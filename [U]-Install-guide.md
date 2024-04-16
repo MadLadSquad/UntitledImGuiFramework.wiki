@@ -18,7 +18,6 @@
 - A GPU that supports Vulkan 1.2
 
 Additional developer packages may be required, especially when compiling with system-wide libraries. Packages are listed below. 
-You will also need an installation of the rust programming language to use the `Open` module.
 
 #### Debian/Ubuntu:
 ```sh
