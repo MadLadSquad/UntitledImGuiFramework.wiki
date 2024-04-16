@@ -26,7 +26,7 @@ enabled-modules:
 The entire module is flagged as event safe at `Any time`.
 
 ## Using the library
-The library has already been documented on its own GitHub repo's [README](https://github.com/MadLadSquad/UntitledOpen).
+The library has already been documented on its own GitHub repo's [wiki](https://github.com/MadLadSquad/UntitledOpen/wiki).
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_OPEN_SUBMODULE_ENABLED` macro.
