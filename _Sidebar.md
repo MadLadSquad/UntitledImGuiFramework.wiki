@@ -32,6 +32,7 @@
             - Unix
                 - DBus utilities
                 - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
+    - [Collaborating with others](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Collaborating-on-a-project-with-the-framework)
 - Advanced content
     - [Loading dynamic libraries at runtime](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Loading-dynamic-libraries-at-runtime)
     - [Understanding the library layout](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)
