@@ -149,4 +149,31 @@ cmake ..
 MSBuild.exe ude-welcome.sln -property:Configuration=Release -property:Platform=x64 -property:maxCpuCount="${cpus}" || make -j "${cpus}" || exit
 ```
 Make sure to change the name of the Visual Studio solution to your project's name.
+
+## Setting up another person's project
+First, clone the framework:
 ```
+user $ git clone https://github.com/MadLadSquad/UntitledImGuiFramework.git --recursive
+```
+Make sure all dependencies from the [installation guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide) are preinstalled.
+
+> [!WARNING]
+> Windows users should make sure their open terminal is running as Administrator for the best possible experience
+
+Now do the following:
+
+1. Enter the cloned directory
+1. Run `./install.sh`
+1. Follow the instructions
+1. Enter the `Projects` directory and clone the project you want to use
+1. Go back to the root framework directory and enter `UVKBuildTool/build`
+1. Run `./UVKBuildTool --generate ../../Projects/<my-projects-name>`
+
+This will generate all needed files. You can now build the project:
+1. Create a `build` directory and enter it
+1. Run `cmake ..`
+1. Compile the project:
+    - Windows: use `MSBuild.exe` or compile through Visual Studio
+    - Unix: use `make -j <number of jobs>`
+
+This is basically everything for a standard UntiledImGuiFramework project.
