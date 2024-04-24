@@ -150,8 +150,23 @@ installed globally.
 
 ### Windows
 On Windows systems, it's recommended that you run a `vendored` build. Static builds are also recommended, 
-except for cases where plugin support for the application is enabled
+except for cases where plugin support for the application is enabled.
 
-## Export using the UVKBuildTool
+## Configure production settings
+Additionally, the `uvproj.yaml` file allows you to set production settings under the `production` key:
+```yaml
+name: "ude-welcome"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+build-mode-vendored: false
+build-mode-static: false
+system-wide: false
+production:
+  crash-on-error: true
+```
+List of keys:
+1. `crash-on-error` - can be used to override the default functionality of crashing when an error is printed using `UntitledLog`. By default, applications are set to crash on error when compiled for production. Setting this to `false` lets disables this functionality after the renderer is started. If you need to disable crashing on error at an earlier stage, insert this line: `Logger::setCrashOnError(false)` in your `Instance`'s constructor.
+
+## Export using the `UVKBuildTool`
 Once configured, go to the `UVKBuildTool` folder and run `./UVKBuildTool --build <prefix> <directory to project>`. 
 The build tool will then compile and install everything as expected.
