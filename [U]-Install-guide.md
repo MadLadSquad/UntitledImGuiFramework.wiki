@@ -46,9 +46,7 @@ sudo xbps-install git gcc make cmake glfw glew freetype yaml-cpp dbus polkit fon
 ```
 
 ## Install
-
-> [!WARNING]
-> Make sure that you're running the terminal instance as an Administrator
+Steps:
 
 1. Clone the framework using `git`: `git clone https://github.com/MadLadSquad/UntitledImGuiFramework.git --recursive`
 1. Enter the new folder
@@ -67,6 +65,12 @@ running instructions below and do the following:
 3. Wait
 4. If there was an error, read the error log and go to [Troubleshooting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BEU%5D-Install-guide#troubleshooting).
 5. Your project will be built under the `Projects/<project name>/build` directory
+
+> [!TIP]
+> You can run `./create-project.sh name` to create a project in a headless environment like a CI server
+
+> [!CAUTION]
+> Make sure that you're running the terminal instance as an `Administrator` when running in headless mode
 
 ## Troubleshooting
 ### Cleaning up your environment when the installation fails
