@@ -71,10 +71,12 @@ running instructions below and do the following:
 ## Troubleshooting
 ### Cleaning up your environment when the installation fails
 Builds sometimes fail and while it's important to report build problems to us here, it's also important to know how 
-to rebuild once the problem is resolved. The issue is, without proper cleanup, you can't rerun the `./install.sh` 
-script. Below are some things you can do:
+to rebuild once the problem is resolved. The issue is, without proper clean-up, you can't rerun the `./install.sh` 
+script. 
 
-1. Delete the `build` folders under the `UVKBuildTool` folder
+Generally, this is done automatically when the `install.sh` script runs. In case of an issue, below are some things you can do:
+
+1. Delete the `build` folder under the `UVKBuildTool` folder
 1. Delete the `Projects` folder
 1. Go back to the framework directory
 1. Rerun `install.sh`
@@ -89,6 +91,5 @@ you should see a setting called `Basic Runtime Checks`, which you need to set to
 ![image](https://user-images.githubusercontent.com/40400590/169692438-93c1015e-53f8-4a3e-8e87-4a9fc568df56.png)
 
 ### Other errors
-Don't see your error here? Please create an issue to [the GitHub issue tracker](https://github.com/MadLadSquad/UntitledImGuiFramework/issues) and send us your build log with 
-your system information. This way, we can resolve your problem, and if needed, document it here if needed. 
+Don't see your error here? Please create an issue to [the GitHub issue tracker](https://github.com/MadLadSquad/UntitledImGuiFramework/issues) and send us your build log with your system information. This way, we can resolve your problem, and if needed, document it here if needed. 
 Thanks for using the UntitledImGuiFramework :grinning: 
