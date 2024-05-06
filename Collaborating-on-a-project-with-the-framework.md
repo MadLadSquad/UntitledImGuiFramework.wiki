@@ -58,7 +58,7 @@ UVKBuildTool
 Framework
 CMakeLists.txt.prodexport.fail
 ```
-You may ask, "why are the following directories excluded":
+You may ask, "why are the following directories excluded?":
 1. `Generated/`
 1. `Exported/`
 1. `UVKBuildTool/`
