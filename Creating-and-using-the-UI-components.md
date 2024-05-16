@@ -8,7 +8,7 @@ Running it with the `--help` argument shows you the different options you have o
 ```
     --generate <project path> - Regenerates all required generated files for the given project
     --install <project path> - Generates the project files when installing for the first time
-    --build <project path> - Bundles the application and compiles it for production
+    --build <staging path> <installation-path> <project path> - Bundles the application and compiles it for production
 The following arguments generate source files for UI components:
     --inline <name> <project path> - Creates an inline component
     --window <name> <project path> - Creates a window widget
