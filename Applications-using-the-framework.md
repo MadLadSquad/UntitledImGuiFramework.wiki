@@ -47,11 +47,12 @@ Single dependency modules:
 
 OS Module:
 
-| Module | Type    | Name       | Developer                               | Links                                                      |
-|--------|---------|------------|-----------------------------------------|------------------------------------------------------------|
-| Font   | Utility | UFontUtils | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledFontUtils) |
-| DBus   | Utility | UDBusUtils | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledDBusUtils) |
-| DBus   | DBus    | DBus       | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/dbus/dbus)         |
-| Exec   | Utility | UExec      | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledExec)      |
+| Module | Type    | Name         | Developer                               | Links                                                       |
+|--------|---------|--------------|-----------------------------------------|-------------------------------------------------------------|
+| Font   | Utility | UFontUtils   | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledFontUtils)  |
+| DBus   | Utility | UDBusUtils   | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledDBusUtils)  |
+| DBus   | DBus    | DBus         | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/dbus/dbus)          |
+| Exec   | Utility | UExec        | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledExec)       |
+| XDG    | Utility | UXDG_BASEDIR | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledXDGBasedir) |
 
 \* Not yet released
