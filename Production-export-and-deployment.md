@@ -168,5 +168,7 @@ List of keys:
 1. `crash-on-error` - can be used to override the default functionality of crashing when an error is printed using `UntitledLog`. By default, applications are set to crash on error when compiled for production. Setting this to `false` lets disables this functionality after the renderer is started. If you need to disable crashing on error at an earlier stage, insert this line: `Logger::setCrashOnError(false)` in your `Instance`'s constructor.
 
 ## Export using the `UVKBuildTool`
-Once configured, go to the `UVKBuildTool` folder and run `./UVKBuildTool --build <prefix> <directory to project>`. 
+Once configured, go to the `UVKBuildTool` folder and run `./UVKBuildTool --build <staging prefix> <prefix> <directory to project>`. 
 The build tool will then compile and install everything as expected.
+
+The `<staging prefix>` argument is used by Ports-based package managers that install files to a staging directory that then gets merged into your system prefix. If you're not using a staging directory, simply set `<staging prefix>` to be the same as `<prefix>`. Note that only `<prefix>` changes the [directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings).
