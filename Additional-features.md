@@ -171,8 +171,14 @@ however, we cannot pass it directly as `p_open` since dear imgui requires `p_ope
 To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly 
 without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/core/custom_funcs.hpp).
 
+## Selectable text widget
+Coming soon!
+
 ## Custom cursor patch
 The custom cursor patch at commit [6f5e729](https://github.com/MadLadSquad/imgui/commit/6f5e7292d2585eb46ac4e3e6477d915939a330b5) to our custom fork modifies some core imgui functions so that the 
 correct custom cursors are shown on buttons, sliders, drag widgets, etc. The patch is still experimental and not part 
 of the mainline imgui repository. This patch doesn't break or change any user facing API, 
 so nothing has to be done on your part.
+
+# UTF-8 support
+The framework bundles the [utfcpp](https://github.com/nemtrif/utfcpp) library for simple UTF-8 support. You can check out its readme for documentation.
