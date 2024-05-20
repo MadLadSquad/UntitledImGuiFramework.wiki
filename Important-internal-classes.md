@@ -338,6 +338,8 @@ private:
     void setShowWindowOnTaskbar(bool bShowOnTaskbarr) noexcept;
 
     void setWindowType(const char* type) noexcept;
+
+    size_t getWindowID() noexcept;
     
     bool bShowOnPager = true;
     bool bShowOnTaskbar = true;
@@ -396,6 +398,7 @@ Functions:
 1. `setShowWindowInPager` - Backend version of the same function in the `Window` interface. Toggles display of the window in the pager
 1. `setShowWindowOnTaskbar` - Backend version of the same function in the `Window` interface. Toggles display of the window in the taskbar
 1. `setWindowType` - Backend version of the same function in the `Window` interface. Given a C string, sets the given X11 semantic window type as defined by [the X11 documentation](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576).
+1. `getWindowID` - Backend version of the same function in the `Window` interface. Returns the ID of the current Window.
 1. The rest - Callbacks for window events.
 
 Variables:
