@@ -28,8 +28,10 @@ typedef enum UImGui_ClientSideBarFlags
                                     | UIMGUI_CLIENT_SIDE_BAR_FLAG_MOVEABLE
 } UImGui_ClientSideBarFlags;
 ```
+You also have the ability to provide custom colours for the hover and active modes of the close button. By default, the last 2 parameters, of type `FVector4` are set to `{ 0.753f, 0.110f, 0.157f, 1.0f }, { 0.972f, 0.894f, 0.360f, 1.0f }`.
 
 ## C API
 The following functions are part of the client-side bar C API:
+
 1. `void UImGui_ClientSideBar_Begin()` - equivalent to `UImGui::ClientSideBar::Begin`
 1. `void UImGui_ClientSideBar_End(float deltaTime, UImGui_ClientSideBarFlags flags)` - equivalent to `UImGui::ClientSideBar::End`
