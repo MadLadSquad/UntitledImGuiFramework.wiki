@@ -6,6 +6,7 @@
     - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
     - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
     - [Additional features](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Additional-features)
+    - [Client-side bar](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Client-side-bar)
     - [Custom type definitions](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-types)
     - [C API development](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development)
     - [Config files and Folders](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure)
