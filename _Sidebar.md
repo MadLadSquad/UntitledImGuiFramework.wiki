@@ -31,7 +31,7 @@
             - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
             - Fonts
             - Unix
-                - DBus utilities
+                - [DBus utilities](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/DBus-utilities)
                 - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
     - [Collaborating with others](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Collaborating-on-a-project-with-the-framework)
 - Advanced content
