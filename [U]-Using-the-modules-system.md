@@ -14,7 +14,7 @@ Here is a list of the documentation for the different modules:
     - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
     - Fonts
     - Unix
-        - DBus utilities
+        - [DBus utilities](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/DBus-utilities)
         - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
 
 ## Information before you start
