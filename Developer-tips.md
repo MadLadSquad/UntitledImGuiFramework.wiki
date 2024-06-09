@@ -74,7 +74,7 @@ Now that you have all things set up to build. You can add the IBus code. There a
 1. The IBus initialization code
 
 ### Initialization
-To initialize IBus like the above example, simply use code similar to this:
+To initialise IBus like the above example, simply use code similar to this:
 ```cpp
 void ibusMain(char* executable, bool bIBusAvailable)
 {

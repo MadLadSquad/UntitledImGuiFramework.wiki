@@ -24,5 +24,5 @@ int main(int argc, char** argv)
     renderer.stop();
 }
 ```
-First it calls the startup macro, then initializes the instance, fills it up with the CLI arguments, 
+First it calls the startup macro, then initialises the instance, fills it up with the CLI arguments, 
 sets the instance to the global class then starts the renderer.

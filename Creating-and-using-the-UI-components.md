@@ -148,7 +148,7 @@ void Example::hello::tick(float deltaTime)
 ```
 Compile your application and run!
 
-Oh... there is no text here. That's because you haven't initialized the framework with your component. The next wiki 
+Oh... there is no text here. That's because you haven't initialised the framework with your component. The next wiki 
 entry shows you how to do that!
 
 ## Event safety

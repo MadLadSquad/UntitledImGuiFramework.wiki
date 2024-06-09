@@ -45,7 +45,7 @@ const ImVec4 gray_dim(0.45f, 0.45f, 0.45f, 1.0f);
 const ImVec4 gray(0.65f, 0.65f, 0.65f, 1.0f);
 
 // use some lovely gray backgrounds for "off" toggles
-// the default will use your theme's frame background colors.
+// the default will use your theme's frame background colours.
 ImGui::PushStyleColor(ImGuiCol_FrameBg, gray_dim);
 ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, gray);
 
@@ -70,7 +70,7 @@ ImGui::Toggle("Shadowed Knob", &values[value_index++], ImGuiToggleFlags_Shadowed
 ImGui::Toggle("Bordered + Shadowed Knob", &values[value_index++], ImGuiToggleFlags_Bordered | ImGuiToggleFlags_Shadowed, 1.0f);
 ImGui::PopStyleColor(1);
 
-// this toggle uses stack-pushed style colors to change the way it displays
+// this toggle uses stack-pushed style colours to change the way it displays
 ImGui::PushStyleColor(ImGuiCol_Button, green);
 ImGui::PushStyleColor(ImGuiCol_ButtonHovered, green_hover);
 ImGui::Toggle("Green Toggle", &values[value_index++]);
@@ -81,7 +81,7 @@ ImGui::Toggle("Toggle with A11y Labels", &values[value_index++], ImGuiToggleFlag
 // this toggle shows no label
 ImGui::Toggle("##Toggle With Hidden Label", &values[value_index++]);
 
-// pop the FrameBg/FrameBgHover color styles
+// pop the FrameBg/FrameBgHover colour styles
 ImGui::PopStyleColor(2);
 ```
 after compiling and running, the result should look like this:

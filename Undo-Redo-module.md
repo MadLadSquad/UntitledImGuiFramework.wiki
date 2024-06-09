@@ -54,7 +54,7 @@ struct UIMGUI_PUBLIC_API TransactionPayload
     size_t size;
 };
 ```
-So to push a transaction create a transaction, initialize the events and the payload and push it as an argument to 
+So to push a transaction create a transaction, initialise the events and the payload and push it as an argument to 
 the `push` function like this:
 ```cpp
 Transaction transaction = 
