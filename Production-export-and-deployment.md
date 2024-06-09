@@ -171,4 +171,7 @@ List of keys:
 Once configured, go to the `UVKBuildTool` folder and run `./UVKBuildTool --build <staging prefix> <prefix> <directory to project>`. 
 The build tool will then compile and install everything as expected.
 
-The `<staging prefix>` argument is used by Ports-based package managers that install files to a staging directory that then gets merged into your system prefix. If you're not using a staging directory, simply set `<staging prefix>` to be the same as `<prefix>`. Note that only `<prefix>` changes the [directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings).
+The `<staging prefix>` argument is used by Ports-based package managers that install files to a staging directory that then gets merged into your system prefix. If you're not using a staging directory, simply set `<staging prefix>` to be the same as `<prefix>`. 
+
+> [!NOTE]
+> Only `<prefix>` changes the [directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings).
