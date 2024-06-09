@@ -77,9 +77,9 @@ The `macro-name` string field is used to generate a compiler macro definition th
 The `is-directory` boolean field is used to define whether the `file` field points to a file or `directory` so that the 
 right installation algorithm is used.
 
-Tip: When installing on Unix systems, try to also consider the 
-[XDG Base directory specification](https://specifications.freedesktop.org/basedir-spec/latest/index.html) when deciding 
-on installation directories.
+> [!TIP]
+> When installing on Unix systems, try to also consider the [XDG Base directory specification](https://specifications.freedesktop.org/basedir-spec/latest/index.html) 
+> when deciding on installation directories.
 
 ## Windows
 On Windows, there is no directory structure similar to that on Unix systems. For that reason, we install all files under 
