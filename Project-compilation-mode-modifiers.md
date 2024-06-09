@@ -71,7 +71,9 @@ between the last release version and latest commit version. The following librar
 \* This wiki will be updated when a library is moved to an "always-vendored" state.
 
 ### Enabling static mode
-Note: Setting vendored mode to `OFF` is not supported on Windows. Changes to the setting will not take effect.
+
+> [!NOTE]
+> Setting vendored mode to `OFF` is not supported on Windows. Changes to the setting will not take effect.
 
 To enable it, use the CMake CLI like this:
 ```bash
