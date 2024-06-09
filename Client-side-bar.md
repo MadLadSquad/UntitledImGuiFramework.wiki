@@ -9,7 +9,7 @@ if (ImGui::BeginMainMenuBar())
 
     // Your code here
 
-    UImGui::ClientSideBar::End(deltaTime);
+    UImGui::ClientSideBar::End();
     ImGui::EndMainMenuBar();
 }
 ```
@@ -34,4 +34,4 @@ You also have the ability to provide custom colours for the hover and active mod
 The following functions are part of the client-side bar C API:
 
 1. `void UImGui_ClientSideBar_Begin()` - equivalent to `UImGui::ClientSideBar::Begin`
-1. `void UImGui_ClientSideBar_End(float deltaTime, UImGui_ClientSideBarFlags flags)` - equivalent to `UImGui::ClientSideBar::End`
+1. `void UImGui_ClientSideBar_End(UImGui_ClientSideBarFlags flags, UImGui_FVector4 destructiveColour, UImGui_FVector4 destructiveColourActive)` - equivalent to `UImGui::ClientSideBar::End`
