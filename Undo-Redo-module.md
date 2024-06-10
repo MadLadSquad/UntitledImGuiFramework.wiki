@@ -70,7 +70,9 @@ Transaction transaction =
 
 UImGui::StateTracker::push(transaction);
 ```
-And now you have added an action that can be undone. 
+And now you have added an action that can be undone.
+
+By default, `push` also accepts a `bool bRedoIsInit` default argument, which is set to `false`. When set to `true` it will execute the `redo` function after the transaction is added to the state tracker. This is made to allow emulating the command pattern more closely.
 
 ---
 
