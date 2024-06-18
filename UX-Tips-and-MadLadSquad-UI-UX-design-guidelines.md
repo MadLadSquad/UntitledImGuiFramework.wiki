@@ -5,7 +5,7 @@ tips that can help you in designing your own UIs
 At some point, you'll encounter the issue of creating your own popup that ask a yes/no question to the user. 
 Here is an example:
 
-![image](https://user-images.githubusercontent.com/40400590/227786228-774bfdd4-70e7-4c00-a885-bcab046964fd.png)
+<img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/40400590/227786228-774bfdd4-70e7-4c00-a885-bcab046964fd.png"/>
 
 What's the issue? Depending on what platform the user is using the application on, they might click the wrong button. 
 That's because most users automatically scroll and don't really read the text on buttons. 
@@ -19,8 +19,8 @@ a Windows environment.
 Additionally, it may help that you highlight the most common, destructive or important action in some way. 
 This makes our original prompt:
 
-![image](https://user-images.githubusercontent.com/40400590/227786228-774bfdd4-70e7-4c00-a885-bcab046964fd.png)
+<img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/40400590/227786228-774bfdd4-70e7-4c00-a885-bcab046964fd.png"/>
 
 into this:
 
-![image](https://user-images.githubusercontent.com/40400590/227786953-adb7ca90-6056-44de-92ff-ed37c2e67287.png)
+<img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/40400590/227786953-adb7ca90-6056-44de-92ff-ed37c2e67287.png"/>

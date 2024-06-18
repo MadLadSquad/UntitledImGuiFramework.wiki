@@ -1,6 +1,6 @@
 The [imgui_toggle](https://github.com/cmdwtf/imgui_toggle) library, adds toggle widgets to dear imgui, like these:
 
-![toggle](https://github.com/cmdwtf/imgui_toggle/blob/main/.meta/imgui_toggle_example.gif)
+<img style="width: initial; height: initial;" src="https://github.com/cmdwtf/imgui_toggle/blob/main/.meta/imgui_toggle_example.gif"/>
 
 ## Enabling the module
 To enable the toggles module, you hardcode the `USE_TOGGLES_MODULE` option in your `CMakeLists.txt` file by 
@@ -86,7 +86,7 @@ ImGui::PopStyleColor(2);
 ```
 after compiling and running, the result should look like this:
 
-![image](https://user-images.githubusercontent.com/40400590/229295458-a2c37c05-fd9c-4555-ba07-8decd9fb9cad.png)
+<img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/40400590/229295458-a2c37c05-fd9c-4555-ba07-8decd9fb9cad.png"/>
 
 ## Learning the module
 To learn more about this third party library, check out the 

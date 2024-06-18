@@ -1,6 +1,6 @@
 The [imspinner](https://github.com/dalerank/imspinner) library, provides spinners widgets for dear imgui, like these:
 
-![spinners](https://user-images.githubusercontent.com/918081/224479266-8e90252f-40c7-41fc-8675-350097289b38.gif)
+<img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/918081/224479266-8e90252f-40c7-41fc-8675-350097289b38.gif"/>
 
 ## Enabling the module
 To enable the spinners module, you can either hard-code the `USE_SPINNER_MODULE` option in your `CMakeLists.txt` 

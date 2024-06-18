@@ -38,22 +38,22 @@ There are 3 component types:
 Inline components are ones that are drawn directly to the framebuffer just like how standard applications render UI. 
 Here is an application that uses inline components:
 
-![image](https://user-images.githubusercontent.com/40400590/201420109-913dcdc1-c28c-42f9-abc1-d68db823ebb1.png)
+<img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/40400590/201420109-913dcdc1-c28c-42f9-abc1-d68db823ebb1.png"/>
 
 ---
 
 Window components are components that are drawn inside separate Windows. These windows can be docked, dragged out of 
 the main window and moved by the user to create their own layout. Below is a window in floating mode:
 
-![image](https://user-images.githubusercontent.com/40400590/201421370-9b80ef0f-fd72-49b0-a06c-d113cd78d426.png)
+<img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/40400590/201421370-9b80ef0f-fd72-49b0-a06c-d113cd78d426.png"/>
 
 Here is a window that is docked to the side:
 
-![image](https://user-images.githubusercontent.com/40400590/201421536-958ee268-73a4-4384-b654-274cf2e6d3c9.png)
+<img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/40400590/201421536-958ee268-73a4-4384-b654-274cf2e6d3c9.png"/>
 
 Here is a window that is rendered outside the main window:
 
-![image](https://user-images.githubusercontent.com/40400590/201421643-316a4d71-9e9e-460a-b0b1-b1f636f56b13.png)
+<img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/40400590/201421643-316a4d71-9e9e-460a-b0b1-b1f636f56b13.png"/>
 
 ---
 
