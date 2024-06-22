@@ -138,7 +138,7 @@ and the second is the UTF-8 error string.
 ### Platform:
 
 1. `Platform::setWindowAlwaysOnTop` - Makes the window be always at the top of the screen. Useful for applications acting like status bars, IBus GUIs, etc. Currently, this is only supported on X11 and Win32. Wayland support is coming soon.
-1. `Platform::setWindowAlwaysOnBottom` - Makes the window be always below all other windows. Useful for applications like desktop widgets and wallpaper managers. Currently, this is only supported on X11 aed Win32. Wayland support is coming soon.
+1. `Platform::setWindowAlwaysOnBottom` - Makes the window be always below all other windows. Useful for applications like desktop widgets and wallpaper managers. Currently, this is only supported on X11 and Win32. Wayland support is coming soon.
 1. `Platform::setWindowShowingOnPager` - Toggles whether the window is shown on the pager. The default settings for the window are always `true`. Currently, this is only supported on X11 and Win32. Wayland support is coming soon.
 1. `Platform::getWindowShowingOnPager` - Returns a bool used to check if the window is shown on the pager. The underlying boolean is toggled by `setWindowShowingOnPager` even if the platform is not supported
 1. `Platform::setWindowShowingOnTaskbar` - Toggles whether the window is shown on the taskbar. The default settings for the window are always `true`. Currently, this is only supported on X11 and Win32. Wayland support is coming soon.
