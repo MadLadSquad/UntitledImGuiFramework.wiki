@@ -9,6 +9,14 @@
 - GitLFS
 - Vulkan SDK
 
+### macOS
+On macOS you need to install homebrew and preferably, Xcode.
+
+The following libraries should be installed using homebrew:
+```
+user $ brew install glew glfw yaml-cpp vulkan-headers vulkan-loader vulkan-tools vulkan-utility-libraries vulkan-validationlayers vulkan-extensionlayer
+```
+
 ### Linux
 
 - make
