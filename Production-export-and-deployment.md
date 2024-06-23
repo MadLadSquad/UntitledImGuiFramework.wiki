@@ -102,7 +102,7 @@ On Windows, there is no directory structure similar to that on Unix systems. For
 `C:/Program Files/<Your application here>`, because most applications are installed there. Therefore, it makes sense to 
 the user to also find your application there.
 
-As on Unix, you can also override this directory like this:
+As on Unix and macOS, you can also override this directory like this:
 ```yaml
 install-override:
   windows:
@@ -161,7 +161,7 @@ system-wide: false
 ```
 
 ### Unix
-On Unix systems, it's recommended that you do not enable `vendored` builds, as the framework may already be 
+On Unix and macOS systems, it's recommended that you do not enable `vendored` builds, as the framework may already be 
 installed globally.
 
 ### Windows
@@ -191,3 +191,14 @@ The `<staging prefix>` argument is used by Ports-based package managers that ins
 
 > [!NOTE]
 > Only `<prefix>` changes the [directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings).
+
+## Example packages
+[MadLadSquad](https://madladsquad.com) maintains the following package repositories that you can use as a reference for your own applications:
+
+1. Gentoo & Funtoo Linux: [UntitledDesktopOverlay](https://github.com/MadLadSquad/UntitledDesktopOverlay)
+1. Homebrew - Coming soon!
+1. Debian & derivatives - Coming soon!
+1. RPM - Coming soon!
+1. Arch linux PKGBUILDs - Coming soon!
+1. Flatpak - Coming soon!
+1. NIX - Coming soon!
