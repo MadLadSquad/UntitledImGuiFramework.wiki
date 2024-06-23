@@ -5,8 +5,8 @@ This part of the page expects full knowledge of the
 [Config files and folder structure](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure) 
 page.
 
-## Unix
-On Unix systems such as Linux, the 
+## Unix and macOS
+On Unix systems, the 
 [FHS(Filesystem Hierarchy Standard)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) 
 defines installation directories. The following directories are of interest:
 
@@ -59,9 +59,17 @@ install-override:
     content-dir: "share/my-application/"
     framework-include-dir: "include/my-application/"
     application-include-dir: "include/my-application/"
+  macos:
+    framework-library-dir: "lib/"
+    framework-application-library-dir: "lib/"
+    application-binary-dir: "bin/"
+    config-dir: "share/config/my-application/"
+    content-dir: "share/my-application/"
+    framework-include-dir: "include/my-application/"
+    application-include-dir: "include/my-application/"
 ```
 This example uses the default directories. For example, you can change the `application-binary-dir` to `libexec` when 
-developing an IBus engine
+developing an IBus engine.
 
 Additionally, you can add custom install directives for files. For example, using the following config:
 ```yaml
@@ -71,6 +79,11 @@ additional-installs:
       directory: "tmp/"
       macro-name: UNIX_TEST_INSTALL_DIR
       is-directory: false
+  macos:
+    - file: test.txt
+      directory: "tmp/"
+      macro-name: MACOS_TEST_INSTALL_DIR
+      is-directory: false
 ```
 The `macro-name` string field is used to generate a compiler macro definition that points to the directory listed.
 
@@ -78,8 +91,11 @@ The `is-directory` boolean field is used to define whether the `file` field poin
 right installation algorithm is used.
 
 > [!TIP]
-> When installing on Unix systems, try to also consider the [XDG Base directory specification](https://specifications.freedesktop.org/basedir-spec/latest/index.html) 
+> When installing on Freedesktop systems(Linux and BSD), try to also consider the 
+> [XDG Base directory specification](https://specifications.freedesktop.org/basedir-spec/latest/index.html) 
 > when deciding on installation directories.
+>
+> The [XDG Module](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration) provides a library that implements the spec and allows you to interact with it.
 
 ## Windows
 On Windows, there is no directory structure similar to that on Unix systems. For that reason, we install all files under 
