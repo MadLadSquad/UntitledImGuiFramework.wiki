@@ -11,3 +11,14 @@ You can also create a package manually using the following steps:
 1. Set application compilation mode as noted on the [Production export and deployment page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment#define-your-application-distribution-type). If packaging the framework in system-wide mode, where there is only 1 framework for all applications, set `system-wide` to `true`. Additionally, set `install-framework` to `true` to install framework header file
 1. Go to the `UVKBuildTool/build` directory and run `./UVKBuildTool --build <installation prefix> <location of the project>`
 1. Remove any installed files that do not belong to the framework
+
+## Example packages
+[MadLadSquad](https://madladsquad.com) maintains the following package repositories that you can use as a reference for your own applications:
+
+1. Gentoo & Funtoo Linux: [UntitledDesktopOverlay](https://github.com/MadLadSquad/UntitledDesktopOverlay)
+1. Homebrew - Coming soon!
+1. Debian & derivatives - Coming soon!
+1. RPM - Coming soon!
+1. Arch linux PKGBUILDs - Coming soon!
+1. Flatpak - Coming soon!
+1. NIX - Coming soon!
