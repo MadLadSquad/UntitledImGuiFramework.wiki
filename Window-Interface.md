@@ -41,7 +41,6 @@ public:
 
         static void setWindowAlwaysOnTop() noexcept;
         static void setWindowAlwaysOnBottom(bool bShowInPager = false, bool bShowOnTaskbar = false) noexcept;
-        static void disableWindowMovement() noexcept;
 
         static void setWindowShowingOnPager() noexcept;
         static bool getWindowShowingOnPager() noexcept;
