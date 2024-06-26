@@ -5,7 +5,7 @@ Runtime checking can be done using the `dbus` member of the `ModuleSettings` str
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
 
 ## Enabling in the build system
-To enable it, enable the `ENABLED_DBUS_UTILS` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
+To enable it, enable the `ENABLE_DBUS_UTILS` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
 ```cmake 
 set(ENABLE_DBUS_UTILS ON)
 ```
