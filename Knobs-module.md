@@ -3,14 +3,9 @@ The [imgui-knobs](https://github.com/altschuler/imgui-knobs) library provides kn
 ![knobs](https://user-images.githubusercontent.com/956928/164050142-96a8dde4-7d2e-43e4-9afe-14ab48eac243.png)
 
 # Enabling the module
-To enable the knobs module, you can either hard-code the `USE_KNOBS_MODULE` option in your `CMakeLists.txt` file by 
-finding the following line:
-```cmake
-option(USE_KNOBS_MODULE "Use the knobs module" OFF)
-```
-and setting it to this:
-```cmake
-option(USE_KNOBS_MODULE "Use the knobs module" ON)
+To enable the knobs module, you can either hard-code the `USE_KNOBS_MODULE` option in your `Config/cmake/<project name>.cmake` file by finding the following line:
+```cmake 
+set(USE_KNOBS_MODULE ON)
 ```
 Alternatively, you can also use CMake options through the CLI:
 ```cmake
