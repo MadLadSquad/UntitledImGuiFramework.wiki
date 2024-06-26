@@ -3,14 +3,9 @@ The [imgui_toggle](https://github.com/cmdwtf/imgui_toggle) library, adds toggle 
 <img style="width: initial; height: initial;" src="https://github.com/cmdwtf/imgui_toggle/blob/main/.meta/imgui_toggle_example.gif"/>
 
 ## Enabling the module
-To enable the toggles module, you hardcode the `USE_TOGGLES_MODULE` option in your `CMakeLists.txt` file by 
-finding the following line:
-```cmake
-option(USE_TOGGLES_MODULE "Use the toggles module" OFF)
-```
-and modifying the line to look like this:
-```cmake
-option(USE_TOGGLES_MODULE "Use the toggles module" ON)
+To enable the toggles module, you hardcode the `USE_TOGGLES_MODULE` option in your `Config/cmake/<project name>.cmake` file by finding the following line:
+```cmake 
+set(USE_TOGGLES_MODULE ON)
 ```
 Alternatively, you can also generate through the CMake CLI:
 ```
