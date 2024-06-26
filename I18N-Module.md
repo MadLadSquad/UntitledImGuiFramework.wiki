@@ -2,14 +2,10 @@ The i18n module provides tools for implementing
 [i18n and m17n](https://en.wikipedia.org/wiki/Internationalization_and_localization) features.
 
 ## Enabling the i18n module
-To enable the i18n module, you can either hard-code the `USE_I18N_MODULE` option in your `CMakeLists.txt` file by 
+To enable the i18n module, you can either hard-code the `USE_I18N_MODULE` option in your `Config/cmake/<project name>.cmake` file by 
 finding the following line:
-```cmake
-option(USE_I18N_MODULE "Use the i18n module" OFF)
-```
-and modifying the line to look like this:
-```cmake
-option(USE_I18N_MODULE "Use the i18n module" ON)
+```cmake 
+set(USE_I18N_MODULE ON)
 ```
 
 Alternatively, you can also generate your project files using CMake options by running the following CMake command:
