@@ -1,14 +1,9 @@
 The text utils module provides a number of rich text rendering widgets to imgui. We use our [UntitledImGuiTextUtils library](https://github.com/MadLadSquad/UntitledImGuiTextUtils) to handle this functionality.
 
 ## Enabling the module
-To enable the text utils module, you can either hard-code the `USE_TEXT_UTILS_MODULE` option in your `CMakeLists.txt` 
-file by finding the following line:
-```cmake
-option(USE_TEXT_UTILS_MODULE "Use the text utils module" OFF)
-```
-and modifying the line to look like this:
-```cmake
-option(USE_TEXT_UTILS_MODULE "Use the text utils module" ON)
+To enable the text utils module, you can either hard-code the `USE_TEXT_UTILS_MODULE` option in your `Config/cmake/<project name>.cmake` file by finding the following line:
+```cmake 
+set(USE_PLOTTING_MODULE ON)
 ```
 
 Alternatively, you can also generate your project files using CMake options by running the following CMake command:
