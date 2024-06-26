@@ -3,7 +3,7 @@ In this page, we will detail the cross-platform exec module provided by our own 
 Runtime checking can be done using the `uexec` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
 
 ## Enabling in the build system
-To enable it, enable the `ENABLED_UEXEC` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
+To enable it, enable the `ENABLE_UEXEC` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
 ```cmake 
 set(ENABLE_UEXEC ON)
 ```
