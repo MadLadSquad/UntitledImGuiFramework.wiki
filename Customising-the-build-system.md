@@ -1,7 +1,7 @@
 While the default `CMakeLists.txt` file is enough for most projects, some might require additional patches, for things like adding additional libraries.
 
-## The `cmake/<project name>.cmake` script
-You can configure variables and add custom functions inside the `cmake/<project name>.cmake` file. This file will get loaded before all other CMake scripts, so some functionality, like calling custom functions will have to be refactored into callbacks.
+## The `Config/cmake/<project name>.cmake` script
+You can configure variables and add custom functions inside the `Config/cmake/<project name>.cmake` file. This file will get loaded before all other CMake scripts, so some functionality, like calling custom functions will have to be refactored into callbacks.
 
 ## Simple variables
 You can easily modify the include directories or other options that don't require a target inside the `project.cmake` file. For example, if your project needs to include a library stored in the root directory, instead of in source, you can write the following code to set up the include directories:
