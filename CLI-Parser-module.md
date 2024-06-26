@@ -1,7 +1,7 @@
 The CLI parser module, provides a CLI parser using the [UntitledCLIParser](https://github.com/MadLadSquad/UntitledCLIParser) library.
 
 ## Enabling the module
-To enable the module, you can either hard-code the `USE_CLI_PARSER_MODULE` option in your `Config/cmake/<project name>.cmake` file by finding the following line:
+To enable the module, you can either hard-code the `USE_CLI_PARSER_MODULE` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
 ```cmake 
 set(USE_CLI_PARSER_MODULE ON)
 ```
