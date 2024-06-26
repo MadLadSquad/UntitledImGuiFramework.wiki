@@ -7,7 +7,7 @@ The module also includes a wide variety of submodules:
 - XDG Integration - Includes the [UntitledXDGBasedir](https://github.com/MadLadSquad/UntitledXDGBasedirs) library for handling usage of XDG base directories
 - Open module - Integrates the [UntitledOpen](https://github.com/MadLadSquad/UntitledOpen) library for opening URIs and files using a default application or native file picker
 
-To enable the module, set `USE_OS_MODULE` option in your `Config/cmake/<project name>.cmake` file by finding the following line:
+To enable the module, set `USE_OS_MODULE` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
 ```cmake 
 set(USE_PLOTTING_MODULE ON)
 ```
