@@ -45,3 +45,20 @@ The `custom_setup_step` callback is called after all modules and framework libra
 The `custom_compile_step` callback is added after binaries are added for compilation and all modules and framework libraries' defines are set up.
 
 Here you can add additional compiler definitions, linker options and link libraries to all targets.
+
+## Utility function
+You can use the following utility functions to make life easier.
+
+### The `multicast` function
+The `multicast` function takes a function name and a variadic arguments list, then calls the function for all targets, given that the current platform supports the given target(application libraries are not supported on Windows). For example, instead of writing:
+```cmake
+target_link_options(UntitledImGuiFramework PRIVATE -fwasm-exceptions -sSUPPORT_LONGJMP=wasm)
+if (NOT WIN32)
+    target_link_options(${APP_LIB_TARGET} PRIVATE -fwasm-exceptions -sSUPPORT_LONGJMP=wasm)
+endif()
+target_link_options(${APP_TARGET} PRIVATE -fwasm-exceptions -sSUPPORT_LONGJMP=wasm)
+```
+You can do a single call to multicast, like this:
+```cmake
+multicast(target_link_options PRIVATE -fwasm-exceptions -sSUPPORT_LONGJMP=wasm)
+```
