@@ -7,7 +7,7 @@ Runtime checking can be done using the `open` member of the `ModuleSettings` str
 ## Enabling in the build system
 To enable it, simply enable the `ENABLE_UOPEN` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
 ```cmake 
-set(USE_PLOTTING_MODULE ON)
+set(ENABLE_UOPEN ON)
 ```
 Otherwise, simply add the following argument through the `cmake` CLI: `-DENABLE_UOPEN=ON` and don't forget to also 
 enable the OS module!
