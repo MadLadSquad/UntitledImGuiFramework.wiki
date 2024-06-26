@@ -3,10 +3,9 @@ C and C++ integration with the
 when compiling on Unix platforms, by the [UntitledXDGBasedir](https://github.com/MadLadSquad/UntitledXDGBasedir) library.
 
 ## Enabling
-To enable it, simply change the source code of the `CMakeLists.txt` file to this:
-
-```cmake
-option(ENABLE_XDG_BASEDIR "Compile in the UntitledXDGBasedir library for an implementation of the XDG Basedir specification" ON)
+To enable it, enable the `ENABLE_XDG_BASEDIR` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
+```cmake 
+set(ENABLE_XDG_BASEDIR ON)
 ```
 Otherwise, simply add the following argument through the `cmake` CLI: `-DENABLE_XDG_BASEDIR=ON` and don’t forget to 
 also enable the OS module!
