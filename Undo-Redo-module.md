@@ -3,7 +3,7 @@ The undo/redo module provides support for undo/redo operations.
 ## Enabling the module
 To enable the plotting module, you can either hard-code the `USE_UNDO_MODULE` option in your `Config/cmake/<project name>.cmake` file by finding the following line:
 ```cmake 
-set(USE_PLOTTING_MODULE ON)
+set(USE_UNDO_MODULE ON)
 ```
 Alternatively, you can also generate your project files using CMake options by running the following CMake command:
 ```sh
