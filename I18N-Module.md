@@ -3,7 +3,7 @@ The i18n module provides tools for implementing
 
 ## Enabling the i18n module
 To enable the i18n module, you can either hard-code the `USE_I18N_MODULE` option in your `Config/cmake/<project name>.cmake` file by 
-finding the following line:
+adding the following line:
 ```cmake 
 set(USE_I18N_MODULE ON)
 ```
