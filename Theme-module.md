@@ -2,14 +2,9 @@ The [UntitledImGuiTheme](https://github.com/MadLadSquad/UntitledImGuiTheme) libr
 save dear imgui themes to a YAML format, as well as a widget to edit the current theme.
 
 ## Enabling the module
-To enable the themes module, you can either hard-code the `USE_THEME_MODULE` option in your `CMakeLists.txt` file by 
-finding the following line: 
-```cmake
-option(USE_THEME_MODULE "Compile in the UDE theme integration system for supporting theming in your application" OFF)
-```
-and modifying the line to look like this:
-```cmake
-option(USE_THEME_MODULE "Compile in the UDE theme integration system for supporting theming in your application" ON)
+To enable the themes module, you can either hard-code the `USE_THEME_MODULE` option in your `Config/cmake/<project name>.cmake` file by finding the following line:
+```cmake 
+set(USE_THEME_MODULE ON)
 ```
 Alternatively, you can also enable it through the CMake CLI:
 ```cmake
