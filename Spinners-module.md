@@ -3,14 +3,9 @@ The [imspinner](https://github.com/dalerank/imspinner) library, provides spinner
 <img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/918081/224479266-8e90252f-40c7-41fc-8675-350097289b38.gif"/>
 
 ## Enabling the module
-To enable the spinners module, you can either hard-code the `USE_SPINNER_MODULE` option in your `CMakeLists.txt` 
-file by finding the following line: 
-```cmake
-option(USE_SPINNER_MODULE "Use the spinner module" OFF)
-```
-and modifying the line to look like this:
-```cmake
-option(USE_SPINNER_MODULE "Use the spinner module" ON)
+To enable the spinners module, you can either hard-code the `USE_SPINNER_MODULE` option in your `Config/cmake/<project name>.cmake` file by finding the following line:
+```cmake 
+set(USE_SPINNER_MODULE ON)
 ```
 Alternatively, you can also enable it through the CMake CLI:
 ```cmake
