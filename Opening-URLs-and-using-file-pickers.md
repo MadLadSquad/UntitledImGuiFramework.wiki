@@ -5,9 +5,9 @@ Runtime checking can be done using the `open` member of the `ModuleSettings` str
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
 
 ## Enabling in the build system
-To enable it, simply change the source code of the `CMakeLists.txt` file to this:
-```cmake
-option(ENABLE_UOPEN "Enables the UntitledOpen library, that opens URLs and files with a default application" ON)
+To enable it, simply enable the `ENABLE_UOPEN` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
+```cmake 
+set(USE_PLOTTING_MODULE ON)
 ```
 Otherwise, simply add the following argument through the `cmake` CLI: `-DENABLE_UOPEN=ON` and don't forget to also 
 enable the OS module!
