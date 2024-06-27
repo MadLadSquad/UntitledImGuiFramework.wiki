@@ -45,3 +45,28 @@ To compile a project, do the following:
 
 If built successfully, you should be presented with a page, similar to this:
 
+## Using a custom HTML template, pre-js and post-js
+When shipping an application for production, you might want to provide a custom HTML file. To do that, you can use the following base template code:
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+
+        <script type='text/javascript'>
+            var Module = {
+                canvas: (function() { return document.getElementById('canvas'); })()
+            };
+        </script>
+    </body>
+</html>
+```
+After that, you can disable the `USE_HTML_GENERATION` option in your `Config/cmake/<project name>.cmake` file, like this:
+```cmake
+set(USE_HTML_GENERATION OFF)
+```
