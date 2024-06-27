@@ -46,6 +46,7 @@ To compile a project, do the following:
 If built successfully, you should be presented with a page, similar to this:
 
 ## Using a custom HTML template, pre-js and post-js
+### Custom HTML
 When shipping an application for production, you might want to provide a custom HTML file. To do that, you can use the following base template code:
 ```html
 <!DOCTYPE html>
@@ -63,10 +64,23 @@ When shipping an application for production, you might want to provide a custom 
                 canvas: (function() { return document.getElementById('canvas'); })()
             };
         </script>
+        <script src="<project name>.js"></script>
     </body>
 </html>
 ```
+Make sure to replace `<project name>.js` with your own project's Javascript file.
+
 After that, you can disable the `USE_HTML_GENERATION` option in your `Config/cmake/<project name>.cmake` file, like this:
 ```cmake
 set(USE_HTML_GENERATION OFF)
 ```
+
+### Custom Javascript
+To enabled pre- and post-javascript, simply enable the following options in your `Config/cmake/<your project>.cmake` file, like this:
+```cmake
+set(ENABLE_PRE_SCRIPT ON)
+set(ENABLE_POST_SCRIPT ON)
+```
+The 2 Javascript files in question can be found under the `Config/WASM/` folder.
+
+More information on when pre- and post-javascript files are called can be found [here](https://emscripten.org/docs/tools_reference/emcc.html).
