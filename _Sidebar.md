@@ -41,6 +41,7 @@
     - [Compilation mode modifiers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Project-compilation-mode-modifiers)
     - Adding plugin support to your application
     - [Production export and deployment](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment)
+    - Targeting WASM
 - Developer and contributor resources
     - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
     - [Important internal classes](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes)
