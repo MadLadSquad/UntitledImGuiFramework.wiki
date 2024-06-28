@@ -41,6 +41,8 @@ The `Translation` folder initially stores just one file, `translation-base.yaml`
 that can be translated by the localization module. Additionally, you can create additional files using the standard 
 locale naming structure for creating translations. More info can be found in later entries.
 
+The `WASM` directory contains the `pre.js` and `post.js` files that are used if the options for adding pre- and post-javascript files are enabled respectively. More info on deploying to WASM, can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Targeting-WASM).
+
 Finally, the `cmake` folder stores the `<project name>.cmake` file. More info about this file can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Customising-the-build-system).
 
 ## Directory prefix macros
