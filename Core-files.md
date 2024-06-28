@@ -53,6 +53,8 @@ The `Utils` folder contains the following files:
 1. `Texture` - The texture class used to load images. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Additional-ImGui-features#texture-class)
 1. `Window` - The internal Window class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererutilswindow)
 
+It also contains a `macOS` subdirectory that provides us with the platform functionality for the `Window` interface, by calling a number of Objective-C functions.
+
 ## Framework.hpp
 Includes header files that are going to be used by all files generated under the `Source` directory.
 
