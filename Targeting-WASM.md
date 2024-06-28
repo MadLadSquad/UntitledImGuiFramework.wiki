@@ -45,6 +45,9 @@ To compile a project, do the following:
 
 If built successfully, you should be presented with a page, similar to this:
 
+<img src="https://github.com/MadLadSquad/UntitledImGuiFramework/assets/40400590/98800442-f68e-447d-902c-b7e91063de72">
+
+
 ## Using a custom HTML template, pre-js and post-js
 ### Custom HTML
 When shipping an application for production, you might want to provide a custom HTML file. To do that, you can use the following base template code:
