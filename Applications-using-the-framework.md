@@ -8,6 +8,7 @@ This is a list of all applications, we know of, that use the framework:
 | Utility       | UntitledDEPolkitAgent \*      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEPolkitAgent)      |
 | IBus IM       | UntitledIBusHandwriting       | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledIBusHandwriting)    |
 | Panel         | UDFPanel                      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UDFPanel)                   |
+| Website       | UImGuiDemo                    | MadLadSquad | [Web](https://uimgui.madladsquad.com), [GitHub](https://github.com/MadLadSquad/UImGuiDemo) |
 | Debugging     | LuaDebugger                   | ElCapor     | [GitHub](https://github.com/ElCapor/LuaDebugger)                    |
 
 \* Not yet released
@@ -32,6 +33,7 @@ Core:
 | Network Library   | curl        | [curl Project](https://curl.se/)                 | [Website](https://curl.se/)                                           |
 | IDE/Compiler      | VS/MSVC     | [Microsoft](https://visualstudio.microsoft.com/) | [Website](https://visualstudio.microsoft.com/)                        |
 | Unix Shell        | Bash        | [GNU](https://www.gnu.org/)                      | [Website](https://www.gnu.org/software/bash/)                         |
+| Toolchain         | Emscripten  | [Emscripten](https://emscripten.org/)            | [Website](https://emscripten.org/)                         |
 
 Single dependency modules:
 
@@ -54,5 +56,11 @@ OS Module:
 | DBus   | DBus    | DBus         | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/dbus/dbus)          |
 | Exec   | Utility | UExec        | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledExec)       |
 | XDG    | Utility | UXDG_BASEDIR | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledXDGBasedir) |
+
+Development libraries:
+
+| Type         | Name | Developer                                | Links                                    |
+|--------------|------|------------------------------------------|------------------------------------------|
+| Graphics API | Dawn | [google](https://developers.google.com/) | [GitHub](https://github.com/google/dawn) |
 
 \* Not yet released
