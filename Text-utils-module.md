@@ -1,17 +1,7 @@
 The text utils module provides a number of rich text rendering widgets to imgui. We use our [UntitledImGuiTextUtils library](https://github.com/MadLadSquad/UntitledImGuiTextUtils) to handle this functionality.
 
 ## Enabling the module
-To enable the text utils module, you can either hard-code the `USE_TEXT_UTILS_MODULE` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
-```cmake 
-set(USE_TEXT_UTILS_MODULE ON)
-```
-
-Alternatively, you can also generate your project files using CMake options by running the following CMake command:
-```sh
-cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_TEXT_UTILS_MODULE=ON
-```
-
-Finally, update your `uvproj.yaml` so that the `text-utils` key under `enabled-modules` is set to true like this:
+To enable the text utils module, update your `uvproj.yaml` so that the `text-utils` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
@@ -19,6 +9,11 @@ engine-version: "1.0.0.0"
 enabled-modules:
   text-utils: true
 ```
+Then, regenerate the modules cache by running the following command:
+```
+user $ ./UVKBuildTool --generate <project directory>
+```
+After that, refresh your CMake project with `cmake ..`!
 
 ---
 
