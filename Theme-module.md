@@ -2,16 +2,7 @@ The [UntitledImGuiTheme](https://github.com/MadLadSquad/UntitledImGuiTheme) libr
 save dear imgui themes to a YAML format, as well as a widget to edit the current theme.
 
 ## Enabling the module
-To enable the themes module, you can either hard-code the `USE_THEME_MODULE` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
-```cmake 
-set(USE_THEME_MODULE ON)
-```
-Alternatively, you can also enable it through the CMake CLI:
-```cmake
-cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_THEME_MODULE=ON
-```
-
-Finally, update your `uvproj.yaml` so that the `spinners` key under `enabled-modules` is set to true like this:
+To enable the themes module, update your `uvproj.yaml` so that the `spinners` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
@@ -19,6 +10,11 @@ engine-version: "1.0.0.0"
 enabled-modules:
   theming: true
 ```
+Then, regenerate the modules cache by running the following command:
+```
+user $ ./UVKBuildTool --generate <project directory>
+```
+After that, refresh your CMake project with `cmake ..`!
 
 ---
 
