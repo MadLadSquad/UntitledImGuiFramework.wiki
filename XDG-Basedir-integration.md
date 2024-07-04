@@ -3,14 +3,7 @@ C and C++ integration with the
 when compiling on Unix platforms, by the [UntitledXDGBasedir](https://github.com/MadLadSquad/UntitledXDGBasedir) library.
 
 ## Enabling
-To enable it, enable the `ENABLE_XDG_BASEDIR` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
-```cmake 
-set(ENABLE_XDG_BASEDIR ON)
-```
-Otherwise, simply add the following argument through the `cmake` CLI: `-DENABLE_XDG_BASEDIR=ON` and don’t forget to 
-also enable the OS module!
-
-Finally, update your `uvproj.yaml` so that the `xdg` key under `enabled-modules` is set to `true` like this:
+To enable it, update your `uvproj.yaml` so that the `xdg` key under `enabled-modules` is set to `true` like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
@@ -19,6 +12,11 @@ enabled-modules:
   os: true
   xdg: true
 ```
+Then, regenerate the modules cache by running the following command:
+```
+user $ ./UVKBuildTool --generate <project directory>
+```
+After that, refresh your CMake project with `cmake ..`!
 
 ## Event safety
 The entire module is flagged as event safe at `Any time`
