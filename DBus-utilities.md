@@ -5,14 +5,7 @@ Runtime checking can be done using the `dbus` member of the `ModuleSettings` str
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
 
 ## Enabling in the build system
-To enable it, enable the `ENABLE_DBUS_UTILS` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
-```cmake 
-set(ENABLE_DBUS_UTILS ON)
-```
-Otherwise, simply add the following argument through the `cmake` CLI: `-DENABLE_DBUS_UTILS=ON` and don't forget to also 
-enable the OS module!
-
-Finally, update your `uvproj.yaml` so that the `dbus` key under `enabled-modules` is set to true like this:
+To enable it, update your `uvproj.yaml` so that the `dbus` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
@@ -21,6 +14,11 @@ enabled-modules:
   os: true
   dbus: true
 ```
+Then, regenerate the modules cache by running the following command:
+```
+user $ ./UVKBuildTool --generate <project directory>
+```
+After that, refresh your CMake project with `cmake ..`!
 
 ## Event safety
 The entire module is flagged as event safe at `Any time`.
