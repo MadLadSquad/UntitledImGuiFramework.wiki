@@ -3,15 +3,7 @@ The [imgui_toggle](https://github.com/cmdwtf/imgui_toggle) library, adds toggle 
 <img style="width: initial; height: initial;" src="https://github.com/cmdwtf/imgui_toggle/blob/main/.meta/imgui_toggle_example.gif"/>
 
 ## Enabling the module
-To enable the toggles module, you hardcode the `USE_TOGGLES_MODULE` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
-```cmake 
-set(USE_TOGGLES_MODULE ON)
-```
-Alternatively, you can also generate through the CMake CLI:
-```
-cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_TOGGLES_MODULE=ON
-```
-Finally, update your `uvproj.yaml` so that the `toggles` key under `enabled-modules` is set to true like this:
+To enable the toggles module, update your `uvproj.yaml` so that the `toggles` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
@@ -19,6 +11,12 @@ engine-version: "1.0.0.0"
 enabled-modules:
   toggles: true
 ```
+Then, regenerate the modules cache by running the following command:
+```
+user $ ./UVKBuildTool --generate <project directory>
+```
+After that, refresh your CMake project with `cmake ..`!
+
 
 ---
 
