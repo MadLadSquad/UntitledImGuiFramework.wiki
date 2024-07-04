@@ -3,15 +3,7 @@ The [imgui-knobs](https://github.com/altschuler/imgui-knobs) library provides kn
 ![knobs](https://user-images.githubusercontent.com/956928/164050142-96a8dde4-7d2e-43e4-9afe-14ab48eac243.png)
 
 # Enabling the module
-To enable the knobs module, you can either hard-code the `USE_KNOBS_MODULE` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
-```cmake 
-set(USE_KNOBS_MODULE ON)
-```
-Alternatively, you can also use CMake options through the CLI:
-```cmake
-cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_KNOBS_MODULE=ON
-```
-Finally, update your `uvproj.yaml` so that the `knobs` key under `enabled-modules` is set to true like this:
+To enable the knobs module, update your `uvproj.yaml` so that the `knobs` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
@@ -19,6 +11,12 @@ engine-version: "1.0.0.0"
 enabled-modules:
   knobs: true
 ```
+Then, regenerate the modules cache by running the following command:
+```
+user $ ./UVKBuildTool --generate <project directory>
+```
+After that, refresh your CMake project with `cmake ..`!
+
 
 ---
 
