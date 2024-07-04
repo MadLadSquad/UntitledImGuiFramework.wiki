@@ -2,24 +2,17 @@ The i18n module provides tools for implementing
 [i18n and m17n](https://en.wikipedia.org/wiki/Internationalization_and_localization) features.
 
 ## Enabling the i18n module
-To enable the i18n module, you can either hard-code the `USE_I18N_MODULE` option in your `Config/cmake/<project name>.cmake` file by 
-adding the following line:
-```cmake 
-set(USE_I18N_MODULE ON)
-```
-
-Alternatively, you can also generate your project files using CMake options by running the following CMake command:
-```sh
-cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_I18N_MODULE=ON
-```
-
-Finally, update your `uvproj.yaml` so that the `locale` key under `enabled-modules` is set to true like this:
+To enable the i18n module, update your `uvproj.yaml` so that the `i18n` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
 engine-version: "1.0.0.0"
 enabled-modules:
   i18n: true
+```
+Then, regenerate the modules cache by running the following command:
+```
+user $ ./UVKBuildTool --generate <project directory>
 ```
 
 ---
