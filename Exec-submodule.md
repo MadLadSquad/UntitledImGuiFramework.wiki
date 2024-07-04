@@ -3,14 +3,7 @@ In this page, we will detail the cross-platform exec module provided by our own 
 Runtime checking can be done using the `uexec` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
 
 ## Enabling in the build system
-To enable it, enable the `ENABLE_UEXEC` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
-```cmake 
-set(ENABLE_UEXEC ON)
-```
-Otherwise, simply add the following argument through the `cmake` CLI: `-DENABLE_UEXEC=ON` and don't forget to
-also enable the OS module!
-
-Finally, update your `uvproj.yaml` so that the `uexec` key under `enabled-modules` is set to true like this:
+To enable it, update your `uvproj.yaml` so that the `uexec` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
@@ -19,6 +12,11 @@ enabled-modules:
   os: true
   uexec: true
 ```
+Then, regenerate the modules cache by running the following command:
+```
+user $ ./UVKBuildTool --generate <project directory>
+```
+After that, refresh your CMake project with `cmake ..`!
 
 ## Event safety
 The entire module is flagged as event safe at `Any time`.
