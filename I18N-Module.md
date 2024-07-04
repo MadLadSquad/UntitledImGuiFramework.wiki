@@ -14,6 +14,7 @@ Then, regenerate the modules cache by running the following command:
 ```
 user $ ./UVKBuildTool --generate <project directory>
 ```
+After that, refresh your CMake project with `cmake ..`!
 
 ---
 
