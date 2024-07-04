@@ -3,16 +3,7 @@ The [imspinner](https://github.com/dalerank/imspinner) library, provides spinner
 <img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/918081/224479266-8e90252f-40c7-41fc-8675-350097289b38.gif"/>
 
 ## Enabling the module
-To enable the spinners module, you can either hard-code the `USE_SPINNER_MODULE` option in your `Config/cmake/<project name>.cmake` file by adding the following line:
-```cmake 
-set(USE_SPINNER_MODULE ON)
-```
-Alternatively, you can also enable it through the CMake CLI:
-```cmake
-cmake .. -DCMAKE_BUILD_TYPE=RELEASE -DUSE_SPINNER_MODULE=ON
-```
-
-Finally, update your `uvproj.yaml` so that the `spinners` key under `enabled-modules` is set to true like this:
+To enable the spinners module, update your `uvproj.yaml` so that the `spinners` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
@@ -20,6 +11,11 @@ engine-version: "1.0.0.0"
 enabled-modules:
   spinners: true
 ```
+Then, regenerate the modules cache by running the following command:
+```
+user $ ./UVKBuildTool --generate <project directory>
+```
+After that, refresh your CMake project with `cmake ..`!
 
 ---
 
