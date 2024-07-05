@@ -56,7 +56,7 @@ UVKBuildTool/
 Framework/
 UVKBuildTool
 Framework
-CMakeLists.txt.prodexport.fail
+CMakeLists.txt*
 ```
 You may ask, "why are the following directories excluded?":
 1. `Generated/`
