@@ -20,6 +20,11 @@ The `Interfaces` directory contains the following files:
 1. `RendererInterface` - Defines the `Renderer` interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer)
 1. `WindowInterface` - Defines the `Window`. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
 
+## Core/Platform
+The `Platform` directory contains the following files:
+
+1. `WASM` - Platform-specific function when targeting WASM
+
 ## Core/
 The `Core` directory contains the following files:
 
