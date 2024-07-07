@@ -18,29 +18,22 @@ public:
     /**
      * @brief Saves the name of a file for the texture to load
      * @param file - The name of the image file to be loaded
-     * @note Event Safety - Any time
+     * @note Event Safety - Post-begin
      */
     Texture(String file) noexcept;
     
     /**
      * @brief Equivalent to calling the constructor
+     * @note Event Safety - Post-begin
      */
     void init(String file) noexcept;
 
-    // Loads the image for regular OpenGL/Vulkan usage.
     // Event Safety - Post-begin
     void load(void* data = nullptr, uint32_t x = 0, uint32_t y = 0, uint32_t depth = 0, bool bFreeImageData = true,
               const std::function<void(void*)>& freeFunc = defaultFreeFunc) noexcept;
-    // Loads the image for dear imgui OpenGL/Vulkan usage
-    // Event Safety - Post-begin
-    void loadImGui(void* data = nullptr, uint32_t x = 0, uint32_t y = 0, uint32_t depth = 0, bool bFreeImageData = true,
-                   const std::function<void(void*)>& freeFunc = defaultFreeFunc) noexcept;
 
     // Returns the image buffer
     [[nodiscard]] const uint32_t& get() const noexcept;
-
-    // Use the regular OpenGL/Vulkan image
-    void use() const noexcept;
 
     // Returns the size of the image
     [[nodiscard]] const FVector2& size() const noexcept;
@@ -60,23 +53,23 @@ to use the `Texture` class to load images into dear imgui simply initialise the 
 Texture texture;
 texture.init("image.png");
 ```
-or simply like this:
+or simply like this:r
 ```cpp
 Texture texture("image.png");
 ```
 This will only set the image file location.
 
-Next, to load the image call `loadImGui` when loading for rendering in dear imgui, or `load` when loading for rendering 
-in an OpenGL or Vulkan context.
+> [!CAUTION]
+> Calls to the `init` function or the explicit single-argument constructor should be done after the renderer is started, preferably in any events like `begin` and after
 
-When loading for an OpenGL or Vulkan context, the `use` function can be used to apply the texture.
+Next, to load the image, call `load` without any arguments.
 
 Finally, when destroying the image, call the `clear` function or the destructor.
 
 To get the size of the image as a `FVector2` call `size`, to get the image ID, call `get`.
 
 ### Loading custom images
-To load custom images, simply call `load` or `loadImGui` by overriding the default arguments, like this:
+To load custom images, simply call `load` by overriding the default arguments, like this:
 ```cpp
 void* data = nullptr;
 uint32_t x = 0;
@@ -85,7 +78,7 @@ uint32_t depth = 0;
 
 Texture texture;
 ... // Load data here
-texture.loadImGui(data, x, y, depth, false)
+texture.load(data, x, y, depth, false)
 ... // Free image data here
 ```
 When the `bFreeImageData` argument is set to `false` we will not call the free function on the data in the `load` and 
@@ -121,34 +114,40 @@ To set the custom save function, call the `setCustomSaveFunction` function. It t
 ### Event safety
 The following functions are flagged as `Any time`:
 
-1. Constructors
-1. `init`
 1. `get`
 1. `size`
 
-The following are flagged as `All initiated`:
-
-1. `use`
-1. `clear`
-1. Destructor
-
 The following are flagged as `Post-begin`:
 
+1. Single-argument explicit constructor
+1. `init`
 1. `load`
 1. `loadImGui`
+
+The following are flagged as `All initiated`:
+
+1. `clear`
+1. Destructor
 
 ### Texture C API
 The C API for the texture uses the standard conventions for the C API, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). It uses the same 
 function names as the C++ ones, but they are prefixed with `UImGui_Texture_`. 
 
 Additionally, because the C API uses functions instead of a class with members, the data for the texture must be 
-managed by the user. This is why, all functions part of the Texture C API take `UImGui_TextureData*` as their first 
+managed by the user. This is why, all functions part of the Texture C API take `UImGui_CTexture*` as their first 
 argument. Therefore, to create a texture in the C API, you need the following code:
 ```cpp
-UImGui_TextureData data;
-UImGui_Texture_init(&data, "your-texture-here.png");
+UImGui_CTexture* texture = UImGui_Texture_init("your-texture-here.png");
 ... // load texture here
 ```
+
+When you're done with using the texture, call `UImGui_Texture_free`, like this:
+```cpp
+UImGui_Texture_free(texture);
+```
+
+> [!WARNING]
+> Calling `UImGui_Texture_clear` will not call `UImGui_Texture_free`!
 
 ## Overrides for functions with `bool* p_open`
 Each UI component has a `ComponentState` enum member that looks like this:
@@ -170,15 +169,6 @@ however, we cannot pass it directly as `p_open` since dear imgui requires `p_ope
 
 To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly 
 without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/core/custom_funcs.hpp).
-
-## Selectable text widget
-Coming soon!
-
-## Custom cursor patch
-The custom cursor patch at commit [6f5e729](https://github.com/MadLadSquad/imgui/commit/6f5e7292d2585eb46ac4e3e6477d915939a330b5) to our custom fork modifies some core imgui functions so that the 
-correct custom cursors are shown on buttons, sliders, drag widgets, etc. The patch is still experimental and not part 
-of the mainline imgui repository. This patch doesn't break or change any user facing API, 
-so nothing has to be done on your part.
 
 # UTF-8 support
 The framework bundles the [utfcpp](https://github.com/nemtrif/utfcpp) library for simple UTF-8 support. You can check out its readme for documentation.
