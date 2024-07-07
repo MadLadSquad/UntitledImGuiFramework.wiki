@@ -5,11 +5,13 @@ The `Defines.hpp` header contains the following definitions:
 
 1. Defines the `std_filesystem` macro, to make working with older compilers that support `std::filesystem` as part of `std::experimental::filesystem` possible
 1. Defines the `IMGUI_START` macro that is called as the first thing in the entry point.
+1. Defines the `CAST` macro that does a `static_cast` to go around some linter warnings
 1. Creates C++ type definitions for `ComponentType` and `ComponentState`
 
 The C alternative, `CDefines.h`, defines the following:
 
 1. Defines `__declspec(dllimport)`/`__declspec(dllexport)` when compiling for Windows
+1. The `UNUSED` macro that can be used to remove `UNUSED` warnings for functions whose return types are marked as `[[nodiscard]]`
 1. The C implementation of `UImGui_ComponentType` and `UImGui_ComponentState`.
 
 It also defines the following strings that can be used to set the semantic type of window in X11(more info on the 
@@ -208,6 +210,74 @@ Reference:
 1. `initModules` - Initializes modules with the settings
 1. `save` - saves settings to `Modules.yaml`
 
+## Renderer/GenericRenderer
+The `GenericRenderer` folder implements generic base classes that our different renderer abstractions implement. It currently contains the following:
+
+1. `GenericRenderer` - Implements interfaces for interfacing with both the graphics API, and with the rendering layer of dear imgui
+1. `GenericTexture` - Implements a generic texture interface
+
+### The `GenericRenderer` class
+The `GenericRenderer` class looks like this:
+```cpp
+class GenericInternalRenderer
+{
+public:
+    GenericInternalRenderer() noexcept = default;
+
+    virtual void init(RendererInternal& renderer) noexcept = 0;
+    virtual void renderStart(double deltaTime) noexcept = 0;
+    virtual void renderEnd(double deltaTime) noexcept = 0;
+    virtual void destroy() noexcept = 0;
+
+    virtual void ImGuiNewFrame() noexcept = 0;
+    virtual void ImGuiShutdown() noexcept = 0;
+    virtual void ImGuiInit() noexcept = 0;
+    virtual void ImGuiRenderData() noexcept = 0;
+
+    virtual ~GenericInternalRenderer() noexcept = default;
+};
+```
+
+### The `GenericTexture` class
+The `GenericTexture` class looks like this:
+```cpp
+class GenericTexture
+{
+public:
+    GenericTexture() noexcept = default;
+
+    virtual void init(String location) noexcept = 0;
+
+    virtual void* get() noexcept = 0;
+    virtual void load(void* data, FVector2 size, uint32_t depth, bool bFreeImageData,
+                            const std::function<void(void*)>& freeFunc) noexcept = 0;
+
+    template<TextureFormat format>
+    bool saveToFile(const String location, const TextureFormat fmt = format, const uint8_t jpegQuality = 100) noexcept;
+
+    // Set a function for saving custom image file formats
+    // Event Safety - All initiated
+    void setCustomSaveFunction(CustomSaveFunction f) noexcept;
+
+    // Returns the size of the image
+    // Event Safety - Any time
+    [[nodiscard]] const FVector2& size() const noexcept;
+
+    // Cleans up the image data
+    // Event Safety - All initiated
+    virtual void clear() noexcept = 0;
+    virtual ~GenericTexture() noexcept = default;
+protected:
+    void beginLoad(void** data, FVector2& size) noexcept;
+    void endLoad(void* data, FVector2 size, bool bFreeImageData, const std::function<void(void*)>& freeFunc) noexcept;
+    void defaultInit(String location) noexcept;
+    void defaultClear() noexcept;
+
+    TextureData dt{};
+};
+```
+The functions under the `protected` visibility label are utility common functions that are used by child classes to reduce code duplication.
+
 ## Renderer/Renderer
 The internal `Renderer` class looks like this:
 ```cpp
@@ -256,7 +326,7 @@ Reference:
 1. `beginFrame` - Starts a new imgui frame
 1. `shutdown` - Cleans up imgui resources + save the layout to the specified location in the `Window.yaml` config file
 
-## Renderer/Utils/Window
+## Renderer/Window
 ### Internal monitor C and C++ API bridge
 The `Monitor` class contains the `CInternalGetMonitorClassDoNotTouch` member class, which looks like this:
 ```cpp
