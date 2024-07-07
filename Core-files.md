@@ -55,12 +55,14 @@ This class defines internal code that sets up dear imgui.
 [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
 
 ### Renderer/GenericRenderer, Renderer/OpenGL, Renderer/Vulkan & Renderer/WebGPU
-The `Renderer/GenericRenderer` folder contains a generic renderer interface, as well as a texturing interface, that are then inherited by the OpenGL, Vulkan and WebGPU renderers respectively
+The `Renderer/GenericRenderer` folder contains a generic renderer interface, as well as a texturing interface, that are then inherited by the OpenGL, Vulkan and WebGPU renderers respectively.
 
 Each folder has the following classes:
 
 1. `<backend name>Renderer` - Contains rendering code for the given backend
 1. `<backend name>Texture` - Contains texture code for the given backend
+
+[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#renderergenericrenderer).
 
 ### Renderer/Window
 The `Renderer/Window` folder contains the code for the internal window management class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererutilswindow).
