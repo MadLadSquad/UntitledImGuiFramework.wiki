@@ -10,12 +10,16 @@
 - Vulkan SDK
 
 ### macOS
-On macOS you need to install homebrew and preferably, Xcode.
+On macOS you need to install homebrew and preferably, Xcode or an IDE, like CLion.
 
 The following libraries should be installed using homebrew:
 ```
-user $ brew install glew glfw yaml-cpp vulkan-headers vulkan-loader vulkan-tools vulkan-utility-libraries vulkan-validationlayers vulkan-extensionlayer
+user $ brew install glew glfw yaml-cpp
 ```
+After that, install the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home).
+
+> [!CAUTION]
+> The homebrew packages for vulkan are incomplete and cannot be used for actual local development. Please install the Vulkan SDK manually! That being said, they are useful for CI builds, where you can use them without any problems.
 
 ### Linux
 
