@@ -5,8 +5,9 @@ The `Defines.hpp` header contains the following definitions:
 
 1. Defines the `std_filesystem` macro, to make working with older compilers that support `std::filesystem` as part of `std::experimental::filesystem` possible
 1. Defines the `IMGUI_START` macro that is called as the first thing in the entry point.
-1. Defines the `CAST` macro that does a `static_cast` to go around some linter warnings
-1. Creates C++ type definitions for `ComponentType` and `ComponentState`
+1. Defines the `CAST` macro that does a `static_cast` to go around some linter warnings.
+1. Defines the `FCAST` macro that does a C-style cast to go around some linter and compiler warning. The `F` stands for "force".
+1. Creates C++ type definitions for `ComponentType` and `ComponentState`.
 
 The C alternative, `CDefines.h`, defines the following:
 
