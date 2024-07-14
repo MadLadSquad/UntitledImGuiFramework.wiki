@@ -13,6 +13,7 @@ The C alternative, `CDefines.h`, defines the following:
 
 1. Defines `__declspec(dllimport)`/`__declspec(dllexport)` when compiling for Windows
 1. The `UNUSED` macro that can be used to remove `UNUSED` warnings for functions whose return types are marked as `[[nodiscard]]`
+1. The `CARRAY_SIZE` macro that returns the size of a static C-style array
 1. The C implementation of `UImGui_ComponentType` and `UImGui_ComponentState`.
 
 It also defines the following strings that can be used to set the semantic type of window in X11(more info on the 
