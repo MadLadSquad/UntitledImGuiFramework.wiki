@@ -64,8 +64,6 @@ There are currently 3 events:
 1. `KeyPressed`
 1. `KeyRepeat`
 
-These values too are stored under the `Keys` namespace.
-
 ---
 
 The `getAction` function returns an `InputAction` struct given an action name. The `InputAction` struct looks like this:
@@ -94,7 +92,7 @@ all you need to do is create a new list entry, give it a name and a value like t
   val: [ 65, 66 ]
 ```
 This binding will be for the key combination of `A` and `B`. Key codes can be found under the 
-`Framework/Core/Events/Keys.hpp` header that defines the `Keys` namespace.
+`Framework/C/Internal/Keys.h` header that defines the `CKeys` enum.
 
 ---
 
@@ -167,6 +165,3 @@ enum UImGui_CursorVisibilityState
 The functions, part of the C API, are the same, except that they are prefixed with `UImGui_Input_` and that the 
 `getActions()` function is not available. They follow the basic C API development conventions, as defined 
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
-
-The C API has its own key constants, defined in the `CKeys` enum, which are the same constants as in the `Keys` 
-namespace, but prefixed with `Keys_`.
