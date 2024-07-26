@@ -150,7 +150,7 @@ UImGui_Texture_release(texture);
 > Calling `UImGui_Texture_clear` will not call `UImGui_Texture_release`!
 
 > [!NOTE]
-> The `UImGui_Texture_release` function simply releases the handle. When your application closes all handles are released automatically, so in most cases you won't have to use this function frequently
+> The `UImGui_Texture_release` function simply releases the handle. When your application closes, all handles are released automatically, so in most cases, you won't have to use this function frequently.
 
 ## Overrides for functions with `bool* p_open`
 Each UI component has a `ComponentState` enum member that looks like this:
