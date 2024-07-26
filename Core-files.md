@@ -66,6 +66,13 @@ Each folder has the following classes:
 ### Renderer/Window
 The `Renderer/Window` folder contains the code for the internal window management class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererutilswindow).
 
+The following translation units are used to separate the window code into logical multiple modules:
+
+1. `Callbacks.cpp` - contains all callback code
+1. `Monitors.cpp` - contains all code related to monitors and monitor handling
+1. `Platform.cpp` - contains all platform functions. On macOS, this code calls the functions from the `macOS` subdirectory
+1. `Window.cpp` - all remaining generic window code
+
 It also contains a `macOS` subdirectory that provides us with the platform-specific functionality for the `Window` interface, by calling Objective-C code.
 
 ## Framework.hpp
