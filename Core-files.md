@@ -12,7 +12,6 @@ The `Components` directory has the following files:
 The `Events` directory contains the following files:
 
 1. `Input` - Defines the Input interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
-1. `Keys` - Defines key code constants for every key on a standard QWERTY keyboard.
 
 ## Core/Interfaces
 The `Interfaces` directory contains the following files:
