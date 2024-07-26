@@ -15,7 +15,7 @@ You can also create a package manually using the following steps:
 ## Example packages
 [MadLadSquad](https://madladsquad.com) maintains the following package repositories that you can use as a reference for your own applications:
 
-1. Gentoo & Funtoo Linux: [UntitledDesktopOverlay](https://github.com/MadLadSquad/UntitledDesktopOverlay)
+1. Gentoo Linux: [UntitledDesktopOverlay](https://github.com/MadLadSquad/UntitledDesktopOverlay)
 1. Homebrew - Coming soon!
 1. Debian & derivatives - Coming soon!
 1. RPM - Coming soon!

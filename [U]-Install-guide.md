@@ -41,7 +41,7 @@ sudo apt-get install git gcc make g++ cmake libglew-dev libglfw3 libglfw3-dev li
 sudo dnf install git gcc make g++ cmake glfw glfw-devel glew glew-devel freetype freetype-devel vulkan vulkan-devel yaml-cpp yaml-cpp-devel dbus dbus-devel polkit polkit-devel fontconfig-devel vulkan-validation-layers-devel
 ```
 
-#### Gentoo/Funtoo:
+#### Gentoo:
 ```sh
 doas emerge glfw vulkan-layers vulkan-loader xorg-x11 glew freetype yaml-cpp sys-apps/dbus polkit fontconfig
 ```
