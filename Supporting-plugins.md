@@ -4,7 +4,31 @@ Some applications may want to give the user the option to install third-party pl
 > As with all code binaries, the plugins need to be compiled individually for each platform and they may need to be compiled with the same version of the framework, as the application.
 
 ## Creating a plugin
-Coming soon!
+A plugin is simply a shared library that exports the following 2 functions:
+```cpp
+void UImGui_Plugin_attach(void*, void*, void*, void*, void**, void*);
+void UImGui_Plugin_detach();
+```
+
+> [!WARNING]
+> To export functions from C++, always wrap these 2 functions inside the following block:
+> ```cpp
+> #ifdef __cplusplus
+> extern "C"
+> {
+> #endif
+> // ...
+> #ifdef __cplusplus
+> }
+> #endif
+> ```
+> This is required for the compiler to compile the functions as C symbols, rather than C++ symbols which go through have name mangling
+
+> [!WARNING]
+> To export functions from DLLs on Windows, you'll have to add `__declspec(dllexport)` in before the return type of the function to export it.
+
+> [!TIP]
+> You can use our small plugin development sample to set up everything in a fast and easy way.
 
 ## Listing standard plugins
 A common aspect of adding plugin support to your application is setting a configuration file or directory from which plugins are loaded automatically.
