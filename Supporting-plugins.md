@@ -6,7 +6,7 @@ Some applications may want to give the user the option to install third-party pl
 ## Creating a plugin
 A plugin is simply a shared library that exports the following 2 functions:
 ```cpp
-void UImGui_Plugin_attach(void*, void*, void*, void*, void**, void*);
+void UImGui_Plugin_attach(void* globalContext, void* imguiContext, void* allocateFunction, void* freeFunction, void** userPointer, void* implotContext);
 void UImGui_Plugin_detach();
 ```
 
