@@ -39,7 +39,7 @@
     - [Loading dynamic libraries at runtime](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Loading-dynamic-libraries-at-runtime)
     - [Understanding the library layout](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)
     - [Compilation mode modifiers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Project-compilation-mode-modifiers)
-    - Supporting plugins
+    - [Supporting plugins](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Supporting-plugins)
     - [Production export and deployment](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment)
     - [Targeting WASM](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Targeting-WASM)
 - Developer and contributor resources
