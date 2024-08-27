@@ -4,6 +4,7 @@ Some applications may want to give the user the option to install third-party pl
 > As with all code binaries, the plugins need to be compiled individually for each platform and they may need to be compiled with the same version of the framework, as the application.
 
 ## Creating a plugin
+### Minimum requirements
 A plugin is simply a shared library that exports the following 2 functions:
 ```cpp
 void UImGui_Plugin_attach(void* globalContext, void* imguiContext, void* allocateFunction, void* freeFunction, void** userPointer, void* implotContext);
@@ -27,8 +28,10 @@ void UImGui_Plugin_detach();
 > [!WARNING]
 > To export functions from DLLs on Windows, you'll have to add `__declspec(dllexport)` in before the return type of the function to export it.
 
-> [!TIP]
-> You can use our small plugin development sample to set up everything in a fast and easy way.
+### Loading the framework context
+When creating plugins that interact with code provided by the framework, your plugin first needs to link to the larger framework library. Refer to [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout) for the library model.
+
+Next, in the `UImGui_Plugin_attach` function, you need to load the framework context before any other code that uses the framework runs. To do that, call the `UImGui::Utility::loadContext` function. This function's pointer arguments are 1:1 equivalent with the arguments that your `UImGui_Plugin_attach` function receives, with the exception that the attach function uses `void*` instead of the real types.
 
 ## Listing standard plugins
 A common aspect of adding plugin support to your application is setting a configuration file or directory from which plugins are loaded automatically.
