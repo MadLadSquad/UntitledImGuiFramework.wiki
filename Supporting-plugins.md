@@ -7,7 +7,7 @@ Some applications may want to give the user the option to install third-party pl
 ### Minimum requirements
 A plugin is simply a shared library that exports the following 2 functions:
 ```cpp
-void UImGui_Plugin_attach(void* globalContext, void* imguiContext, void* allocateFunction, void* freeFunction, void** userPointer, void* implotContext);
+void UImGui_Plugin_attach(void* context);
 void UImGui_Plugin_detach();
 ```
 
@@ -34,6 +34,9 @@ When creating plugins that interact with code provided by the framework, your pl
 Next, in the `UImGui_Plugin_attach` function, you need to load the framework context before any other code that uses the framework runs. To do that, call the `UImGui::Utility::loadContext` function. This function's pointer arguments are 1:1 equivalent with the arguments that your `UImGui_Plugin_attach` function receives, with the exception that the attach function uses `void*` instead of the real types.
 
 Users of the C API also have access to the `UImGui_Utility_loadContext` function which is identical.
+
+### Creating a plugin the proper way
+Coming soon!
 
 ## Listing standard plugins
 A common aspect of adding plugin support to your application is setting a configuration file or directory from which plugins are loaded automatically.
