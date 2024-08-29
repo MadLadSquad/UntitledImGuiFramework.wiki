@@ -16,79 +16,41 @@ user $ ./UVKBuildTool --generate <project directory>
 ```
 After that, refresh your CMake project with `cmake ..`!
 
----
-
-Next, in your source file, include the `Modules.hpp` header in your components like this:
-```cpp
-#include <Modules/Modules.hpp>
-```
-
 ## Event safety
-The entire module is flagged as event safe at `post-begin`
+The entire module is flagged as event safe at `any time`.
 
 ## Using the module
 ### Defining your strings for translation
-First we need to define what strings we want to translate, to do this modify your 
-`Config/Translations/translation-base.yaml` file. It should look like this:
-```yaml
-origin-locale: "en_US"
-strings:
-  - "Add strings as members of the array here!"
-```
-under the strings array, put any string you want to translate
+The module is based on the [UntitledI18N](https://github.com/MadLadSquad/UntitledI18N) library. You can find out more about the translation format [here](https://github.com/MadLadSquad/UntitledI18N/wiki/The-translation-format).
 
-### Adding translations
-To add a translation simply add a file under the `Config/Translations/` folder with the standard locale naming scheme, 
-i.e. `bg_BG.yaml` for Bulgarian, `de_DE.yaml` for German, etc
-
-The file should have the following scheme:
-```yaml
-strings:
-  - string: "The quick brown fox jumps over the lazy dog"
-    translation: "Бързата кафява лисица прескача над мързеливото куче"
-```
-Where every translation is an element of the `strings` array and starts with the `key` being the original string in 
-the translation base, and the value being the new key. If a string from the translation base does not exist, 
-the module automatically uses the base string.
+All translations are stored under the `Config/Translations/` directory. When the module is enabled, translations are loaded automatically with the default locale being set to `en_US`.
 
 ### Interacting with the module interface
 The i18n module is under the `I18N` class. It looks like this:
 ```cpp
 class I18N
 {
-    static constexpr const char* getLocaleName(LocaleTypes types, bool bShort = true) noexcept;
-    static LocaleTypes getLocaleID(const FString& str) noexcept;
+public:
+    static void setCurrentLocale(UI18N::LanguageCodes locale) noexcept;
 
-    static const FString& getLocaleString(const FString& original, LocaleTypes locale) noexcept;
-    static LocaleTypes& getCurrentLayout() noexcept;
-    static LocaleTypes& getFallbackLayout() noexcept;
+    static ui18nstring get(const char* id, const std::vector<ui18nstring>& positionalArgs = {}, const ui18nmap<ui18nstring, ui18nstring>& args = {}) noexcept;
+    static void pushVariable(const ui18nstring& name, const ui18nstring& val) noexcept;
+
+    static const std::vector<UI18N::LanguageCodes>& getExistingLocales() noexcept;
+
+    static UI18N::TranslationEngine& getEngine() noexcept;
 };
 ```
+The functions are almost identical to the ones provided by the `TranslationEngine` class in the underlying [UntitledI18N](https://github.com/MadLadSquad/UntitledI18N) library. More info [here](https://github.com/MadLadSquad/UntitledI18N/wiki/Using-the-translation-API).
 
-#### String/LocaleType conversion
-The `getLocaleName` function returns the string representation of a `LocaleTypes` enum. The second argument, 
-`bShort` defaults to `true` and if enabled returns a short locale name, while if false returns a long locale name 
-that you can use for UI.
-
-The `getLocaleID` function converts a locale string in short form to a `LocaleTypes` enum
-
-#### Layouts
-The `getCurrentLayout` function returns a reference to the currently selected translation locale, modifying the value 
-changes the current translation locale. The `getFallbackLayout` function returns a reference to the currently selected 
-fallback translation locale, when a translation isn't found in the current layout, we search the fallback layout for it.
-
-#### Getting localized strings
-To get localized strings, simply call the `getLocaleString` function. There are 2 definitions, both return a constant 
-reference to a string and both receive an initial string. The first defaults to the current layout, while in the second 
-you can also provide an override locale.
-
-#### Additional locale operations
-This interface is only used for dealing with translations of your application, however the C++ standard library 
-provides a lot of utility functions and classes under the `locale` library. When you enable the i18n module, we already 
-include it for you. Check out the reference [here](https://en.cppreference.com/w/cpp/locale).
-
-## Converting between layout schemes and definitions
-Coming soon!
+We also provide a C API that looks like this:
+```cpp
+const char* UImGui_I18N_get(const char* id, char** pargv, size_t pargc, UI18N_Pair* argv, size_t argc);
+void UImGui_I18N_pushVariable(const char* name, const char* val);
+void UImGui_I18N_setCurrentLocale(UI18N_LanguageCodes locale);
+const UI18N_LanguageCodes* UImGui_I18N_getExistingLocales(size_t* size);
+```
+The functions are also identical to the C version of the `TranslationEngine` API. More info [here](https://github.com/MadLadSquad/UntitledI18N/wiki/Using-the-translation-API).
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_I18N_MODULE_ENABLED` macro.
