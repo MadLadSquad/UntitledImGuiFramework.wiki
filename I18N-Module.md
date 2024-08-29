@@ -16,6 +16,13 @@ user $ ./UVKBuildTool --generate <project directory>
 ```
 After that, refresh your CMake project with `cmake ..`!
 
+---
+
+Next, in your source file, include the `Modules.hpp` header in your components like this:
+```cpp
+#include <Modules/Modules.hpp>
+```
+
 ## Event safety
 The entire module is flagged as event safe at `any time`.
 
