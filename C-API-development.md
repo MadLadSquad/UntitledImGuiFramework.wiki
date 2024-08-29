@@ -57,3 +57,8 @@ This is a really common pattern used in places like the `Texture` and `Monitor` 
 ## Dear imgui C API
 The C API for dear imgui we use is based on [dear_bindings](https://github.com/dearimgui/dear_bindings/). 
 Differences in code formatting are listed [here](https://github.com/dearimgui/dear_bindings#generated-code-differences).
+
+To use the dear imgui C API, include `#include <cimgui/cimgui.h>` in your code.
+
+> [!CAUTION]
+> The C++ and C imgui APIs should be included together, as that will cause hundreds of type redefinition compiler errors.
