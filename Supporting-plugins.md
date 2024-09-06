@@ -36,7 +36,10 @@ Next, in the `UImGui_Plugin_attach` function, you need to load the framework con
 Users of the C API also have access to the `UImGui_Utility_loadContext` function which is identical.
 
 ### Creating a plugin the proper way
-Coming soon!
+The best way to create plugins is to use the `create-plugin.sh` script. Running the script, input the name of the plugin and the name of the project you want to extend. After that a directory with the name of the plugin, containing `plugin.cpp` and `CMakeLists.txt` files will be created under the `Projects` directory.
+
+> [!CAUTION]
+> The project name you input should be available under `Projects`!
 
 ## Listing standard plugins
 A common aspect of adding plugin support to your application is setting a configuration file or directory from which plugins are loaded automatically.
