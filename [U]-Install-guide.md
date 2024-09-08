@@ -9,6 +9,20 @@
 - GitLFS
 - Vulkan SDK
 
+After all of this is installed, give yourself symlink permissions. To do that, open `run` and run `secpol.msc`:
+
+![image](https://github.com/user-attachments/assets/3f376774-c1d1-48a5-b695-393e18a19779)
+
+A window like this should open:
+
+![image](https://github.com/user-attachments/assets/3c1f64ba-e0ca-486f-96ed-d1a0521087ad)
+
+Navigate to `Local Policies -> User Rights Assignment` and double-click on the value of `Create symbolic links`:
+
+![image](https://github.com/user-attachments/assets/7b004580-c3a0-4af1-9423-d577aad72e49)
+
+Click on `Add User or Group`. Inside the text box, type in your name and then click `Check Names` for it to auto-complete. Click `Ok`, exit the window, log out and log back in.
+
 ### macOS
 On macOS you need to install homebrew and preferably, Xcode or an IDE, like CLion.
 
