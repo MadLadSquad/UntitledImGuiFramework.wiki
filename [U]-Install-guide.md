@@ -23,6 +23,9 @@ Navigate to `Local Policies -> User Rights Assignment` and double-click on the v
 
 Click on `Add User or Group`. Inside the text box, type in your name and then click `Check Names` for it to auto-complete. Click `Ok`, exit the window, log out and log back in.
 
+> [CAUTION]
+> Setting the security policy and logging in and out is required for the framework to install. Do not take this step lightly.
+
 ### macOS
 On macOS you need to install homebrew and preferably, Xcode or an IDE, like CLion.
 
