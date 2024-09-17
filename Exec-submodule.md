@@ -31,3 +31,6 @@ To check for the module at compile time, use the `UIMGUI_UEXEC_SUBMODULE_ENABLED
 
 Runtime checking can be done using the `uexec` member of the `ModuleSettings` struct. More info can be found 
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+
+## C API
+You can find out more about the [UntitledExec](https://github.com/MadLadSquad/UntitledOpen) library's C API [here](https://github.com/MadLadSquad/UntitledExec/wiki/Usage#c-api-1).
