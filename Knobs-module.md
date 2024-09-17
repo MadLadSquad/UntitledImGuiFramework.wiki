@@ -47,3 +47,6 @@ To check for the module at compile time, use the `UIMGUI_KNOBS_MODULE_ENABLED` m
 
 Runtime checking can be done using the `knobs` member of the `ModuleSettings` struct. More info can be found 
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+
+## C API
+We provide a C API for the knobs module as part of the [cimgui_extra](https://github.com/MadLadSquad/cimgui_extra) project. To use it, simply include `#include <cimgui_extra/cimgui-knobs.h>`.
