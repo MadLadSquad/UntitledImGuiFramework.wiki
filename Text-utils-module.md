@@ -34,3 +34,6 @@ To check for the module at compile time, use the `UIMGUI_TEXT_UTILS_MODULE_ENABL
 
 Runtime checking can be done using the `text_utils` member of the `ModuleSettings` struct. More info can be found 
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+
+## C API
+The [UntitledImGuiTextUtils](https://github.com/MadLadSquad/UntitledImGuiTextUtils) library is bundled with its own C API. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiTextUtils/wiki/C-API).
