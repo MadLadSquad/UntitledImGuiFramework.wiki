@@ -34,6 +34,7 @@ Core:
 | IDE/Compiler      | VS/MSVC     | [Microsoft](https://visualstudio.microsoft.com/) | [Website](https://visualstudio.microsoft.com/)                        |
 | Unix Shell        | Bash        | [GNU](https://www.gnu.org/)                      | [Website](https://www.gnu.org/software/bash/)                         |
 | Toolchain         | Emscripten  | [Emscripten](https://emscripten.org/)            | [Website](https://emscripten.org/)                         |
+| Widget            | cimgui_extra| [MadLadSquad](https://madladsquad.com)           | [GitHub](https://github.com/MadLadSquad/cimgui_extra) |
 
 Single dependency modules:
 
