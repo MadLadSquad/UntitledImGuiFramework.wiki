@@ -34,3 +34,6 @@ The values are the default dear imgui dark theme values.
 The theme format is detailed [here](https://github.com/MadLadSquad/UntitledImGuiTheme/wiki/Theme-format).
 
 The library API is specified [here](https://github.com/MadLadSquad/UntitledImGuiTheme/wiki/Using-the-library#api).
+
+## C API
+More info on the [UntitledImGuiTheme](https://github.com/MadLadSquad/UntitledImGuiTheme) library's C API can be found [here](https://github.com/MadLadSquad/UntitledImGuiTheme/wiki/Using-the-library#c-api).
