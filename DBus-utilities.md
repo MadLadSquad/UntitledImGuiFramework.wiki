@@ -31,3 +31,6 @@ To check for the module at compile time, use the `UIMGUI_OPEN_SUBMODULE_ENABLED`
 
 Runtime checking can be done using the `dbus` member of the `ModuleSettings` struct. More info can be found 
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+
+## C API
+This module does not have a C API, since it adds additional C++ syntax sugar on top of a C library. C users should use the raw `libdbus-1` C library.
