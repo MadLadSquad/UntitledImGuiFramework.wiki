@@ -61,4 +61,7 @@ Differences in code formatting are listed [here](https://github.com/dearimgui/de
 To use the dear imgui C API, include `#include <cimgui/cimgui.h>` in your code.
 
 > [!CAUTION]
-> The C++ and C imgui APIs should be included together, as that will cause hundreds of type redefinition compiler errors.
+> The C++ and C imgui APIs should NOT be included together, as that will cause hundreds of type redefinition compiler errors.
+
+## Dear imgui C modules API
+Some dear imgui widget modules also have a C API. Refer to individual module pages for further instructions.
