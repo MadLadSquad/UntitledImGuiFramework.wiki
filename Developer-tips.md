@@ -1,148 +1,52 @@
-Since MadLadSquad maintains numerous applications, we decided to create this page as tips for developers of 
-non-standard applications.
+This page lists tips many common tasks when developing applications for different platforms
 
-To define a standard application, any application that isn't special i.e. a text editor or calculator
+## Windows
+Coming soon!
 
-## Developing graphical IMs for IBus
-[IBus](https://en.wikipedia.org/wiki/Intelligent_Input_Bus) is an Input Method(from now referred to as an IM) framework for Unix systems. It uses a dbus-like architecture.
+## macOS
+Coming soon!
 
-### Adding the metadata file
-To integrate your project with IBus, create a `<project name here>.xml` file that is similar to this:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<component>
-    <name>org.freedesktop.IBus.UntitledIBusHandwriting</name>
-    <description>The UntitledIBusHandwriting engine</description>
-    <exec>/usr/libexec/UntitledIBusHandwriting --ibus</exec>
-    <version>1.0.0.0</version>
-    <author>MadLadSquad &lt;contact@madladsquad.com&gt;</author>
-    <license>MIT</license>
-    <homepage>https://github.com/MadLadSquad/UntitledIBusHandwriting/</homepage>
-    <textdomain>UntitledIBusHandwriting</textdomain>
+## Freedesktop
+### Installing files in standard directories
+On Unix-based systems, it's really important to make sure you're following the [Filesystem hierarchy standard](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) and [XDG base directory specifications](https://specifications.freedesktop.org/basedir-spec/latest/). You can use the [XDG basedir submodule](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration) for an easy way to get the correct directories.
 
-    <engines>
-        <engine>
-            <name>UntitledIBusHandwriting</name>
-            <language>bg</language>
-            <license>MIT</license>
-            <author>MadLadSquad &lt;contact@madladsquad.com&gt;</author>
-            <icon>/usr/share/UntitledIBusHandwriting/icons/untitled-ibus-handwriting.png</icon>
-            <layout>default</layout>
-            <longname>UntitledIBusHandwriting</longname>
-            <description>The UntitledIBusHandwriting engine</description>
-            <rank>0</rank>
-        </engine>
-    </engines>
+### Desktop files
+When developing an application for freedesktop-based systems, you need a `.desktop` file for it. This file lists metadata, that controls the following:
 
-</component>
-```
-This file defines metadata about your IM, such as the language. This particular example is from the 
-[UntitledIBusHandwriting](https://github.com/MadLadSquad/UntitledIBusHandwriting) repository.
+1. Whether the application can be seen in the menus
+1. What file types the application can open
+1. Name of the application in multiple languages
+1. And more
 
-The XML file should be installed to `$XDG_DATA_DIRS/ibus/component`, which in most cases resolves to 
-`/usr/share/ibus/component`.
+Here is an example desktop file, which details everything about it. After being installed to `/usr/share/applications/` the application will appear in the menus and application search in the desktop.
 
-IBus IMs are stored under `/usr/libexec` so make sure to make a link with of your application to this directory 
-when developing or simply install the binary as a build step.
-
-### Compiling with IBus
-To set up your project, add the following lines between the `Add subdirectories` and `Add compile options` sections 
-of your `CMakeLists.txt` file:
-```cmake
-# Custom section
-include(${CMAKE_ROOT}/Modules/FindPkgConfig.cmake)
-pkg_check_modules(IBus REQUIRED ibus-1.0)
-
-if(IBus_FOUND)
-    include_directories(${IBus_INCLUDE_DIRS})
-    link_directories(${IBus_LIBRARY_DIRS})
-endif(IBus_FOUND)
-```
-They include the pkg-config find function, try to find IBus and if it's found, set the include and link directories to
-contain the files required by IBus
-
-Next, add `${IBus_LIBRARIES}` to the `target_link_libraries` of your project, like this:
-```cmake
-target_link_libraries(UntitledImGuiFramework glfw GLEW OpenGL util pthread yaml-cpp dl freetype vulkan
-        ${IBus_LIBRARIES})
+```desktop
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=UntitledDesktop Session Logout
+GenericName=SessionLogout
+Comment=Allows the user to log out, power off, restart and put the computer to sleep using a GUI
+Icon=ude-session-logout
+TryExec=ude-session-logout
+Exec=ude-session-logout
+Categories=System;Utility;
+Terminal=false
+StartupNotify=false
 ```
 
-### Adding code to deal with IBus
-Now that you have all things set up to build. You can add the IBus code. There are 2 components:
+More information on the [Freedesktop desktop entry specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/index.html#introduction).
 
-1. The IBus callbacks
-1. The IBus initialization code
+### Interacting with the desktop environment
+Many applications may need to interact with the desktop environment as part of their feature set. On Freedesktop systems most interactions between applications go through standardised [DBus](https://en.wikipedia.org/wiki/D-Bus) interfaces. You can enable the [dbus submodule](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/DBus-utilities) to easily communicate over the bus in a type- and memory-safe manner.
 
-### Initialization
-To initialise IBus like the above example, simply use code similar to this:
-```cpp
-void ibusMain(char* executable, bool bIBusAvailable)
-{
-   IBusComponent* component;
-   IBusEngineDesc* desc;
-   static IBusFactory* factory = nullptr;
+There are many standard interfaces, however there are 2 main types:
 
-   // TODO: Make this non-hardcoded and use the relevant variables
-   static constexpr char icondir[4096]= "/usr/share/icons/untitled-ibus-handwriting.png";
+1. Normal interfaces
+1. XDG desktop portals
 
-   ibus_init();
-   bus = ibus_bus_new();
+Normal interfaces and XDG desktop portal interfaces can be very similar, however there are a few differences. For starters, XDG desktop portals were created for applications that were are containerised in environments like [Flatpak](https://en.wikipedia.org/wiki/Flatpak) or [Snaps](https://en.wikipedia.org/wiki/Snap_(software)). They may provide better security features, or may be updated more frequently compared to normal interfaces. On the other hand, they may lack many features that might be a security concern in containerised workflows.
 
-   g_signal_connect(bus, "disconnected", G_CALLBACK(shutdown), nullptr);
+A list of XDG desktop portal interfaces can be found [here](https://flatpak.github.io/xdg-desktop-portal/docs/api-reference.html).
 
-   factory = ibus_factory_new(ibus_bus_get_connection(bus));
-   ibus_bus_request_name(bus, "org.freedesktop.IBus.UntitledIBusHandwriting", 0);
-
-   if (!bIbusAvailable)
-   {
-       char* binaryPath;
-       binaryPath = realpath(executable, nullptr);
-
-       component = ibus_component_new("org.freedesktop.IBus.UntitledIBusHandwriting",
-                                      "The UntitledIBusHandwriting engine", "1.0.0.0", "MIT", "contact@madladsquad.com", "https://github.com/MadLadSquad/UntitledIBusHandwriting/",
-                                      binaryPath, "UntitledIBusHandwriting");
-
-       desc = ibus_engine_desc_new("UntitledIBusHandwriting", "handwrite",
-                                   "The UntitledIBusHandwriting engine", "bg", "MIT",
-                                   "contact@madladsquad.com", icondir, "default");
-
-       ibus_component_add_engine(component, desc);
-       free(binaryPath);
-   }
-   else
-   {
-       component = ibus_component_new("org.freedesktop.IBus.UntitledIBusHandwriting",
-                                      "The UntitledIBusHandwriting engine", "1.0.0.0", "MIT", "contact@madladsquad.com", "https://github.com/MadLadSquad/UntitledIBusHandwriting/",
-                                      "/usr/share/", "UntitledIBusHandwriting");
-   }
-   ibus_bus_register_component(bus, component);
-   ibus_factory_add_engine(factory, "UntitledIBusHandwriting", IBUS_TYPE_CUSTOM_ENGINE);
-   g_object_unref(component);
-   ibus_main();
-}
-```
-The `ibus_main` function is blocking, so make sure to upload this entire function on a separate thread. 
-To exit from the infinite loop created from `ibus_main` call `ibus_quit()`, and after that you can join the thread.
-
-Notice how most of the calls here require parts of the metadata set in the XML file. You can use an additional XML 
-parser to parse the data so that you don't repeat yourself.
-
-The `executable` argument of the function should be the executable path as set in the main function in your program 
-as `argv[0]`. The `bIbusAvailable` boolean is generally set when the application is launched with the `--ibus` argument.
-
-### Setting up the IBus callbacks
-Check out Engine.hpp and Engine.cpp of the [UntitledIBusHandwriting](https://github.com/MadLadSquad/UntitledIBusHandwriting/tree/master/Source) project.
-
-### Setting up the window
-Finally, you have to add additional settings to make the window be compatible with IBus conventions. The properties of 
-the window should be the following:
-
-1. The window should be always on top
-1. The window should not be able to be minimised, maximised, iconified, etc.
-1. The window should not take focus away from the other window, even when events are active
-1. It's preferable that it's not shown on the pager or task bar
-
-On X11, we can use `Window::Platform::setWindowType` to set the type of the window. In our case, 
-`X11_WINDOW_TYPE_SPLASH` fits exactly our description.
-
-We can also call `Window::Platform::setWindowAlwaysOnTop` to set it as always on top.
+A list of normal standardised DBus interfaces can be found [here](https://specifications.freedesktop.org), though they are mixed with other XDG standards.
