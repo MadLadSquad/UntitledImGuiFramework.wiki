@@ -33,7 +33,7 @@ public:
               const std::function<void(void*)>& freeFunc = defaultFreeFunc) noexcept;
 
     // Returns the image buffer
-    [[nodiscard]] const uint32_t& get() const noexcept;
+    [[nodiscard]] uintptr_t get() const noexcept;
 
     // Returns the size of the image
     [[nodiscard]] const FVector2& size() const noexcept;
