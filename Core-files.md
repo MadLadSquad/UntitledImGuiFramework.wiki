@@ -53,6 +53,11 @@ The `Texture` files defined the user-facing `Texture` class.
 This class defines internal code that sets up dear imgui. 
 [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
 
+### Renderer/ImGui/UImGuiExtensions
+This class defines some glue code that integrates dear imgui with our own custom types. They currently implement:
+
+1. `imgui_stdlib` functions for our own custom `FString` type
+
 ### Renderer/GenericRenderer, Renderer/OpenGL, Renderer/Vulkan & Renderer/WebGPU
 The `Renderer/GenericRenderer` folder contains a generic renderer interface, as well as a texturing interface, that are then inherited by the OpenGL, Vulkan and WebGPU renderers respectively.
 
