@@ -19,7 +19,7 @@ Core:
 | Type              | Name        | Developer                                        | Links                                                                 |
 |-------------------|-------------|--------------------------------------------------|-----------------------------------------------------------------------|
 | Font rendering    | Freetype    | Freetype Project                                 | [Website](https://freetype.org/)                                      |
-| OpenGL Loader     | GLEW        | [nigels-com](https://github.com/nigels-com/)     | [GitHub](https://github.com/nigels-com/glew)                          |
+| OpenGL Loader     | GLAD        | [Dav1dde](https://github.com/Dav1dde)            | [GitHub](https://github.com/Dav1dde/glad)                          |
 | Windowing Library | GLFW        | [GLFW Project](https://www.glfw.org/)            | [GitHub](https://github.com/glfw/glfw)                                |
 | GUI Library       | Dear imgui  | [ocornut](https://github.com/ocornut)            | [GitHub](https://github.com/ocornut/imgui)                            |
 | Logging Library   | UntitledLog | [MadLadSquad](https://madladsquad.com)           | [GitHub](https://github.com/MadLadSquad/UntitledLog)                  |
