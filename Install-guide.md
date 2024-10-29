@@ -1,3 +1,24 @@
+## Platform support
+Before we begin, here's a list of the current officially supported platforms:
+
+1. Windows
+1. macOS - Some platform-dependent window functions do not exist
+1. Linux
+   - X11
+   - Wayland - Missing all window platform-dependent functions
+1. WASM - Limited in capabilities
+
+### About WASM's limitations
+As you know Web Assembly, a.k.a. WASM runs inside a web browser, which means it's sandboxed. Moreover, a WASM file relies on JavaScript code for any functionality it doesn't implement itself. This means that the following features of the framework will not work, or will work differently, when targeting WASM:
+
+1. The whole OS module and its submodules are disabled
+1. Vulkan renderer is automatically replaced by the WebGPU renderer
+1. All platform-dependent window functions are unavailable
+1. Much of the window interface itself will not work
+1. Working with the clipboard through code is finicky, as is working with it through user input :/
+1. Plugin support is disabled, since Emscripten requires that all libraries and applications use static linking
+1. The `get*` functions from the Window interface are mostly unavailable
+
 ## Dependencies
 ### Windows
 
@@ -27,7 +48,7 @@ Click on `Add User or Group`. Inside the text box, type in your name and then cl
 > Setting the security policy and logging in and out is required for the framework to install. Do not take this step lightly.
 
 ### macOS
-On macOS you need to install homebrew and preferably, Xcode or an IDE, like CLion.
+On macOS you need to install homebrew and preferably, Xcode, or an IDE like CLion.
 
 The following libraries should be installed using homebrew:
 ```
@@ -73,6 +94,23 @@ sudo pacman -S base-devel cmake git glfw freetype2 yaml-cpp dbus polkit fontconf
 ```sh
 sudo xbps-install git gcc make cmake glfw freetype yaml-cpp dbus polkit fontconfig pkgconf Vulkan-Headers Vulkan-ValidationLayers xorg libX11 libX11-devel yaml-cpp-devel glfw-devel freetype-devel dbus-devel polkit-devel fontconfig-devel
 ```
+
+#### NixOS:
+A note from [Stanislav Vasilev(Madman10K)](https://github.com/Madman10K), the founder of MadLadSquad: As I like to say `Nix arbeitet nix!`. Please don't use this pile of garbage and choose a normal Linux distribution. Unfortunately, however, I am forced to use the framework in a Nix environment for work-related reasons that are confidential. Anyway, if any masochist around here wants to actually use nix, you can run `nix-shell` after cloning the repository.
+
+This should be enough for local development, however we're not planning to add any further support for NixOS in the future. As said previously, consider migrating to a normal Linux system. Some examples include:
+
+1. Debian
+1. Ubuntu
+1. Linux Mint
+1. Fedora
+1. Arch Linux
+1. Gentoo Linux
+1. Void Linux
+1. Linux from scratch
+1. Slackware
+1. RHEL
+1. openSUSE
 
 ## Install
 Steps:
