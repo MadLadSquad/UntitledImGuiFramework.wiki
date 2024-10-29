@@ -1,5 +1,8 @@
 The framework supports targeting [WASM](https://webassembly.org) as a platform. This guide will help you set up everything to be able to easily deploy to WASM.
 
+> [!NOTE]
+> Be aware of the [limitations of WASM](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Install-guide#about-wasms-limitations).
+
 ## Installing Emscripten
 To compile to WASM, you will need to install [Emscripten](https://emscripten.org), which is a toolchain for building C/C++ applications that can run on the web.
 
