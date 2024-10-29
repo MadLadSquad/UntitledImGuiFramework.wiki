@@ -1,3 +1,6 @@
+> [!CAUTION]
+> The OS module and its submodules are not available when targeting WASM
+
 The OS module provides many utility headers and functions for working with the underlying operating system. 
 The module also includes a wide variety of submodules:
 
