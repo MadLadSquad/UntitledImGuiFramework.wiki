@@ -6,7 +6,7 @@
     - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Instance)
     - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
     - [Textures](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Textures)
-    - [Logging]()
+    - [Logging](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Logging)
     - [Unicode support](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Unicode-support)
     - [Additional features](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Additional-features)
     - [Client-side bar](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Client-side-bar)
