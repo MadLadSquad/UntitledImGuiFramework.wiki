@@ -12,6 +12,9 @@ class Renderer
 };
 ```
 
+> [WARNING]
+> The `get*` functions will not produce expected results when targeting WASM
+
 ---
 
 The first function returns a reference to the `RendererData` struct that looks like this:
