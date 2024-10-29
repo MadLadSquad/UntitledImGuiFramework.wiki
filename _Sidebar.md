@@ -1,9 +1,9 @@
 
 - [Home](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Home)
 - Beginner content
-    - [Install guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide)
+    - [Install guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Install-guide)
     - [Creating and using the UI components](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
-    - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
+    - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Instance)
     - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
     - [Textures]()
     - [Unicode support](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Unicode-support)
@@ -20,7 +20,7 @@
         - [Utility](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Utility-interface)
     - [Internal Event safety](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Internal-events-and-event-safety)
     - [Customising the build system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Customising-the-build-system)
-    - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
+    - [Modules system](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system)
         - [I18N](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/I18N-Module)
         - [Plotting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Plotting-module)
         - [Knobs](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Knobs-module)
