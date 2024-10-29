@@ -6,7 +6,7 @@ The `Components` directory has the following files:
 1. `InlineComponent` - Defines the abstract class for inline components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
 1. `WindowComponent` - Defines the abstract class for window components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
 1. `TitlebarComponent` - Defines the abstract class for title bar components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
-1. `Instance` - Defines the base `Instance` class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Instance)
+1. `Instance` - Defines the base `Instance` class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Instance)
 
 ## Core/Events
 The `Events` directory contains the following files:
@@ -36,11 +36,11 @@ The `Core` directory contains the following files:
 
 ## Modules/
 The `Modules` folder contains the modules + `Modules.hpp` which includes all modules. 
-[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system)
+[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system)
 
 ### Modules/Manager
 The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes. 
-[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system), 
+[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system), 
 [Internal Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#modulesmanagermodulesmanager)
 
 ## Renderer

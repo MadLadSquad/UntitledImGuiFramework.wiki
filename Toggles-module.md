@@ -89,7 +89,7 @@ To learn more about this third party library, check out the
 To check for the module at compile time, use the `UIMGUI_TOGGLES_MODULE_ENABLED` macro.
 
 Runtime checking can be done using the `toggles` member of the `ModuleSettings` struct. More info can be found 
-[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
 We provide a C API for the toggles module as part of the [cimgui_extra](https://github.com/MadLadSquad/cimgui_extra) project. To use it, simply include `#include <cimgui_extra/cimgui_toggles.h>`.

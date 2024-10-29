@@ -79,7 +79,7 @@ and you should get the appropriate output logged to the console.
 To check for the module at compile time, use the `UIMGUI_UNDO_MODULE_ENABLED` macro.
 
 Runtime checking can be done using the `undo_redo` member of the `ModuleSettings` struct. More info can be found
-[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
 The undo module contains a C API, which uses the standard C API development principles, as defined 

@@ -41,7 +41,7 @@ To learn more about this third party library, check out the [imspinner GitHub re
 To check for the module at compile time, use the `UIMGUI_SPINNERS_MODULE_ENABLED` macro.
 
 Runtime checking can be done using the `spinners` member of the `ModuleSettings` struct. More info can be found 
-[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
 There is currently no C API for the spinners module.

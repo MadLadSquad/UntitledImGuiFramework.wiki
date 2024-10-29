@@ -34,7 +34,7 @@ Remember that CLI arguments are stored as `argv` and `argc` in the `Instance`(th
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_CLI_PARSER_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `cli_parser` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+Runtime checking can be done using the `cli_parser` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
 More info on the [UntitledCLIParser](https://github.com/MadLadSquad/UntitledCLIParser)'s C API can be found [here](https://github.com/MadLadSquad/UntitledCLIParser/wiki/Usage#c-api-1).

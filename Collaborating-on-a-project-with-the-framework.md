@@ -156,7 +156,7 @@ First, clone the framework:
 ```
 user $ git clone https://github.com/MadLadSquad/UntitledImGuiFramework.git --recursive
 ```
-Make sure all dependencies from the [installation guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Install-guide) are preinstalled.
+Make sure all dependencies from the [installation guide](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Install-guide) are preinstalled.
 
 > [!WARNING]
 > Windows users should make sure their open terminal is running as Administrator for the best possible experience

@@ -34,7 +34,7 @@ The library has already been documented on its own GitHub repo's [wiki](https://
 To check for the module at compile time, use the `UIMGUI_UFONT_UTILS_SUBMODULE_ENABLED` macro.
 
 Runtime checking can be done using the `ufont` member of the `ModuleSettings` struct. More info can be found 
-[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
 More info on the [UntitledFontUtils](https://github.com/MadLadSquad/UntitledFontUtils) library's C API can be found [here](https://github.com/MadLadSquad/UntitledFontUtils/wiki/Usage). The page explains both APIs in one place.

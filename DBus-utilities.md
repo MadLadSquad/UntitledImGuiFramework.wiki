@@ -2,7 +2,7 @@ In this page, we will detail the cross-platform `dbus-utils` module provided by 
 [UntitledDBusUtils](https://github.com/MadLadSquad/UntitledDBusUtils) library.
 
 Runtime checking can be done using the `dbus` member of the `ModuleSettings` struct. More info can be found 
-[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## Enabling in the build system
 To enable it, update your `uvproj.yaml` so that the `dbus` key under `enabled-modules` is set to true like this:
@@ -30,7 +30,7 @@ The library has already been documented on its own GitHub repo's [wiki](https://
 To check for the module at compile time, use the `UIMGUI_OPEN_SUBMODULE_ENABLED` macro.
 
 Runtime checking can be done using the `dbus` member of the `ModuleSettings` struct. More info can be found 
-[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
 This module does not have a C API, since it adds additional C++ syntax sugar on top of a C library. C users should use the raw `libdbus-1` C library.

@@ -63,4 +63,4 @@ The functions are also identical to the C version of the `TranslationEngine` API
 To check for the module at compile time, use the `UIMGUI_I18N_MODULE_ENABLED` macro.
 
 Runtime checking can be done using the `i18n` member of the `ModuleSettings` struct. More info can be found 
-[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).

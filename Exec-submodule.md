@@ -1,6 +1,6 @@
 In this page, we will detail the cross-platform exec module provided by our own [UntitledExec](https://github.com/MadLadSquad/UntitledExec) library.
 
-Runtime checking can be done using the `uexec` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+Runtime checking can be done using the `uexec` member of the `ModuleSettings` struct. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## Enabling in the build system
 To enable it, update your `uvproj.yaml` so that the `uexec` key under `enabled-modules` is set to true like this:
@@ -30,7 +30,7 @@ they're not relevant.
 To check for the module at compile time, use the `UIMGUI_UEXEC_SUBMODULE_ENABLED` macro.
 
 Runtime checking can be done using the `uexec` member of the `ModuleSettings` struct. More info can be found 
-[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
 You can find out more about the [UntitledExec](https://github.com/MadLadSquad/UntitledOpen) library's C API [here](https://github.com/MadLadSquad/UntitledExec/wiki/Usage#c-api-1).

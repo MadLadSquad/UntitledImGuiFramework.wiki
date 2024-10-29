@@ -30,7 +30,7 @@ can be skipped, as they are not relevant. All compile options are turned on
 To check for the module at compile time, use the `UIMGUI_XDG_BASEDIR_SUBMODULE_ENABLED` macro.
 
 Runtime checking can be done using the `xdg` member of the `ModuleSettings` struct. More info can be found 
-[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BU%5D-Using-the-modules-system#modules-interface-and-config).
+[here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
 You can find out more about the [UntitledXDGBasedir](https://github.com/MadLadSquad/UnititledXDGBasedir) library's C API [here](https://github.com/MadLadSquad/UntitledXDGBasedir/wiki/Using-the-library#c-api-1).
