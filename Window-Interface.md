@@ -116,7 +116,7 @@ public:
 The functions are self-explanatory in what they do. However, we have to make some distinctions.
 
 > [!WARNING]
-> Some functions, including the entirety of the platform-specific parts of the interface will not work on Wayland
+> Some functions, including the entirety of the platform-specific parts of the interface will not work on Wayland, and on WASM.
 
 ## Notable functions
 The following functions are notable.
@@ -148,7 +148,7 @@ and the second is the UTF-8 error string.
 1. `Platform::getWindowID` - Returns the ID of the current window. Currently, this is only supported on X11, Win32 & macOS.
 
 > [!CAUTION]
-> None of these functions currently work under Wayland!
+> None of these functions currently work under Wayland, or WASM!
 
 ### Setting the X11 window type:
 The `Platform::setWindowType` function takes a C string that defines an X11 semantic window type as defined on 
