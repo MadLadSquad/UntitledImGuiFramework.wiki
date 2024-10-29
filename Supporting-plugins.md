@@ -4,7 +4,7 @@ Some applications may want to give the user the option to install third-party pl
 > As with all code binaries, the plugins need to be compiled individually for each platform and they may need to be compiled with the same version of the framework, as the application.
 
 > [!WARNING]
-> Due to limitations enforced by Emscripten, module support is unavailable when targeting WASM
+> Due to limitations, enforced by Emscripten, module support is unavailable when targeting WASM.
 
 ## Creating a plugin
 ### Minimum requirements
