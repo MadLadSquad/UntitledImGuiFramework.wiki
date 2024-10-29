@@ -20,7 +20,7 @@ As you know Web Assembly, a.k.a. WASM runs inside a web browser, which means it'
 1. Much of the window interface itself will not work
 1. Working with the clipboard through code is finicky, as is working with it through user input :/
 1. Plugin support is disabled, since Emscripten requires that all libraries and applications use static linking
-1. The `get*` functions from the Window interface are mostly unavailable
+1. The `get*` functions from the renderer interface are mostly unavailable
 
 ## Dependencies
 ### Windows
