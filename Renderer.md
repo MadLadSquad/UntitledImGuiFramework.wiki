@@ -12,7 +12,7 @@ class Renderer
 };
 ```
 
-> [WARNING]
+> [!WARNING]
 > The `get*` functions will not produce expected results when targeting WASM
 
 ---
