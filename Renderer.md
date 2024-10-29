@@ -35,7 +35,7 @@ The `saveSettings` function saves the settings in this struct to the Renderer co
 All functions after that, return information fetched from the Graphics API about your GPU, like the driver version or API version.
 
 > [!NOTE]
-> `bVulkan` is also set to `true` when using the WebGPU renderer when targeting WASM
+> When targeting WASM, the `bVulkan` boolean is used for enabling/disabling the WebGPU renderer.
 
 ### Settings
 The settings for the renderer are stored at `Config/Core/Renderer.yaml`, which looks like this:
