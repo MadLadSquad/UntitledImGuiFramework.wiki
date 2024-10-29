@@ -139,7 +139,7 @@ Additionally, because the C API uses functions instead of a class with members, 
 managed by the user. This is why, all functions part of the Texture C API take `UImGui_CTexture*` as their first 
 argument. Therefore, to create a texture in the C API, you need the following code:
 ```cpp
-UImGui_CTexture* texture = UImGui_Texture_init("your-texture-here.png");
+UImGui_CTexture* texture = UImGui_Texture_init("your-texture-here.png", true);
 ... // load texture here
 ```
 
