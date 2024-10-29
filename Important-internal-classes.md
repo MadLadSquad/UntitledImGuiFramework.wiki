@@ -248,7 +248,7 @@ class GenericTexture
 public:
     GenericTexture() noexcept = default;
 
-    virtual void init(String location) noexcept = 0;
+    virtual void init(String location, bool bFiltered) noexcept = 0;
 
     virtual void* get() noexcept = 0;
     virtual void load(void* data, FVector2 size, uint32_t depth, bool bFreeImageData,
