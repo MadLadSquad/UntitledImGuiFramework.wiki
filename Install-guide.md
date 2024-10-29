@@ -8,6 +8,9 @@ Before we begin, here's a list of the current officially supported platforms:
    - Wayland - Missing all window platform-dependent functions
 1. WASM - Limited in capabilities
 
+### Wayland issues
+Currently we have not implemented most platform-dependent windowing functions for Wayland, due to it being "usable" but not development-ready as of now. Parts of the window interface may also be broken on Wayland.
+
 ### About WASM's limitations
 As you know Web Assembly, a.k.a. WASM runs inside a web browser, which means it's sandboxed. Moreover, a WASM file relies on JavaScript code for any functionality it doesn't implement itself. This means that the following features of the framework will not work, or will work differently, when targeting WASM:
 
