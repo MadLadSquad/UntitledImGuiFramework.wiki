@@ -20,13 +20,13 @@ public:
      * @param file - The name of the image file to be loaded
      * @note Event Safety - Post-begin
      */
-    Texture(String file) noexcept;
+    Texture(String file, bool bFiltered = true) noexcept;
     
     /**
      * @brief Equivalent to calling the constructor
      * @note Event Safety - Post-begin
      */
-    void init(String file) noexcept;
+    void init(String file, bool bFiltered = true) noexcept;
 
     // Event Safety - Post-begin
     void load(void* data = nullptr, uint32_t x = 0, uint32_t y = 0, uint32_t depth = 0, bool bFreeImageData = true,
@@ -53,14 +53,16 @@ to use the `Texture` class to load images into dear imgui simply initialise the 
 Texture texture;
 texture.init("image.png");
 ```
-or simply like this:r
+or simply like this:
 ```cpp
 Texture texture("image.png");
 ```
 This will only set the image file location.
 
+You can also override the default argument of `bFiltered` for both the `init` function and the constructor to control whether the texture should be filtered, or should be left as is.
+
 > [!CAUTION]
-> Calls to the `init` function or the explicit single-argument constructor should be done after the renderer is started, preferably in any events like `begin` and after
+> Calls to the `init` function or the 2-argument constructor should be done after the renderer is started, preferably in any events like `begin` and after
 
 Next, to load the image, call `load` without any arguments.
 
