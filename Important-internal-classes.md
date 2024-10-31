@@ -236,6 +236,8 @@ public:
     virtual void ImGuiInit() noexcept = 0;
     virtual void ImGuiRenderData() noexcept = 0;
 
+    virtual void waitOnGPU() noexcept = 0; // This is only used for Vulkan, because there we have to wait on everything to render before freeing resources
+
     virtual ~GenericInternalRenderer() noexcept = default;
 };
 ```
