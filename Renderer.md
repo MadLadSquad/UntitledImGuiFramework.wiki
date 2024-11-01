@@ -24,8 +24,6 @@ struct RendererData
     bool bVulkan = false;               // Enables the vulkan submodule
     bool bUsingVSync = true;            // Enables V-Sync, defaults to true
     uint32_t msaaSamples = 8;           // The number of samples for MSAA, supersampling
-    bool bSampleRateShading = false;    // A boolean that if set to true enables sample rate shading, simply MSAA on shaders
-    float sampleRateShadingMult = 0.0f; // Multiplier for sample rate shading, the higher = less performance but more quality
 };
 ```
 You can see descriptions in the code comments above. It is defined as part of the C API under `C/Internal/RendererData.h`.
@@ -42,9 +40,7 @@ The settings for the renderer are stored at `Config/Core/Renderer.yaml`, which l
 ```yaml
 vulkan: false                
 v-sync: false                
-msaa-samples: 8              
-sample-rate-shading: false   
-sample-rate-shading-mult: 0.1
+msaa-samples: 8
 ```
 And corresponds directly to the `RendererData` struct documented above.
 
