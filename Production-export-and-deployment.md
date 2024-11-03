@@ -196,7 +196,7 @@ The `<staging prefix>` argument is used by Ports-based package managers that ins
 [MadLadSquad](https://madladsquad.com) maintains the following package repositories that you can use as a reference for your own applications:
 
 1. Gentoo: [UntitledDesktopOverlay](https://github.com/MadLadSquad/UntitledDesktopOverlay)
-1. Arch linux PKGBUILDs - Coming soon!
+1. Arch linux PKGBUILDs: [AUR page](https://aur.archlinux.org/packages?SeB=m&K=MadLadSquad)
 1. Debian & derivatives - Coming soon!
 1. RPM - Coming soon!
 1. Flatpak - Coming soon!
