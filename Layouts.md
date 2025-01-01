@@ -22,8 +22,8 @@ One can also programmatically access these 3 settings, as well as deal with manu
 class Layouts
 {
 public:
-    static bool& loadLayout() noexcept;
-    static bool& saveLayout() noexcept;
+    static bool& getLoadLayout() noexcept;
+    static bool& getSaveLayout() noexcept;
     static FString& layoutLocation() noexcept;
 
     static void loadLayout(String layout) noexcept;
