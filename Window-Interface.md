@@ -22,7 +22,6 @@ public:
 
     static FString& name() noexcept;
     static FString& iconLocation() noexcept;
-    static FString& layoutLocation() noexcept;
 
     static void saveSettings(bool bSaveKeybinds) noexcept;
 
