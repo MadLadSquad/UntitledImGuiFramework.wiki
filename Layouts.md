@@ -19,7 +19,7 @@ These settings affect the following:
 ## Interface
 One can also programmatically access these 3 settings, as well as deal with manually loading and saving layouts through the `Layout` interface:
 ```cpp
-class Layout
+class Layouts
 {
 public:
     static bool& loadLayout() noexcept;
