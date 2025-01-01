@@ -17,7 +17,7 @@ These settings affect the following:
 1. `save-layout` - Whether to automatically save any changes to the layout file(defaults to `true` if not set)
 
 ## Interface
-One can also programmatically access these 3 settings, as well as deal with manually loading and saving layouts through the `Layout` interface:
+One can also programmatically access these 3 settings, as well as deal with manually loading and saving layouts through the `Layouts` interface:
 ```cpp
 class Layouts
 {
