@@ -27,10 +27,11 @@ Next, in your source file, include the `Modules.hpp` like this:
 The entire module is flagged as event safe at `All ready`.
 
 ## Testing out the module
-When the theming module is enabled, the framework will automatically load the theme under 
-`Config/Theme/default.theme.yaml`. This theme contains all fields that can be changed. 
-The values are the default dear imgui dark theme values.
+When the theming module is enabled, the framework will automatically try to load the theme specified in the `theme-location` key of the `Modules.yaml` file. If the string is empty, or is set to `nullptr` from your code, the theme will not be loaded.
 
+The `theme-location` string is prefixed by `<Application config location>/Theme/` and postfixed with `.theme.yaml`, so if trying to load `default` the library will attempt to load `<Application config location>/Theme/default.theme.yaml`.
+
+## More information
 The theme format is detailed [here](https://github.com/MadLadSquad/UntitledImGuiTheme/wiki/Theme-format).
 
 The library API is specified [here](https://github.com/MadLadSquad/UntitledImGuiTheme/wiki/Using-the-library#api).
