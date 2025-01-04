@@ -42,6 +42,11 @@ static void shutdown() noexcept;
 std::vector<FString> arguments;
 int argc;
 char** argv;
+
+// Application metadata from uvproj.yaml. Check out this page for more info: https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure#the-uvprojyaml-file
+FString applicationName;
+FString applicationVersion;
+FString engineVersion;
 ```
 Additionally, the `InitInfo` struct looks like this:
 ```cpp
