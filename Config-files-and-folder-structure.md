@@ -25,6 +25,25 @@ Additionally, every project contains those additional files and folders:
 - `CMakeLists.txt` - The CMake project file
 - `uvproj.yaml` - Your project's config
 
+## The `uvproj.yaml` file
+The `uvproj.yaml` file contains metadata for the project, such as:
+
+1. The application name
+1. The application version
+1. The engine version. Can be the version of the framework, or another version identifier for another base library you use on top of the framework
+1. A list of enabled modules. [Further documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system).
+1. A list of production installation instructions. [Further documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment).
+1. Production export build modes. [Further documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment)
+
+The most basic configuration looks like this:
+```yaml
+name: "UntitledGameSystemManager"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+```
+This basic information can be fetched through 
+
+
 ## Config files
 The config files are located under the `Config` folder, which itself contains 2 directories, `Core` and `Translation`.
 
