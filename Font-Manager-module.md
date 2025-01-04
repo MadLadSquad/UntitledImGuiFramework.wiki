@@ -1,5 +1,5 @@
 In this page, we will detail the cross-platform `ufont` module provided by our own 
-[UntitledFontUtils](https://github.com/MadLadSquad/UntitledFontUtils) library. This module adds a number of utility functions that makes
+[UntitledFontManager](https://github.com/MadLadSquad/UntitledFontManager) library. This module adds a number of utility functions that makes
 it easy to provide your users with the following:
 
 1. A list of the currently available system fonts
@@ -28,7 +28,7 @@ After that, refresh your CMake project with `cmake ..`!
 The entire module is flagged as event safe at `Any time`.
 
 ## Using the library
-The library has already been documented on its own GitHub repo's [wiki](https://github.com/MadLadSquad/UntitledFontUtils/wiki/Home).
+The library has already been documented on its own GitHub repo's [wiki](https://github.com/MadLadSquad/UntitledFontManager/wiki/Home).
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_UFONT_UTILS_SUBMODULE_ENABLED` macro.
@@ -37,4 +37,4 @@ Runtime checking can be done using the `ufont` member of the `ModuleSettings` st
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
-More info on the [UntitledFontUtils](https://github.com/MadLadSquad/UntitledFontUtils) library's C API can be found [here](https://github.com/MadLadSquad/UntitledFontUtils/wiki/Usage). The page explains both APIs in one place.
+More info on the [UntitledFontManager](https://github.com/MadLadSquad/UntitledFontManager) library's C API can be found [here](https://github.com/MadLadSquad/UntitledFontManager/wiki/Usage). The page explains both APIs in one place.
