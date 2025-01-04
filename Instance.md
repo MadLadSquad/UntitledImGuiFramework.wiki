@@ -47,6 +47,8 @@ char** argv;
 FString applicationName;
 FString applicationVersion;
 FString engineVersion;
+
+void reloadApplicationMetadata() noexcept;
 ```
 Additionally, the `InitInfo` struct looks like this:
 ```cpp
