@@ -12,7 +12,7 @@ Here is a list of the documentation for the different modules:
 - OS
     - [Opening URLs and using file pickers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Opening-URLs-and-using-file-pickers)
     - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
-    - Fonts
+    - [Fonts](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Font-Manager-module)
     - Unix
         - [DBus utilities](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/DBus-utilities)
         - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
