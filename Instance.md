@@ -90,3 +90,6 @@ The entire module is flagged as event safe at `Any time`, except for the followi
 
 1. `getComponentByIDs()` - `Post-startup`
 1. `onEventConfigureStyle` - `GUI`
+
+> [!TIP]
+> The application metadata strings from `uvproj.yaml` are listed as `post-construct`, but can actually become `Any time`, as long as you call `UImGui::Instance::reloadApplicationMetadata` after you've set up your [directory strings](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#directory-strings).
