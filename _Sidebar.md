@@ -35,7 +35,7 @@
         - [OS](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-module)
             - [Opening URLs and using file pickers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Opening-URLs-and-using-file-pickers)
             - [Exec integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Exec-submodule)
-            - [System fonts integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Font-Utils-module)
+            - [System fonts integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Font-Manager-module)
             - Unix
                 - [DBus utilities](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/DBus-utilities)
                 - [XDG integration](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration)
