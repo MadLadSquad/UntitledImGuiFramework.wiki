@@ -41,8 +41,12 @@ name: "UntitledGameSystemManager"
 version: "1.0.0.0"
 engine-version: "1.0.0.0"
 ```
-This basic information can be fetched through 
+This basic information can be fetched through the Instance. More information can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Instance#symbols-that-belong-to-the-instance).
 
+> [!TIP]
+> If you want to reliably check the version of the framework, you can use the `UIMGUI_FRAMEWORK_VERSION` and `UIMGUI_FRAMEWORK_VERSION_NUMERIC` compiler definitions. You can use `UIMGUI_FRAMEWORK_VERSION_NUMERIC` for easy comparison in macro `#if` conditions.
+>
+> Versions are converted to base 10 integers with any leading zeroes being removed. For example: `0.9.9.7` becomes `997`, and `1.0.0.0` becomes `1000`
 
 ## Config files
 The config files are located under the `Config` folder, which itself contains 2 directories, `Core` and `Translation`.
