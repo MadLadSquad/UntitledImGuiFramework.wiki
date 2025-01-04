@@ -15,6 +15,8 @@ When developing an application for freedesktop-based systems, you need a `.deskt
 
 1. Whether the application can be seen in the menus
 1. What file types the application can open
+1. The icon of the application on some desktop environments(for example, GNOME)
+1. Right-click items on the dock/taskbar
 1. Name of the application in multiple languages
 1. And more
 
@@ -33,9 +35,13 @@ Exec=ude-session-logout
 Categories=System;Utility;
 Terminal=false
 StartupNotify=false
+StartupWMClass=ude-session-logout
 ```
 
 More information on the [Freedesktop desktop entry specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/index.html#introduction).
+
+> [!TIP]
+> Always set the `StartupWMClass` property of the desktop file to your application's binary name, as set in the [uvproj.yaml file](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure#the-uvprojyaml-file). This makes some desktop environments, like GNOME, to use the correct icon for your application's window.
 
 ### Interacting with the desktop environment
 Many applications may need to interact with the desktop environment as part of their feature set. On Freedesktop systems most interactions between applications go through standardised [DBus](https://en.wikipedia.org/wiki/D-Bus) interfaces. You can enable the [dbus submodule](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/DBus-utilities) to easily communicate over the bus in a type- and memory-safe manner.
