@@ -4,7 +4,15 @@ This page lists tips many common tasks when developing applications for differen
 Coming soon!
 
 ## macOS
-Coming soon!
+### Introduction to application bundles
+Since macOS is Unix-based, the default installation directories set in the [UVKBuildTool](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components#a-swift-introduction-to-the-uvkbuildtool) are set to the standard Unix directories.
+
+This is fine for utility applications, that you do not want to be discoverable in application menus, however, if your application is made to be used by generic users, you will need to implement an application bundle.
+
+An [application bundle](https://en.wikipedia.org/wiki/Bundle_(macOS)#Application_bundles) is a special type of folder that contains your application's binaries and some additional metadata. These application bundles are installed to the `/Applications` folder and have the `.app` extension.
+
+These bundles can then be further archived into the familiar `.dmg` format, where they can then be distributed to users on your website, an app store, or a package manager, like [Homebrew](https://brew.sh).
+
 
 ## Freedesktop
 ### Installing files in standard directories
