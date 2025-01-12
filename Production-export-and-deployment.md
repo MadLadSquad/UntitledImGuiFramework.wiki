@@ -6,6 +6,12 @@ This part of the page expects full knowledge of the
 page.
 
 ## Unix and macOS
+
+> [!CAUTION]
+> On macOS, the framework can also be shipped as an application bundle, which uses its own special folder structure that ignores the FHS. 
+>
+> Distributing your application as an application bundle is the only way to distribute your application, unless it's made to only be invoked from the command line. More information can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-Integration-tips#macos).
+
 On Unix systems, the 
 [FHS(Filesystem Hierarchy Standard)](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) 
 defines installation directories. The following directories are of interest:
