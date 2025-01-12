@@ -14,7 +14,7 @@ An [application bundle](https://en.wikipedia.org/wiki/Bundle_(macOS)#Application
 These bundles can then be further archived into the familiar `.dmg` format, where they can then be distributed to users on your website, an app store, or a package manager, like [Homebrew](https://brew.sh).
 
 ### Enabling the creation of application bundles
-In order to enable the creation of application bundles, you need to modify your `uvproj.yaml` file to enable bundling, and optionally, automatic packaging in `.dmg` format.
+In order to enable the creation of application bundles, you need to modify your `uvproj.yaml` file to enable bundling.
 
 Here is an example that enables both bundling, and packaging:
 ```yaml
@@ -26,7 +26,6 @@ build-mode-vendor: true
 system-wide: false
 macos:
   bundle: true
-  package: true
 ```
 > [!CAUTION]
 > Application bundles are self-contained which means that some settings in your `uvproj.yaml` file might not behave as expected:
@@ -121,7 +120,7 @@ When building the bundle, the UVKBuildTool will try to create an icon set and in
 > This is caused by Finder and other system UI, having updated the applications database, before your build system could fully install everything in `/Applications`, leading these application to believe that your application is corrupt in some way.
 
 ### Packaging as a `.dmg` installer
-Coming soon!
+Creating `.dmg` installers for your application is out of the scope of the framework's build system, due to the many options and edge-cases that need to be handled. Check out a project like [create-dmg](https://github.com/create-dmg/create-dmg) for a nice CLI utility for creating `.dmg` installers.
 
 ## Freedesktop
 ### Installing files in standard directories
