@@ -45,8 +45,8 @@
     - [Understanding the library layout](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Understanding-the-framework-library-layout)
     - [Compilation mode modifiers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Project-compilation-mode-modifiers)
     - [Supporting plugins](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Supporting-plugins)
-    - [OS integration tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-Integration-tips)
     - [Production export and deployment](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment)
+    - [OS integration tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-Integration-tips)
     - [Targeting WASM](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Targeting-WASM)
 - Developer and contributor resources
     - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
