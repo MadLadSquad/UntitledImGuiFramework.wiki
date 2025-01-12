@@ -90,6 +90,9 @@ Now that you have enabled bundling, you need to set up your `info.plist` file. S
 ```
 This file is installed automatically when targeting an application bundle.
 
+> [!TIP]
+> The `Info.plist` file can also be used to define the types of files your application can open.
+
 ### Configuring your icon
 Application bundles require icons to be in the `.icns` format. In order to generate such a file for your application, you can use `iconutil`, which is a standard utility that should already be installed on your system.
 
