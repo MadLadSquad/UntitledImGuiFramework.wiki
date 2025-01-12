@@ -205,4 +205,3 @@ The `<staging prefix>` argument is used by Ports-based package managers that ins
 1. Arch linux PKGBUILDs: [AUR page](https://aur.archlinux.org/packages?SeB=m&K=MadLadSquad)
 1. Debian & derivatives - Coming soon!
 1. RPM - Coming soon!
-1. Flatpak - Coming soon!
