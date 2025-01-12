@@ -7,12 +7,113 @@ Coming soon!
 ### Introduction to application bundles
 Since macOS is Unix-based, the default installation directories set in the [UVKBuildTool](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components#a-swift-introduction-to-the-uvkbuildtool) are set to the standard Unix directories.
 
-This is fine for utility applications, that you do not want to be discoverable in application menus, however, if your application is made to be used by generic users, you will need to implement an application bundle.
+This is fine for utility applications, that you do not want to be discoverable in application menus, however, if your application is made to be used by normal users, you will need to implement an application bundle.
 
 An [application bundle](https://en.wikipedia.org/wiki/Bundle_(macOS)#Application_bundles) is a special type of folder that contains your application's binaries and some additional metadata. These application bundles are installed to the `/Applications` folder and have the `.app` extension.
 
 These bundles can then be further archived into the familiar `.dmg` format, where they can then be distributed to users on your website, an app store, or a package manager, like [Homebrew](https://brew.sh).
 
+### Enabling the creation of application bundles
+In order to enable the creation of application bundles, you need to modify your `uvproj.yaml` file to enable bundling, and optionally, automatic packaging in `.dmg` format.
+
+Here is an example that enables both bundling, and packaging:
+```yaml
+name: "UImGuiDemo"
+version: "1.0.0.0"
+engine-version: "1.0.0.0"
+build-mode-static: false
+build-mode-vendor: true
+system-wide: false
+macos:
+  bundle: true
+  package: true
+```
+> [!CAUTION]
+> Application bundles are self-contained which means that some settings in your `uvproj.yaml` file might not behave as expected:
+>
+> 1. Compilation is always in vendored mode, because your application can only rely on the OS libraries
+> 1. The framework is always going to be installed, for the same reason
+
+### Setting up an `info.plist` file
+Now that you have enabled bundling, you need to set up your `info.plist` file. Since release v0.9.9.8 of the framework each newly created project should have the `macOS` folder containing an `info.plist` file. Example:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Application Metadata -->
+    <key>CFBundleName</key>
+    <string>UImGuiDemo</string>
+
+    <key>CFBundleDisplayName</key>
+    <string>UntitledImGuiFramework Demo</string>
+
+    <key>CFBundleIdentifier</key>
+    <string>com.madladsquad.UImGuiDemo</string>
+
+    <key>CFBundleVersion</key>
+    <string>1.0</string>
+
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+
+    <!-- Executable -->
+    <key>CFBundleExecutable</key>
+    <string>UImGuiDemo</string>
+
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+
+    <!-- Icon -->
+    <key>CFBundleIconFile</key>
+    <string>example-icon</string>
+
+    <!-- Minimum macOS Version -->
+    <key>LSMinimumSystemVersion</key>
+    <string>12.0.0</string>
+
+    <!-- High Resolution Support -->
+    <key>NSHighResolutionCapable</key>
+    <true/>
+
+    <!-- Application Category -->
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+
+    <!-- Security Configuration -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+</dict>
+</plist>
+```
+This file is installed automatically when targeting an application bundle.
+
+### Configuring your icon
+Application bundles require icons to be in the `.icns` format. In order to generate such a file for your application, you can use `iconutil`, which is a standard utility that should already be installed on your system.
+
+To package your icons, do the following:
+
+1. Create a folder named `<application name>.iconset` 
+1. Add your icon at different sizes, so that your folder's structure looks like this:
+   ```
+   AppIcon.iconset/
+   ├── icon_16x16.png
+   ├── icon_16x16@2x.png
+   ├── icon_32x32.png
+   ├── icon_32x32@2x.png
+   ├── icon_128x128.png
+   ├── icon_128x128@2x.png
+   ├── icon_256x256.png
+   ├── icon_256x256@2x.png
+   ├── icon_512x512.png
+   ├── icon_512x512@2x.png
+   ```
+1. After that, run `iconutil -c icns AppIcon.iconset` to generate an `AppIcon.icns` file
+
+When building the bundle, the UVKBuildTool will try to create an icon set and install it correctly as `App.app/Contents/Resources/App.icns`.
 
 ## Freedesktop
 ### Installing files in standard directories
