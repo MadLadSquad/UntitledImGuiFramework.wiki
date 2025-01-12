@@ -115,6 +115,14 @@ To package your icons, do the following:
 
 When building the bundle, the UVKBuildTool will try to create an icon set and install it correctly as `App.app/Contents/Resources/App.icns`.
 
+> [!TIP]
+> Sometimes, during local development and testing, you may encounter an issue, where the application displays the correct item in the application drawer when opened, but it doesn't, in other places, such as Finder. This can usually be solved by either restarting Finder using `killall Finder`, or by restarting your computer.
+>
+> This is caused by Finder and other system UI, having updated the applications database, before your build system could fully install everything in `/Applications`, leading these application to believe that your application is corrupt in some way.
+
+### Packaging as a `.dmg` installer
+Coming soon!
+
 ## Freedesktop
 ### Installing files in standard directories
 On Unix-based systems, it's really important to make sure you're following the [Filesystem hierarchy standard](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) and [XDG base directory specifications](https://specifications.freedesktop.org/basedir-spec/latest/). You can use the [XDG basedir submodule](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/XDG-Basedir-integration) for an easy way to get the correct directories.
