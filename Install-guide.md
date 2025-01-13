@@ -12,7 +12,7 @@ Before we begin, here's a list of the current officially supported platforms:
 Currently we have not implemented most platform-dependent windowing functions for Wayland, due to it being "usable" but not development-ready as of now. Parts of the window interface may also be broken on Wayland.
 
 ### About WASM's limitations
-As you know Web Assembly, a.k.a. WASM runs inside a web browser, which means it's sandboxed. Moreover, a WASM file relies on JavaScript code for any functionality it doesn't implement itself. This means that the following features of the framework will not work, or will work differently, when targeting WASM:
+As you know Web Assembly, a.k.a. WASM, runs inside a web browser, which means it's sandboxed. Moreover, a WASM file relies on JavaScript code for any functionality it doesn't implement itself. This means that the following features of the framework will not work, or will work differently when targeting WASM:
 
 1. The whole OS module and its submodules are disabled
 1. Vulkan renderer is automatically replaced by the WebGPU renderer
@@ -99,21 +99,10 @@ sudo xbps-install git gcc make cmake glfw freetype yaml-cpp dbus polkit fontconf
 ```
 
 #### NixOS:
-A note from [Stanislav Vasilev(Madman10K)](https://github.com/Madman10K), the founder of MadLadSquad: As I like to say `Nix arbeitet nix!`. Please don't use this pile of garbage and choose a normal Linux distribution. Unfortunately, however, I am forced to use the framework in a Nix environment for work-related reasons that are confidential. Anyway, if any masochist around here wants to actually use nix, you can run `nix-shell` after cloning the repository.
+This paragraph is for some of the confused users of the Nix package manager or NixOS operating system. Please note that using Nix is only supported for local development by running `nix-shell`. Further Nix support will not be added, due to the complexity of their non-standard packaging system that breaks every application it touches.
 
-This should be enough for local development, however we're not planning to add any further support for NixOS in the future. As said previously, consider migrating to a normal Linux system. Some examples include:
-
-1. Debian
-1. Ubuntu
-1. Linux Mint
-1. Fedora
-1. Arch Linux
-1. Gentoo Linux
-1. Void Linux
-1. Linux from scratch
-1. Slackware
-1. RHEL
-1. openSUSE
+Nix support is not planned. We have first-hand experience developing and maintaining packages with semi-complex build systems for Nix and have seen
+that it has mainly been a burden to us, and a huge time-sink.
 
 ## Install
 Steps:
