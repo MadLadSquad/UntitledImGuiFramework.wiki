@@ -1,7 +1,43 @@
 This page lists tips many common tasks when developing applications for different platforms
 
 ## Windows
-Coming soon!
+### Introduction to resource files
+Resource files in Windows are special scripts that can be used to set different resources for your application, such as icons, cursors, string tables, etc.
+
+The main use for a resource file in your application will mainly be setting the application's icon. They are capable of much more, but most of the time you'd find it easier and more practical to use the framework's facilities, such as the i18n module for localisation.
+
+Here is the most basic example of a resource file:
+```
+#include "resource.h"
+
+IDI_APP_ICON ICON "Icon.ico"
+```
+This resource file, as well as `resource.h` can be found under the `Config/Resources/` folder. More information on resources can be found [here](https://learn.microsoft.com/en-us/windows/win32/menurc/introduction-to-resources).
+
+> [!WARNING]
+> When editing `resource.h` you might encounter an error citing an unexpected end of line. To fix it simply add an empty line at the bottom of the file.
+
+### Creating a `.ico` application icon
+As said in the previous paragraph, icons in resource files are in the `.ico` format, which is similar to the Apple `.icns` format, by their ability to store images of multiple sizes in a single icon file.
+
+> [!TIP]
+> The image names in `Config/Resources/Icon.iconset` are completely compatible with `.ico` files, so it's best you put all your icons there and reuse them for macOS and Windows
+
+In order to create a `.ico` file, install [ImageMagick](https://imagemagick.org/script/download.php#windows), which is a utility for converting between different image formats.
+
+Using the following command you can generate a `.ico` file in your `Config/Resources` directory:
+```
+user $ cd Config/Resources/Icon.iconset/
+user $ magick *.png Icon.ico && mv Icon.ico ../
+```
+
+> [!TIP]
+> If ImageMagick is detected on your system, the build scripts will automatically try to compile your 
+
+### Setting the types of files your application can open
+Unlike on macOS, or Linux, where such settings are stored in a per-application file, on Windows, you have to write to the registry. [Stack overflow question for more information](https://stackoverflow.com/questions/20245262/c-program-needs-an-file-association).
+
+It's a good practice to do this step in your application's installer script, so that elevated privileges are required only during installation.
 
 ## macOS
 ### Introduction to application bundles
@@ -33,8 +69,8 @@ macos:
 > 1. Compilation is always in vendored mode, because your application can only rely on the OS libraries
 > 1. The framework is always going to be installed, for the same reason
 
-### Setting up an `info.plist` file
-Now that you have enabled bundling, you need to set up your `info.plist` file. Since release v0.9.9.8 of the framework each newly created project should have the `macOS` folder containing an `info.plist` file. Example:
+### Setting up an `Info.plist` file
+Now that you have enabled bundling, you need to set up your `Info.plist` file. Since release v0.9.9.8 of the framework each newly created project should have the `macOS` folder containing an `Info.plist` file. Example:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
