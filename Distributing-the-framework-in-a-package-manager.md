@@ -16,9 +16,6 @@ You can also create a package manually using the following steps:
 [MadLadSquad](https://madladsquad.com) maintains the following package repositories that you can use as a reference for your own applications:
 
 1. Gentoo Linux: [UntitledDesktopOverlay](https://github.com/MadLadSquad/UntitledDesktopOverlay)
-1. Homebrew - Coming soon!
 1. Debian & derivatives - Coming soon!
 1. RPM - Coming soon!
-1. Arch linux PKGBUILDs - Coming soon!
-1. Flatpak - Coming soon!
-1. NIX - Coming soon!
+1. Arch Linux PKGBUILDs: [MadLadSquad AUR page](https://aur.archlinux.org/packages?K=MadLadSquad&SeB=m)
