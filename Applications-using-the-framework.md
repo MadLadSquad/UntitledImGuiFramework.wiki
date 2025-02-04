@@ -1,15 +1,13 @@
 This is a list of all applications, we know of, that use the framework:
 
-| Type          | Name                          | Developer   | Links                                                               |
-|---------------|-------------------------------|-------------|---------------------------------------------------------------------|
-| Game Manager  | UntitledLinuxGameManager      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledLinuxGameManager)   |
-| Documentation | UntitledDEWelcome             | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEWelcome)          |
-| Utility       | UntitledDESessionLogout       | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDESessionLogout)    |
-| Utility       | UntitledDEPolkitAgent \*      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEPolkitAgent)      |
-| IBus IM       | UntitledIBusHandwriting       | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledIBusHandwriting)    |
-| Panel         | UDFPanel                      | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UDFPanel)                   |
-| Website       | UImGuiDemo                    | MadLadSquad | [Web](https://uimgui.madladsquad.com), [GitHub](https://github.com/MadLadSquad/UImGuiDemo) |
-| Debugging     | LuaDebugger                   | ElCapor     | [GitHub](https://github.com/ElCapor/LuaDebugger)                    |
+| Type          | Name                      | Developer   | Links                                                              |
+|---------------|---------------------------|-------------|--------------------------------------------------------------------|
+| Game Manager  | UntitledGameSystemManager | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledGameSystemManager) |
+| Utility       | UntitledDESessionLogout   | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDESessionLogout)   |
+| Utility       | UntitledDEPolkitAgent \*  | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledDEPolkitAgent)     |
+| IBus IM       | UntitledIBusHandwriting   | MadLadSquad | [GitHub](https://github.com/MadLadSquad/UntitledIBusHandwriting)   |
+| Website       | UImGuiDemo                | MadLadSquad | [Web](https://uimgui.madladsquad.com), [GitHub](https://github.com/MadLadSquad/UImGuiDemo) |
+| Debugging     | LuaDebugger               | ElCapor     | [GitHub](https://github.com/ElCapor/LuaDebugger)                   |
 
 \* Not yet released
 
