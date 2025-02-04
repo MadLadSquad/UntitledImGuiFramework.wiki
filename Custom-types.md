@@ -12,6 +12,7 @@ C & C++ types:
 
 C++ containers:
 
+1. `TFunction` - a macro that expands into `std::function`
 1. `FString` - Equivalent to `std::string`
 1. `FString8` - Equivalent to `std::string`
 1. `FString16` - Equivalent to `std::u16string`
