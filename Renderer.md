@@ -24,6 +24,8 @@ struct RendererData
     bool bVulkan = false;               // Enables the vulkan submodule
     bool bUsingVSync = true;            // Enables V-Sync, defaults to true
     uint32_t msaaSamples = 8;           // The number of samples for MSAA, supersampling
+    bool bEnablePowerSavingMode = true; // Enables the power saving mode
+    float idleFrameRate = 9;            // The number of frames to render when idle 
 };
 ```
 You can see descriptions in the code comments above. It is defined as part of the C API under `C/Internal/RendererData.h`.
@@ -31,6 +33,10 @@ You can see descriptions in the code comments above. It is defined as part of th
 The `saveSettings` function saves the settings in this struct to the Renderer config file under `Config/Core/Renderer.yaml`.
 
 All functions after that, return information fetched from the Graphics API about your GPU, like the driver version or API version.
+
+
+> [!CAUTION]
+> Enabling power saving mode may impact the usability of highly dynamic applications, such as those that rely on updating plots, animation or logic every frame. Take this into account when deciding whether you want to enable the power saving mode for your project.
 
 > [!NOTE]
 > When targeting WASM, the `bVulkan` boolean is used for enabling/disabling the WebGPU renderer.
@@ -41,6 +47,9 @@ The settings for the renderer are stored at `Config/Core/Renderer.yaml`, which l
 vulkan: false                
 v-sync: false                
 msaa-samples: 8
+power-saving:
+  enabled: true
+  idle-frames: 9
 ```
 And corresponds directly to the `RendererData` struct documented above.
 
