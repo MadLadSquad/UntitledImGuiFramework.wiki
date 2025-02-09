@@ -9,11 +9,13 @@ class Renderer
         static const FString& getAPIVersion() noexcept;
         static const FString& getGPUName() noexcept;
         static const FString& getDriverVersion() noexcept;
+
+        static void forceUpdate() noexcept;
 };
 ```
 
 > [!WARNING]
-> The `get*` functions will not produce expected results when targeting WASM
+> All the `get` functions will not produce expected results when targeting WASM
 
 ---
 
@@ -36,7 +38,10 @@ All functions after that, return information fetched from the Graphics API about
 
 
 > [!CAUTION]
-> Enabling power saving mode may impact the usability of highly dynamic applications, such as those that rely on updating plots, animation or logic every frame. Take this into account when deciding whether you want to enable the power saving mode for your project.
+> Enabling power saving mode may impact the usability of highly dynamic applications, such as those that rely on updating plots, animation or logic every frame. This caveat might not apply for your application in certain cases, though. Read the tip below for more info.
+
+> [!TIP]
+> You can mitigate the issues listed in the last note by calling `Renderer::forceUpdate` every time a certain widget that requires high refresh rate is being rendered. This function temporarily disables power saving mode.
 
 > [!NOTE]
 > When targeting WASM, the `bVulkan` boolean is used for enabling/disabling the WebGPU renderer.
