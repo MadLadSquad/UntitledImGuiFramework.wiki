@@ -79,12 +79,12 @@ sudo apt-get install git gcc make g++ cmake libglfw3 libglfw3-dev libyaml-cpp-de
 
 #### Fedora:
 ```sh
-sudo dnf install git gcc make g++ cmake glfw glfw-devel freetype freetype-devel vulkan vulkan-devel yaml-cpp yaml-cpp-devel dbus dbus-devel polkit polkit-devel fontconfig-devel vulkan-validation-layers-devel
+sudo dnf install git gcc make g++ cmake glfw glfw-devel freetype freetype-devel vulkan vulkan-devel yaml-cpp-devel dbus dbus-devel vulkan-validation-layers-devel
 ```
 
 #### Gentoo:
 ```sh
-doas emerge glfw vulkan-layers vulkan-loader xorg-x11 freetype yaml-cpp sys-apps/dbus polkit fontconfig
+doas emerge glfw vulkan-validation-layers vulkan-loader xorg-x11 freetype yaml-cpp sys-apps/dbus polkit fontconfig
 ```
 
 #### Arch:
