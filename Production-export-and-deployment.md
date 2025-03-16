@@ -203,5 +203,5 @@ The `<staging prefix>` argument is used by Ports-based package managers that ins
 
 1. Gentoo: [UntitledDesktopOverlay](https://github.com/MadLadSquad/UntitledDesktopOverlay)
 1. Arch linux PKGBUILDs: [AUR page](https://aur.archlinux.org/packages?SeB=m&K=MadLadSquad)
-1. Debian & derivatives - Coming soon!
-1. RPM - Coming soon!
+1. RPM - [UntitledDesktopRPM](https://rpms.madladsquad.com), [UntitledDesktopRPM(GitHub repository)](https://github.com/UntitledDesktopRPM)
+1. Debian, Ubuntu and derivatives - Coming soon!
