@@ -17,8 +17,8 @@ On Unix systems, the
 defines installation directories. The following directories are of interest:
 
 - `/bin` - Essential system binaries like `cat` and `ls`. Most applications shouldn't install here
-- `/etc` - System wide configuration files, `Config` may be installed here in some
-  - `/opt` - Configuration files for add-ons
+- `/etc` - System wide configuration files, `Config` and `Content` may be installed here in some
+- `/opt` - Configuration files for add-ons
 - `/lib` - Essential libraries. Most applications shouldn't install here
 - `/opt` - For add-on applications. If compiling in `vendored`(explained later) mode but not in `static` mode, your application and libraries will be installed there. The binary will be installed in `/usr/bin` using a symbolic link
 - `/sbin` - Essential system binaries like `fsck` Most applications shouldn't install here
@@ -29,7 +29,7 @@ defines installation directories. The following directories are of interest:
     - `/libexec` - An alternative directory to `bin` for cases where the application is made to be executed by another application(e.g. IBus engines)
     - `/local` - Local host data directory. Same as `/usr` in structure. This may be used to debug deployment without polluting your main `/usr` directory
     - `/sbin` - Non-essential system binaries
-    - `/share` - Architecture-independent data. By default, `Content` is installed here
+    - `/share` - Architecture-independent data. By default, `Content` and `Config` is installed here
     - `/src` - This can store full source code of your application or the framework
 
 By default, no user interaction is needed to control installation directories, since we already have enough 
@@ -105,7 +105,7 @@ On Windows, there is no directory structure similar to that on Unix systems. For
 `C:/Program Files/<Your application here>`, because most applications are installed there. Therefore, it makes sense to 
 the user to also find your application there.
 
-As on Unix and macOS, you can also override this directory like this:
+You can also override this directory like this:
 ```yaml
 install-override:
   windows:
