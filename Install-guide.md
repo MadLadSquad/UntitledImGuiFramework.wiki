@@ -9,7 +9,7 @@ Before we begin, here's a list of the current officially supported platforms:
 1. WASM - Limited in capabilities
 
 ### Wayland issues
-Currently we have not implemented most platform-dependent windowing functions for Wayland, due to it being "usable" but not development-ready as of now. Parts of the window interface may also be broken on Wayland.
+Currently we have not implemented most platform-dependent windowing functions for Wayland, due to our current reliance on GLFW. Parts of the window interface may also be broken on Wayland.
 
 ### About WASM's limitations
 As you know Web Assembly, a.k.a. WASM, runs inside a web browser, which means it's sandboxed. Moreover, a WASM file relies on JavaScript code for any functionality it doesn't implement itself. This means that the following features of the framework will not work, or will work differently when targeting WASM:
@@ -99,10 +99,9 @@ sudo xbps-install git gcc make cmake glfw freetype yaml-cpp dbus polkit fontconf
 ```
 
 #### NixOS:
-This paragraph is for some of the confused users of the Nix package manager or NixOS operating system. Please note that using Nix is only supported for local development by running `nix-shell`. Further Nix support will not be added, due to the complexity of their non-standard packaging system that breaks every application it touches.
+This paragraph is for some of the confused users of the Nix package manager or the NixOS operating system. Please note that using Nix is only supported for local development by running `nix-shell`. Further Nix support will not be added, due to the complexity of their non-standard packaging system.
 
-Nix support is not planned. We have first-hand experience developing and maintaining packages with semi-complex build systems for Nix and have seen
-that it has mainly been a burden to us, and a huge time-sink.
+Nix support is not planned. We have first-hand experience developing and maintaining packages with semi-complex build systems for Nix and have seen that it has mainly been a burden to us and a huge time-sink we think we should try to avoid.
 
 ## Install
 Steps:
