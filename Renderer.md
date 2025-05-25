@@ -49,7 +49,7 @@ All functions after that, return information fetched from the Graphics API about
 ### Settings
 The settings for the renderer are stored at `Config/Core/Renderer.yaml`, which looks like this:
 ```yaml
-vulkan: false                
+renderer: opengl # For built-in OpenGL(opengl, gl, ogl or legacy), for built-in Vulkan/WebGPU(vulkan, vk, webgpu, wgpu), custom for custom renderers              
 v-sync: false                
 msaa-samples: 8
 power-saving:
@@ -57,6 +57,9 @@ power-saving:
   idle-frames: 9
 ```
 And corresponds directly to the `RendererData` struct documented above.
+
+A `custom-renderer` field can also exist to accommodate settings for custom renderers. This field is parsed manually. More details can
+be found on the [creating a custom renderer page]()
 
 ## Event safety
 The following members of the `Renderer` interface are marked as `Any time`:
