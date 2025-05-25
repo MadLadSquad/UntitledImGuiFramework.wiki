@@ -23,7 +23,7 @@ The first function returns a reference to the `RendererData` struct that looks l
 ```cpp
 struct RendererData
 {
-    bool bVulkan = false;               // Enables the vulkan submodule
+    RendererType rendererType = UIMGUI_RENDERER_TYPE_OPENGL; // Sets the renderer type
     bool bUsingVSync = true;            // Enables V-Sync, defaults to true
     uint32_t msaaSamples = 8;           // The number of samples for MSAA, supersampling
     bool bEnablePowerSavingMode = true; // Enables the power saving mode
