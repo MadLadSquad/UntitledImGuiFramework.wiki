@@ -44,7 +44,7 @@ All functions after that, return information fetched from the Graphics API about
 > You can mitigate the issues listed in the last note by calling `Renderer::forceUpdate` every time a certain widget that requires high refresh rate is being rendered. This function temporarily disables power saving mode.
 
 > [!NOTE]
-> When targeting WASM, the `bVulkan` boolean is used for enabling/disabling the WebGPU renderer.
+> The default Vulkan and WebGPU renderers are treated as equivalent, so enabling Vulkan will automatically toggle on WebGPU for WASM, since there is no Vulkan support on web platforms and WebGPU is the closest equivalent to it.
 
 ### Settings
 The settings for the renderer are stored at `Config/Core/Renderer.yaml`, which looks like this:
