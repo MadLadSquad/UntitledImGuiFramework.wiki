@@ -83,3 +83,9 @@ The functions do the following:
 1. `load` - manually loads a plugin from a plugin location as a string
 1. `getPlugins` - Returns the list of loaded plugins
 1. `loadStandard` - A helper function that loads all plugins defined in `uvproj.yaml`
+
+## Event safety
+Loading plugins is safe in post-startup. The recommended place to load your plugins is in the `begin` method of your application's instance.
+
+Plugins get detached automatically after all components have already been destroyed but before the instance gets destroyed, though detaching can be done
+manually at any point before that.
