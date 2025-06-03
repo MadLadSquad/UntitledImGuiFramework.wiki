@@ -49,7 +49,7 @@
     - [Targeting WASM](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Targeting-WASM)
     - Using a custom rendering engine
       - Introduction
-      - The RendererUtils interface
+      - [The RendererUtils interface](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface)
       - The GenericRenderer abstract class
       - [Textures and custom renderers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Textures-and-custom-renderers)
       - [Examples](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-renderer-examples)
