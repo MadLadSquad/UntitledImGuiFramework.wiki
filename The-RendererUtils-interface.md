@@ -92,6 +92,35 @@ This function swaps the current framebuffer to the next frame. This should be ca
 ## WebGPU functions
 There is only 1 WebGPU function, which is the `supported()` function. This function returns `true` if WebGPU is supported in the client's browser.
 
+## Macros
+The `RendererUtils`' header also includes a number of useful macros. They look like this:
+```cpp
+#define UIMGUI_EMSCRIPTEN_LATEST_OPENGL_VERSION 2, 0
+#define UIMGUI_EMSCRIPTEN_LATEST_GLSL_VERSION "#version 100"
+
+#define UIMGUI_APPLE_LATEST_OPENGL_VERSION 4, 1
+#define UIMGUI_APPLE_LATEST_GLSL_VERSION "#version 410"
+
+#define UIMGUI_ANY_LATEST_OPENGL_VERSION 4, 5
+#define UIMGUI_ANY_LATEST_GLSL_VERSION "#version 450"
+
+#ifdef __EMSCRIPTEN__
+    #define UIMGUI_LATEST_OPENGL_VERSION UIMGUI_EMSCRIPTEN_LATEST_OPENGL_VERSION
+    #define UIMGUI_LATEST_GLSL_VERSION UIMGUI_EMSCRIPTEN_LATEST_GLSL_VERSION
+#else
+    #ifdef __APPLE__
+        #define UIMGUI_LATEST_OPENGL_VERSION UIMGUI_APPLE_LATEST_OPENGL_VERSION
+        #define UIMGUI_LATEST_GLSL_VERSION UIMGUI_APPLE_LATEST_GLSL_VERSION
+    #else
+        #define UIMGUI_LATEST_OPENGL_VERSION UIMGUI_ANY_LATEST_OPENGL_VERSION
+        #define UIMGUI_LATEST_GLSL_VERSION UIMGUI_ANY_LATEST_GLSL_VERSION
+    #endif
+#endif
+```
+We already showcased how the macros for the OpenGL versions are used.
+
+For OpenGL custom renderers, one should also provide a GLSL version to dear imgui when calling `ImGui_ImplOpenGL3_Init()`. This is where the `UIMGUI_LATEST_GLSL_VERSION` macro is used.
+
 ## C API
 The C API is the same as the C++ one, but using standard C API semantics such as prefixing each function with 
 `UImGui_RendererUtils_`, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
