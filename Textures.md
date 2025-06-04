@@ -17,7 +17,7 @@ public:
     void init(String file, bool bFiltered = true) noexcept;
 
     // Event Safety - Post-begin
-    void load(void* data = nullptr, uint32_t x = 0, uint32_t y = 0, uint32_t depth = 0, bool bFreeImageData = true,
+    bool load(void* data = nullptr, uint32_t x = 0, uint32_t y = 0, uint32_t depth = 0, bool bFreeImageData = true,
               const std::function<void(void*)>& freeFunc = defaultFreeFunc) noexcept;
 
     // Returns the image buffer
@@ -55,7 +55,7 @@ You can also override the default argument of `bFiltered` for both the `init` fu
 > [!WARNING]
 > Texture filtering is currently not supported in WebGPU
 
-Next, to load the image, call `load` without any arguments.
+Next, to load the image, call `load` without any arguments. The function will/should return false if the image couldn't be loaded correctly.
 
 Finally, when destroying the image, call the `clear` function or the destructor.
 
