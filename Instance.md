@@ -60,6 +60,9 @@ std::vector<WindowComponent*> windowComponents; // list of window components
 void* globalData = nullptr;
 bool bGlobalAllocatedOnHeap = true; // Set this to false if the global is a stack pointer
 
+GenericRenderer* customRenderer = nullptr;
+GenericTexture* customTexture = nullptr;
+
 UImGui_CInitInfo* cInitInfo = nullptr;
 
 FString frameworkLibraryDir;
