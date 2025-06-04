@@ -34,7 +34,7 @@ The `Core` directory contains the following files:
 1. `Types.hpp` - Contains many type definitions and aliases. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coretypeshpp)
 1. `Utilities` - The Utilities interface is defined here. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Utility-interface)
 1. `CDeallocation.hpp` - A header containing a struct that stores intermediate data for the C API. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#corecdeallocationhpp)
-1. `FrameworkMain` - A bridge between the framework and the entry point application. [Documentation]()
+1. `FrameworkMain` - A bridge between the framework and the entry point application. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coreframeworkmain)
 
 ## Modules/
 The `Modules` folder contains the modules + `Modules.hpp` which includes all modules. 
