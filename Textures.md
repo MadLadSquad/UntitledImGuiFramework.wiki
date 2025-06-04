@@ -32,6 +32,9 @@ public:
     // Cleans up the image data
     void clear() noexcept;
 
+    // Event Safety - Any time
+    TextureData& getData() noexcept;
+
     // Same as calling clear
     ~Texture() noexcept;
 };
@@ -108,6 +111,7 @@ To set the custom save function, call the `setCustomSaveFunction` function. It t
 The following functions are flagged as `Any time`:
 
 1. `get`
+1. `getData`
 1. `size`
 
 The following are flagged as `Post-begin`:
@@ -115,7 +119,6 @@ The following are flagged as `Post-begin`:
 1. Single-argument explicit constructor
 1. `init`
 1. `load`
-1. `loadImGui`
 
 The following are flagged as `All initiated`:
 
@@ -133,6 +136,7 @@ argument. Therefore, to create a texture in the C API, you need the following co
 UImGui_CTexture* texture = UImGui_Texture_init("your-texture-here.png", true);
 ... // load texture here
 ```
+The function will return a `nullptr` if the texture couldn't be loaded.
 
 When you're done with using the texture, call `UImGui_Texture_release`, like this:
 ```cpp
