@@ -24,6 +24,7 @@ The first function returns a reference to the `RendererData` struct that looks l
 struct RendererData
 {
     RendererType rendererType = UIMGUI_RENDERER_TYPE_OPENGL; // Sets the renderer type
+    RendererType textureRendererType = UIMGUI_RENDERER_TYPE_OPENGL; // Sets the texture renderer backend
     bool bUsingVSync = true;            // Enables V-Sync, defaults to true
     uint32_t msaaSamples = 8;           // The number of samples for MSAA, supersampling
     bool bEnablePowerSavingMode = true; // Enables the power saving mode
