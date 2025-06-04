@@ -2,6 +2,13 @@ The framework includes an OpenGL, Vulkan and WebGPU renderers. Though these rend
 
 This is why with release 1.1 of the framework, the entire renderer abstraction was reworked to allow projects to plug in their own custom rendering solutions.
 
+# Build options
+With the current arrangement, developers are only limited to OpenGL, Vulkan and WebGPU, even for their custom renderers. To allow for a wider selection of rendering backends, we also decided to include the following build options that automatically compile and link to the corresponding imgui backends and APIs:
+
+1. `IMGUI_BUILD_WITH_METAL` - macOS-only. Builds with the Metal API
+1. `IMGUI_BUILD_WITH_DX11` - Windows-only. Builds with DirectX 11
+1. `IMGUI_BUILD_WITH_DX11` - Windows-only. Builds with DirectX 12
+
 # Configuration
 In order to start using a custom renderer, you need to configure your `Config/Core/Renderer.yaml` file so that the `renderer` field is set to `custom`. More information can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer#settings).
 
