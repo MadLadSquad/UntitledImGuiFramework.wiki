@@ -45,6 +45,32 @@ protected:
 ```
 If you compare it to the normal `UImGui::Texture` class, you'll discover that most of the functions map 1:1, except that most functions in the `GenericTexture` class get a `TextureData&` as their first argument. This is to ensure that derivations based on `GenericTexture` are always code-only, since the same backend instance is used between all textures.
 
+The `TextureData` struct looks like this:
+```cpp
+struct TextureData
+{
+    String filename;
+    FVector2 size;
+    bool bFiltered;
+    int channels;
+    uintptr_t id;
+
+    void* data;
+
+    // This stores the string location for the internal C storage system
+    size_t storageIndex;
+
+    CustomSaveFunction customSaveFunction;
+
+    // Data for each custom texture renderer backend
+    void* context;
+    size_t contextSize;
+};
+```
+The `context` and `contextSize` members are used for storing any additional data that the custom texture backend instance may need.
+
+All other members are part of what all textures store as their data. For more info, refer to the [Textures entry](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Textures).
+
 ## Examples
 Here is a pseudo-example that showcases how custom texture backends are generally implemented:
 ```cpp
