@@ -212,103 +212,67 @@ Reference:
 1. `initModules` - Initializes modules with the settings
 1. `save` - saves settings to `Modules.yaml`
 
-## Renderer/GenericRenderer
-The `GenericRenderer` folder implements generic base classes that our different renderer abstractions implement. It currently contains the following:
-
-1. `GenericRenderer` - Implements interfaces for interfacing with both the graphics API, and with the rendering layer of dear imgui
-1. `GenericTexture` - Implements a generic texture interface
-
-### The `GenericRenderer` class
-The `GenericRenderer` class looks like this:
-```cpp
-class GenericInternalRenderer
-{
-public:
-    GenericInternalRenderer() noexcept = default;
-
-    virtual void init(RendererInternal& renderer) noexcept = 0;
-    virtual void renderStart(double deltaTime) noexcept = 0;
-    virtual void renderEnd(double deltaTime) noexcept = 0;
-    virtual void destroy() noexcept = 0;
-
-    virtual void ImGuiNewFrame() noexcept = 0;
-    virtual void ImGuiShutdown() noexcept = 0;
-    virtual void ImGuiInit() noexcept = 0;
-    virtual void ImGuiRenderData() noexcept = 0;
-
-    virtual void waitOnGPU() noexcept = 0; // This is only used for Vulkan, because there we have to wait on everything to render before freeing resources
-
-    virtual ~GenericInternalRenderer() noexcept = default;
-};
-```
-
-### The `GenericTexture` class
-The `GenericTexture` class looks like this:
-```cpp
-class GenericTexture
-{
-public:
-    GenericTexture() noexcept = default;
-
-    virtual void init(String location, bool bFiltered) noexcept = 0;
-
-    virtual void* get() noexcept = 0;
-    virtual void load(void* data, FVector2 size, uint32_t depth, bool bFreeImageData,
-                            const std::function<void(void*)>& freeFunc) noexcept = 0;
-
-    template<TextureFormat format>
-    bool saveToFile(const String location, const TextureFormat fmt = format, const uint8_t jpegQuality = 100) noexcept;
-
-    // Set a function for saving custom image file formats
-    // Event Safety - All initiated
-    void setCustomSaveFunction(CustomSaveFunction f) noexcept;
-
-    // Returns the size of the image
-    // Event Safety - Any time
-    [[nodiscard]] const FVector2& size() const noexcept;
-
-    // Cleans up the image data
-    // Event Safety - All initiated
-    virtual void clear() noexcept = 0;
-    virtual ~GenericTexture() noexcept = default;
-protected:
-    void beginLoad(void** data, FVector2& size) noexcept;
-    void endLoad(void* data, FVector2 size, bool bFreeImageData, const std::function<void(void*)>& freeFunc) noexcept;
-    void defaultInit(String location) noexcept;
-    void defaultClear() noexcept;
-
-    TextureData dt{};
-};
-```
-The functions under the `protected` visibility label are utility common functions that are used by child classes to reduce code duplication.
-
 ## Renderer/Renderer
 The internal `Renderer` class looks like this:
 ```cpp
-class UIMGUI_PUBLIC_API RendererInternal
+class RendererInternal
 {
 public:
-    void start() noexcept;
-    void stop() noexcept;
-private:
-    FString vendorString;
-    FString apiVersion;
-    FString driverVersion;
-    FString gpuName;
+    void start();
+    void stop() const noexcept;
 
-    void loadConfig();
+    RendererInternalMetadata metadata;
+private:
+    static void tick(void* rendererInstance) noexcept;
+
+    void loadConfig() noexcept;
     void saveConfig() const noexcept;
 
-    RendererData data{};
+    OpenGLRenderer opengl{};
+ef __EMSCRIPTEN__
+    WebGPURenderer wgpu{};
+e
+    VulkanRenderer vulkan{};
+if
+    GenericRenderer* custom = nullptr;
+    GenericRenderer* renderers[UIMGUI_RENDERER_TYPE_COUNT] =
+    {
+        &opengl,
+ef __EMSCRIPTEN__
+        &wgpu,
+e
+        &vulkan,
+if
+        custom
+    };
+    GenericRenderer* renderer = nullptr;
+    RendererData data =
+    {
+        .rendererType = UIMGUI_RENDERER_TYPE_OPENGL,
+        .textureRendererType = UIMGUI_RENDERER_TYPE_OPENGL,
+        .bUsingVSync = true,
+        .msaaSamples = 1,
+        .bEnablePowerSavingMode = false,
+        .idleFrameRate = 9.0f
+    };
+    YAML::Node customConfig;
+    double lastTime = 0.0f;
+    bool bIdling = false;
 };
 ```
 Reference:
 
 1. `start` - Initializes and starts the renderer
 1. `stop` - Destroys the renderer and deallocates all renderer data
-1. The 4 strings - GPU information that can be fetched using the renderer interface
 1. `loadConfig` - Loads the renderer config file, `Renderer.yaml`
 1. `saveConfig` - Saves the renderer data stored in the `data` field to `Renderer.yaml`
+1. `metadata` - The internal renderer metadata struct
+1. `opengl`, `webgpu`, `vulkan` and `custom` - Instances of the OpenGL, Vulkan, WebGPU and an optional custom renderer respectively
+1. `renderers` and `renderer` - An array of all renderers mapped to the `RendererType` enum and a pointer to the current active renderer
+1. `data` - The internal renderer data struct
+1. `customConfig` - The internal custom renderer configuration native C++ YAML object
+1. `lastTime` - The frame render time for rendering the last frame
+1. `bIdling` - An internal boolean that tracks whether the user is idling. Used when power-saving is enabled
 
 ## Renderer/ImGui/ImGui
 The `GUIRenderer` class contains internal functions that set up dear imgui through the different stages of 
@@ -316,11 +280,11 @@ the render loop. It looks like this:
 ```cpp
 class GUIRenderer
 {
-public:
-    static void init(GLFWwindow* glfwwindow, const FString& ini);
-    static void beginUI(float deltaTime);
-    static void beginFrame();
-    static void shutdown(const FString& ini);
+private:
+    static void init(GenericRenderer* renderer) noexcept;
+    static void beginUI(float deltaTime, GenericRenderer* renderer) noexcept;
+    static void beginFrame() noexcept;
+    static void shutdown(GenericRenderer* renderer) noexcept;
 };
 ```
 Reference:
@@ -328,7 +292,7 @@ Reference:
 1. `init` - Creates an imgui context, sets up themes and style, calls the `begin` events of the components and the instance
 1. `beginUI` - Called at the beginning of every render loop iteration
 1. `beginFrame` - Starts a new imgui frame
-1. `shutdown` - Cleans up imgui resources + save the layout to the specified location in the `Window.yaml` config file
+1. `shutdown` - Cleans up imgui resources
 
 ## Renderer/Window
 ### Internal monitor C and C++ API bridge
