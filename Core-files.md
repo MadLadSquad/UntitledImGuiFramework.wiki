@@ -11,11 +11,12 @@ The `Components` directory has the following files:
 ## Core/Events
 The `Events` directory contains the following files:
 
-1. `Input` - Defines the Input interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
-
 ## Core/Interfaces
 The `Interfaces` directory contains the following files:
 
+1. `Input` - Defines the Input interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Input-interface)
+1. `LayoutsInterface` - Defines the UI layouts interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Layouts)
+1. `PluginInterface` - Defines the plugin interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Supporting-plugins)
 1. `RendererInterface` - Defines the `Renderer` interface. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Renderer)
 1. `WindowInterface` - Defines the `Window`. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface)
 
@@ -33,6 +34,7 @@ The `Core` directory contains the following files:
 1. `Types.hpp` - Contains many type definitions and aliases. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coretypeshpp)
 1. `Utilities` - The Utilities interface is defined here. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Utility-interface)
 1. `CDeallocation.hpp` - A header containing a struct that stores intermediate data for the C API. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#corecdeallocationhpp)
+1. `FrameworkMain` - A bridge between the framework and the entry point application. [Documentation]()
 
 ## Modules/
 The `Modules` folder contains the modules + `Modules.hpp` which includes all modules. 
@@ -49,14 +51,22 @@ The `Renderer` folder contains the rendering code. The `Renderer` files define t
 
 The `Texture` files defined the user-facing `Texture` class.
 
-### Renderer/ImGui/ImGui
-This class defines internal code that sets up dear imgui. 
-[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
+### Renderer/ImGui
+This folder contains the following:
 
-### Renderer/ImGui/UImGuiExtensions
+#### ImGui
+This class defines internal code that sets up dear imgui. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
+
+#### UImGuiExtensions
 This class defines some glue code that integrates dear imgui with our own custom types. They currently implement:
 
 1. `imgui_stdlib` functions for our own custom `FString` type
+
+#### ClientSideBar
+An implementation of a native dear imgui client-side bar window decorations.
+
+### Renderer/RendererUtils
+The `RendererUtils` interface for building custom renderers. [Documenation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface).
 
 ### Renderer/GenericRenderer, Renderer/OpenGL, Renderer/Vulkan & Renderer/WebGPU
 The `Renderer/GenericRenderer` folder contains a generic renderer interface, as well as a texturing interface, that are then inherited by the OpenGL, Vulkan and WebGPU renderers respectively.
