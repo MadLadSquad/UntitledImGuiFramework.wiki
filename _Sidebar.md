@@ -48,7 +48,7 @@
     - [OS integration tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-Integration-tips)
     - [Targeting WASM](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Targeting-WASM)
     - Using a custom rendering engine
-      - Introduction
+      - [Introduction](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Introduction-to-custom-renderers)
       - [The RendererUtils interface](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface)
       - The GenericRenderer abstract class
       - [Textures and custom renderers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Textures-and-custom-renderers)
