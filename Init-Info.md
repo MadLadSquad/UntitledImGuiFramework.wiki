@@ -11,6 +11,9 @@ struct InitInfo
     void* globalData = nullptr;
     bool bGlobalAllocatedOnHeap = true; // Set this to false if the global is a stack pointer
 
+    GenericRenderer* customRenderer = nullptr;
+    GenericTexture* customTexture = nullptr;
+
     UImGui_CInitInfo* cInitInfo = nullptr;
 
     FString frameworkLibraryDir;
@@ -34,6 +37,8 @@ The `globalData` void pointer contains data that you can fetch on demand in any 
 When cleaning up the `globalData`, we will automatically default to calling `free` on it. If the pointer is stack 
 allocated, however, this will result in a segmentation fault. For that reason, you need to set 
 `bGlobalAllocatedOnHeap` to `false`.
+
+The `customRenderer` and `customTexture` pointers refer to custom renderer and texture renderer backends. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Introduction-to-custom-renderers)
 
 The `cInitInfo` variable is explained in the 
 [C API section](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#c-api).
@@ -189,6 +194,9 @@ typedef struct UImGui_CInitInfo
 
     void* globalData;
     bool bGlobalAllocatedOnHeap;
+
+    UImGui_CGenericRenderer* customRenderer;
+    UImGui_CGenericTexture* customTexture;
 } UImGui_CInitInfo;
 ```
 Here there are the familiar 3 events, which store C component handles. Additionally, there are the 2 variables 
