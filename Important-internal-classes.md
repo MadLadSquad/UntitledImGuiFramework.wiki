@@ -39,6 +39,9 @@ This class defines the `Global` class, which stores global data used internally.
 1. A single instance of `ModulesManager`
 1. A single instance of the `CDeallocationStruct` - More information [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#corecdeallocationhpp)
 
+## Core/FrameworkMain
+This class defines the `FrameworkMain` class that serves as a bridge between the entry point application and the framework and/or project library. Functions in this class deal with tasks such as collecting CLI arguments, sharing instances between libraries and more.
+
 ## Core/Types.hpp
 It defines the following types:
 ```cpp
