@@ -46,7 +46,7 @@ The `custom_compile_step` callback is added after binaries are added for compila
 
 Here you can add additional compiler definitions, linker options and link libraries to all targets.
 
-## Utility function
+## Utility functions
 You can use the following utility functions to make life easier.
 
 ### The `multicast` function
