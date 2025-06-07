@@ -58,4 +58,4 @@ Runtime checking can be done using the `plotting` member of the `ModuleSettings`
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
-There is currently no C API for the plotting module.
+There is a C API for the plotting module as part of the [cimgui_extra project](https://github.com/MadLadSquad/cimgui_extra).
