@@ -1,6 +1,6 @@
 The framework includes an OpenGL, Vulkan and WebGPU renderers. Though these renderers are fine for most applications, usages that require more advanced rendering, including basic features such as having multiple pipelines, are impossible to achieve with the built-in renderers.
 
-This is why with release 1.2 of the framework, the entire renderer abstraction was reworked to allow projects to plug in their own custom rendering solutions.
+This is why with release 1.3 of the framework, the entire renderer abstraction was reworked to allow projects to plug in their own custom rendering solutions.
 
 # Build options
 With the current arrangement, developers are only limited to OpenGL, Vulkan and WebGPU, even for their custom renderers. To allow for a wider selection of rendering backends, we also decided to include the following build options that automatically compile and link to the corresponding imgui backends and APIs:
