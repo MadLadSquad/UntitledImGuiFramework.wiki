@@ -89,3 +89,6 @@ Loading plugins is safe in post-startup. The recommended place to load your plug
 
 Plugins get detached automatically after all components have already been destroyed but before the instance gets destroyed, though detaching can be done
 manually at any point before that.
+
+## C API
+A C API is also provided. It follows the basic C API development conventions, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
