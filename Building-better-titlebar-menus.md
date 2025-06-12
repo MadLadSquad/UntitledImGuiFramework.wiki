@@ -41,29 +41,47 @@ The member functions are as follows:
 1. `finish` - finishes constructing the menu. Does nothing, except when integrating with the global menu on macOS, where this function sets the menu under the hood
 1. `render` - Renders the menu. Should be called every frame inside the tick event of a titlebar component. Renders the menu. Does nothing when integrated with the global menu on macOS, otherwise renders the menu with dear imgui.
 
+> [!WARNING]
+> When targeting an OS menu on macOS, there is a common issue where your first menu is with the name of your application. This is normal and is caused by macOS always requiring the first menu in the menu bar to be with the name of the application. Use the `__APPLE__` macro to conditionally create a macro with an empty(`""`) label that will serve as your "Application menu"
+
 > [!TIP]
 > If you have a shortcut for a menu item that's registered through the `Input` interface, you can display it in the menu by setting the hint string of a menu item to the output of `Utility::keyToText(action, false)`
 
 ## Example
 Here is an example menu:
 ```cpp
-builder.addSubmenu("File", UImGui::TitlebarBuilder{}
-    .addMenuItem("Open", "CTRL+O")
-    .addMenuItem("Save", "CTRL+S")
-    .addSeparator()
-    .addMenuItem("After separator")
-    .addSubmenu("Test", UImGui::TitlebarBuilder{}
-        .addMenuItem("A")
-        .addMenuItem("B")
-        .addSeparator()
-        .addMenuItem("C", "", [](void*) -> void { Logger::log("C", ULOG_LOG_TYPE_WARNING); })
+void MyApp::Title::begin()
+{
+    beginAutohandle();
+
+    static bool bEnabled = false;
+
+    builder
+#ifdef __APPLE__
+    .addSubmenu("", UImGui::TitlebarBuilder{}
+        .addMenuItem("Quit", "", [](void*) -> void { UImGui::Instance::shutdown(); })
     )
-).addSubmenu("Testing", UImGui::TitlebarBuilder{}
-    .addMenuItem("Open", "CTRL+O")
-    .addMenuItem("Save", "CTRL+S")
-    .addSeparator()
-    .addMenuItem("After separator")
-).finish();
+#endif
+    .addSubmenu("File", UImGui::TitlebarBuilder{}
+        .addMenuItem("Open", "CTRL+O")
+        .addMenuItem("Save", "CTRL+S")
+        .addSeparator()
+        .addMenuItem("After separator")
+        .addSubmenu("Test", UImGui::TitlebarBuilder{}
+            .addMenuItem("A")
+            .addMenuItem("B")
+            .addSeparator()
+            .addMenuItem("C", "", [](void*) -> void { Logger::log("C", ULOG_LOG_TYPE_WARNING); }, &bEnabled)
+        )
+        .addSeparator()
+        .addCheckbox("Re-enable C", bEnabled)
+    ).addSubmenu("Testing", UImGui::TitlebarBuilder{}
+        .addMenuItem("Open", "CTRL+O")
+        .addMenuItem("Save", "CTRL+S")
+        .addSeparator()
+        .addMenuItem("After separator")
+    ).setBuildNativeOnMacOS(true).finish();
+}
 ```
 
 ## Event safety
