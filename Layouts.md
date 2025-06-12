@@ -35,5 +35,8 @@ The function names should be self-explanatory.
 > [!TIP]
 > The `loadLayout` and `saveLayout` functions don't apply any string manipulation, and are equivalent to a call to `ImGui::LoadIniSettingsFromDisk` and `ImGui::SaveIniSettingsToDisk`.
 
+## Internal event safety
+The `getLoadLayout` and `getSaveLayout` functions are rated as safe at `construct` and `post-construct`, while the `layoutLocation`, `loadLayout` and `saveLayout` functions are rated as safe at `begin`, `style` and `post-begin`.
+
 ## C API
 A C API is also provided. It follows the basic C API development conventions, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
