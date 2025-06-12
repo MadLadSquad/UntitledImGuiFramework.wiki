@@ -64,6 +64,12 @@ There are currently 3 events:
 1. `KeyPressed`
 1. `KeyRepeat`
 
+> ![TIP]
+> Because on macOS there are both the `Control` and `Command` keys we have the `Keys_LeftControlCmd` and `Keys_LeftControl`/`Keys_RightControlCmd` and `Keys_RightControl` keys. In most cases you should use `ControlCmd` and you should only really use `Control` for macOS-specific keybindings that actually use the `Control` key. On platforms that are not macOS these keys are set to the same value.
+
+> [!TIP]
+> Related to macOS' keyboard, the `Keys_LeftSuper` and `Keys_RightSuper` keys have the same value as Keys_LeftControlCmd /`Keys_RightControlCmd ` on macOS
+
 ---
 
 The `getAction` function returns an `InputAction` struct given an action name. The `InputAction` struct looks like this:
