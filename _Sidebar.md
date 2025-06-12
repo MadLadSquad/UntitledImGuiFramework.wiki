@@ -5,7 +5,7 @@
     - [Creating and using the UI components](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
     - [The Instance](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Instance)
     - [The Init Info struct](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info)
-    - [Menu builder]()
+    - [Building better titlebar menus](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Building-better-titlebar-menus)
     - [Textures](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Textures)
     - [Logging](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Logging)
     - [Unicode support](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Unicode-support)
