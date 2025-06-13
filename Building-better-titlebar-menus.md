@@ -59,12 +59,12 @@ void MyApp::Title::begin()
     builder
 #ifdef __APPLE__
     .addSubmenu("", UImGui::TitlebarBuilder{}
-        .addMenuItem("Quit", "", [](void*) -> void { UImGui::Instance::shutdown(); })
+        .addMenuItem("Quit", "LCMD+Q", [](void*) -> void { UImGui::Instance::shutdown(); })
     )
 #endif
     .addSubmenu("File", UImGui::TitlebarBuilder{}
-        .addMenuItem("Open", "CTRL+O")
-        .addMenuItem("Save", "CTRL+S")
+        .addMenuItem("Open", "LCMD+O")
+        .addMenuItem("Save", "LCMD+S")
         .addSeparator()
         .addMenuItem("After separator")
         .addSubmenu("Test", UImGui::TitlebarBuilder{}
@@ -76,10 +76,11 @@ void MyApp::Title::begin()
         .addSeparator()
         .addCheckbox("Re-enable C", bEnabled)
     ).addSubmenu("Testing", UImGui::TitlebarBuilder{}
-        .addMenuItem("Open", "CTRL+O")
-        .addMenuItem("Save", "CTRL+S")
+        .addMenuItem("Open", "LCTRL+LCMD+LOpt+O")
+        .addMenuItem("Save", "LOpt+S")
         .addSeparator()
         .addMenuItem("After separator")
+        .addSeparator()
     ).setBuildNativeOnMacOS(true).finish();
 }
 ```
