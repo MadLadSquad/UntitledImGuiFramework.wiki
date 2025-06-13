@@ -21,18 +21,24 @@ public:
     static FString toUpper(String str) noexcept;
     static void toUpper(FString& str) noexcept;
 
+    static TVector<FString> splitString(const FString& str, String token) noexcept;
+
     static void sleep(uint64_t milliseconds) noexcept;
+
+    static KeyStringsArrType& getKeyStrings() noexcept;
 };
 ```
 Reference for the functions:
 
 1. `toUpper` - Converts a string to all uppercase characters
 1. `toLower` - Converts a string to all lowercase characters
+1. `splitString` - Splits a string
 1. `removeConsole` - Removes the console window on Windows
 1. `getGlobal` - Returns a reference to the internal global class, DO NOT TOUCH!!!
 1. `keyToText` - Converts a key code to text in short or long form for usage in UI
 1. `sanitizeFilepath` - Sanitizes file paths, such as replacing `\` with `/` on Windows
 1. `sleep` - Puts the current thread to sleep for X milliseconds
+1. `getKeyStrings` - Returns the internal string table for each keyboard key. Don't use manually, instead use one of the `keyToText` functions
 
 ## Event safety
 The whole interface is flagged as event safe at `Any time`.
@@ -57,6 +63,14 @@ UIMGUI_PUBLIC_API void UImGui_Utility_removeConsole();
 // Event Safety - Any time
 // Sleep for X milliseconds
 UIMGUI_PUBLIC_API void UImGui_Utility_sleep(uint64_t milliseconds);
+
+
+UIMGUI_PUBLIC_API void UImGui_Utility_loadContext(void* context);
+
+UIMGUI_PUBLIC_API UImGui_String UImGui_Utility_toLower(char* str);
+UIMGUI_PUBLIC_API UImGui_String UImGui_Utility_toUpper(char* str);
+
+// Event Safety - Any time
+UIMGUI_PUBLIC_API UImGui_CGlobal* UImGui_Global_get(UImGui_CGlobal* parent);
 ```
-As can be seen, most `keyToText` and all `toUpper` and `toLower` functions are removed. Since the C API is only 
-available for the public API, the `getGlobal` function is also not available.
+Most functions in the C API are available, except for some that are considered internal and are not needed. 
