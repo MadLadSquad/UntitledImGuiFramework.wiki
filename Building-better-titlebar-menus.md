@@ -11,9 +11,17 @@ and register its menu with the OS instead.
 
 To solve this issue, with release 1.2 the titlebar menu builder was introduced. This class allows you to easily build menu bars that will be rendered with dear imgui on all platforms, except on macOS, where the menu will be registered directly with the operating system automatically.
 
-## The `TitlebarBuilder` class
-The `TitlebarBuilder` allows you to build out your menu with a fluent builder interface. It looks like this:
+## API overview
+Then API consists of the `TitlebarBuilder` and the `RadioBuilder` class, which allow you to build out your menu with a fluent builder interface. They look like this:
 ```cpp
+class RadioBuilder
+{
+public:
+    explicit RadioBuilder(int& selectedIndex) noexcept;
+    RadioBuilder& init(int& selectedIndex) noexcept;
+    RadioBuilder& add(const FString& label, bool* bEnabled = nullptr);
+};
+
 class TitlebarBuilder
 {
 public:
@@ -24,12 +32,17 @@ public:
     TitlebarBuilder& addSeparator() noexcept;
     TitlebarBuilder& addSubmenu(const FString& label, const TitlebarBuilder& submenu, bool* bEnabled = nullptr) noexcept;
     TitlebarBuilder& addCheckbox(const FString& label, bool& bSelected, bool* bEnabled = nullptr);
+    TitlebarBuilder& addRadioGroup(const RadioBuilder& submenu);
 
     void finish() noexcept;
 
     void render() noexcept;
+
+    void clear() noexcept;
 };
 ```
+
+### Building basic menus
 The member functions are as follows:
 
 1. `setBuildNativeOnMacOS` - This functions allows you to toggle global menu integration on macOS. Does nothing on other platforms
@@ -38,14 +51,35 @@ The member functions are as follows:
 1. `addSeparator` - Adds a separator
 1. `addSubmenu` - Adds a submenu. Submenus are built by proving a label for the submenu and a constant reference to another `TitlebarBuilder`. It also has the same `bool* bEnabled` argument.
 1. `addCheckbox` - Adds a checkbox. It can have a label and a pointer to a boolean that will be changed by the framework. It also has the same `bool* bEnabled` argument.
-1. `finish` - finishes constructing the menu. Does nothing, except when integrating with the global menu on macOS, where this function sets the menu under the hood
-1. `render` - Renders the menu. Should be called every frame inside the tick event of a titlebar component. Renders the menu. Does nothing when integrated with the global menu on macOS, otherwise renders the menu with dear imgui.
+
+### Drawing radio buttons
+To draw radio buttons, you need to submit a `RadioBuilder` instance.
+
+The `init()` function or the single-argument constructor are used to initialise the `RadioBuilder` with its integer that is used to tell the different radio buttons apart.
+
+The `add()` function adds a radio button. It can have a label and an optional `bool*` that controls whether the item can be clicked(if set to `nullptr` the item is not disabled).
+
+Use `TitlebarBuilder::addRadioGroup()` to add the radio group to the menu.
+
+> [!CAUTION]
+> Failing to call the `init()` function or the single-argument constructor with a valid non-null pointer to an integer will result in an error. In such case the radio group will not be rendered
+
+### Rendering the menu
+Now that you know how to build a menu, we need to render it. The following functions deal with rendering the menu:
+
+1. `finish` - finishes constructing the menu. Call this as the last function when building the menu
+1. `render` - Renders the menu. Should be called every frame inside the tick event of a titlebar component.
 
 > [!WARNING]
-> When targeting an OS menu on macOS, there is a common issue where your first menu is with the name of your application. This is normal and is caused by macOS always requiring the first menu in the menu bar to be with the name of the application. Use the `__APPLE__` macro to conditionally create a macro with an empty(`""`) label that will serve as your "Application menu"
+> When targeting an OS menu on macOS, there is a common issue where your first menu is with the name of your application. This is normal and is caused by macOS always requiring the first menu in the menu bar to be with the name of the application. Use the `__APPLE__` macro to conditionally create a submenu with an empty(`""`) label that will serve as your "Application menu".
 
 > [!TIP]
 > If you have a shortcut for a menu item that's registered through the `Input` interface, you can display it in the menu by setting the hint string of a menu item to the output of `Utility::keyToText(action, false)`
+
+### Rebuilding the menu and reactivity
+Due to the design of both dear imgui and the macOS OS menu API, it is currently impossible to have much reactivity in the menu, beyond dynamically changing whether a widget is enabled or disabled.
+
+For use-cases which require dynamic changing of labels and more, the entire menu needs to be rebuilt from scratch by calling the `clear` function and building the menu in the same manner as before.
 
 ## Example
 Here is an example menu:
@@ -56,7 +90,6 @@ void MyApp::Title::begin()
 
     static bool bEnabled = false;
 
-    builder
 #ifdef __APPLE__
     .addSubmenu("", UImGui::TitlebarBuilder{}
         .addMenuItem("Quit", "LCMD+Q", [](void*) -> void { UImGui::Instance::shutdown(); })
@@ -75,8 +108,15 @@ void MyApp::Title::begin()
         )
         .addSeparator()
         .addCheckbox("Re-enable C", bEnabled)
+        .addSeparator()
+        .addRadioGroup(UImGui::RadioBuilder(i)
+            .add("Apple")
+            .add("Orange")
+            .add("Pear")
+            .add("Dragonfruit", &bEnabled)
+        )
     ).addSubmenu("Testing", UImGui::TitlebarBuilder{}
-        .addMenuItem("Open", "LCTRL+LCMD+LOpt+O")
+        .addMenuItem("Open", "LCTRL+LCMD+LOpt+UpArr")
         .addMenuItem("Save", "LOpt+S")
         .addSeparator()
         .addMenuItem("After separator")
