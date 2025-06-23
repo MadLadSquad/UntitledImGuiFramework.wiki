@@ -34,6 +34,9 @@ public:
     TitlebarBuilder& addCheckbox(const FString& label, bool& bSelected, bool* bEnabled = nullptr);
     TitlebarBuilder& addRadioGroup(const RadioBuilder& submenu);
 
+    TitlebarBuilder& addAppMenuDefaultItems();
+    TitlebarBuilder& addWindowMenuDefaultItems();
+
     void finish() noexcept;
 
     void render() noexcept;
@@ -80,6 +83,69 @@ Now that you know how to build a menu, we need to render it. The following funct
 Due to the design of both dear imgui and the macOS OS menu API, it is currently impossible to have much reactivity in the menu, beyond dynamically changing whether a widget is enabled or disabled.
 
 For use-cases which require dynamic changing of labels and more, the entire menu needs to be rebuilt from scratch by calling the `clear` function and building the menu in the same manner as before.
+
+## Complying with macOS standards
+For your application to comply with the design language of macOS it needs to have some more components displayed on its menu.
+
+### The application menu
+The application menu is the first menu of your application's menu bar. It is always visible and is always named after your application, no matter the name you submit to macOS.
+
+There are some items that are required to be in the application menu, for example, an `About <application>` button, a `Quit <application>` button, or a `Services` submenu. Some applications can have additional menu items. For example, Safari also offers options for opening the settings or for clearing the browsing history:
+
+<img width="321" alt="image" src="https://github.com/user-attachments/assets/b376f7aa-247a-4271-8836-cefe2bf64a72" />
+
+You can generate these defaults using the `addAppMenuDefaultItems()` function inside your application menu:
+
+<img width="260" alt="image" src="https://github.com/user-attachments/assets/442b9114-20d8-4ad9-be9f-71fba446830e" />
+
+In development builds, or when the correct fields in the `Info.plist` file are not set, your `About <application>` popup might look like this:
+
+<img width="311" alt="image" src="https://github.com/user-attachments/assets/126150bd-d9b8-496c-9b2b-88bbbac836ee" />
+
+Make sure to set strings such as `NSHumanReadableCopyright`, `CFBundleName`, `CFBundleVersion` or `CFBundleShortVersionString` in your `Info.plist` file. This way, macOS can generate an `About <application>` popup for your application automatically. Example:
+
+<img width="311" alt="image" src="https://github.com/user-attachments/assets/d28cd2f3-ff62-4d56-b672-4de410bc6db2" />
+
+> [!CAUTION]
+> The function needs to be called for the first submenu of your application.
+
+### The `Window` menu
+Applications on macOS should have a `Window` menu that adds more advanced window controls, compared to the traffic light buttons. Your application might also add custom items to it. For example, Safari adds buttons to control tab arrangement:
+
+<img width="714" alt="image" src="https://github.com/user-attachments/assets/4329105d-849b-4840-b42c-ad808a74c911" />
+
+You can add the default settings using the `addWindowMenuDefaultItems()` function:
+
+<img width="563" alt="image" src="https://github.com/user-attachments/assets/23397a7b-ae15-4a1a-819f-c1df37194837" />
+
+> [!CAUTION]
+> The function needs to be called for a submenu that is already named `Window`
+
+> [!NOTE]
+> The `Window` menu is generally placed last, before the `Help` menu.
+
+### The `Help` menu
+On macOS, applications have to display a `Help` menu as their last menu. This menu consists of a search bar that can be used to search both the application's help book and its menu items.
+
+Your application can also add additional items to the `Help` menu, for example IDEs by JetBrains often add many additional help resources:
+
+<img width="439" alt="image" src="https://github.com/user-attachments/assets/e5401c67-1c8a-46d3-9cd6-f37b5cbbb698" />
+
+You can add the default help menu for your application using `addHelpMenuDefaultItems()` function:
+
+<img width="377" alt="image" src="https://github.com/user-attachments/assets/fbb86c33-24ca-435d-9aaf-4ede7cb940fb" />
+
+For applications that have not set a help book in their `Info.plist` file a popup like this will open when clicking on the `<Application> Help` button(Once a help book is added, the button will redirect automatically):
+
+<img width="275" alt="image" src="https://github.com/user-attachments/assets/cd9df9c8-c0a4-4887-80b8-34ce86d4af31" />
+
+Documentation on setting or adding help books can be found [here](https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/ProvidingUserAssitAppleHelp/authoring_help/authoring_help_book.html).
+
+> [!CAUTION]
+> The function needs to be called for a submenu that is already named `Help`
+
+> [!NOTE]
+> The `Help` menu should always be the last menu of your application.
 
 ## Example
 Here is an example menu:
