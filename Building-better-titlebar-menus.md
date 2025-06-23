@@ -156,9 +156,10 @@ void MyApp::Title::begin()
 
     static bool bEnabled = false;
 
+    builder
 #ifdef __APPLE__
     .addSubmenu("", UImGui::TitlebarBuilder{}
-        .addMenuItem("Quit", "LCMD+Q", [](void*) -> void { UImGui::Instance::shutdown(); })
+        .addAppMenuDefaultItems()
     )
 #endif
     .addSubmenu("File", UImGui::TitlebarBuilder{}
@@ -187,7 +188,16 @@ void MyApp::Title::begin()
         .addSeparator()
         .addMenuItem("After separator")
         .addSeparator()
-    ).setBuildNativeOnMacOS(true).finish();
+    )
+#ifdef __APPLE__
+    .addSubmenu("Window", UImGui::TitlebarBuilder{}
+        .addWindowMenuDefaultItems()
+    )
+#endif
+    .addSubmenu("Help", UImGui::TitlebarBuilder{}
+        .addHelpMenuDefaultItems()
+    )
+    .setBuildNativeOnMacOS(true).finish();
 }
 ```
 
