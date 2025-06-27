@@ -36,6 +36,7 @@ public:
 
     TitlebarBuilder& addAppMenuDefaultItems();
     TitlebarBuilder& addWindowMenuDefaultItems();
+    TitlebarBuilder& addEditMenuDefaultItems();
 
     void finish() noexcept;
 
@@ -109,12 +110,27 @@ Make sure to set strings such as `NSHumanReadableCopyright`, `CFBundleName`, `CF
 > [!CAUTION]
 > The function needs to be called for the first submenu of your application.
 
+### The `Edit` menu
+The edit menu is a common menu that most applications have. It should deal with tasks related to editing something in your application such as copy/paste, undo/redo, etc.
+
+Applications on macOS should provide an `Edit` menu with the following default items:
+
+<img width="283" alt="image" src="https://github.com/user-attachments/assets/19941d78-1561-47cf-a44d-67e2079caaa7" />
+
+You can add the default items using the `addEditMenuDefaultItems()` function.
+
+> [!CAUTION]
+> The function needs to be called for a submenu that is already named `Edit`
+
+> [!NOTE]
+> The macOS design guidelines mention that the `Edit` menu should always be after the `File` menu or in case a `File` menu does not exist, directly after the application menu.
+
 ### The `Window` menu
 Applications on macOS should have a `Window` menu that adds more advanced window controls, compared to the traffic light buttons. Your application might also add custom items to it. For example, Safari adds buttons to control tab arrangement:
 
 <img width="714" alt="image" src="https://github.com/user-attachments/assets/4329105d-849b-4840-b42c-ad808a74c911" />
 
-You can add the default settings using the `addWindowMenuDefaultItems()` function:
+You can add the default items using the `addWindowMenuDefaultItems()` function:
 
 <img width="563" alt="image" src="https://github.com/user-attachments/assets/23397a7b-ae15-4a1a-819f-c1df37194837" />
 
