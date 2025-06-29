@@ -147,7 +147,6 @@ enum UImGui_CursorVisibilityState
 {
     UIMGUI_CURSOR_VISIBILITY_STATE_NORMAL = 0x00034001,
     UIMGUI_CURSOR_VISIBILITY_STATE_HIDDEN = 0x00034002,
-    UIMGUI_CURSOR_VISIBILITY_STATE_DISABLED = 0x00034003
 };
 ```
 The functions, part of the C API, are the same, except that they are prefixed with `UImGui_Input_` and that the 
