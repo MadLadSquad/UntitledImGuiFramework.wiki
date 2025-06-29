@@ -321,7 +321,6 @@ class WindowInternal
 public:
     [[nodiscard]] GLFWwindow* data() const noexcept;
     bool& resized() noexcept;
-    void close() noexcept;
 
     // For consumption by the C API
     std::vector<std::function<void(const char**, size_t size)>> dragDropPathCCallbackList;
@@ -336,6 +335,7 @@ private:
 
     void saveConfig(bool bSaveKeybindings) noexcept;
     void openConfig();
+    void configureDefaultHints() const noexcept;
 
     void setTitle(String title) noexcept;
     void setIcon(String name) noexcept;
