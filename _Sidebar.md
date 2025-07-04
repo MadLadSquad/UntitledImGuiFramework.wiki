@@ -53,7 +53,7 @@
       - [The RendererUtils interface](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface)
       - [The GenericRenderer abstract class](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-GenericRenderer-abstract-class)
       - [Textures and custom renderers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Textures-and-custom-renderers)
-      - [Examples](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-renderer-examples)
+      - [Examples and tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-renderer-examples)
 - Developer and contributor resources
     - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
     - [Important internal classes](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes)
