@@ -79,7 +79,7 @@ sudo apt-get install git gcc make g++ cmake libglfw3 libglfw3-dev libyaml-cpp-de
 
 #### Fedora:
 ```sh
-sudo dnf install git gcc make g++ cmake glfw glfw-devel freetype freetype-devel vulkan vulkan-devel yaml-cpp-devel dbus dbus-devel vulkan-validation-layers-devel
+sudo dnf install git gcc make g++ cmake glfw glfw-devel freetype freetype-devel vulkan vulkan-devel yaml-cpp-devel dbus dbus-devel vulkan-validation-layers-devel wayland-devel libxkbcommon-devel
 ```
 
 #### Gentoo:
