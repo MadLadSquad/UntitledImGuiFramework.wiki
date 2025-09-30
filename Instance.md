@@ -62,6 +62,7 @@ bool bGlobalAllocatedOnHeap = true; // Set this to false if the global is a stac
 
 GenericRenderer* customRenderer = nullptr;
 GenericTexture* customTexture = nullptr;
+GenericWindow* customWindow = nullptr
 
 UImGui_CInitInfo* cInitInfo = nullptr;
 
