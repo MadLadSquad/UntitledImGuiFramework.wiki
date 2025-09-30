@@ -17,15 +17,15 @@ Additionally, you can provide flags to `UImGui::ClientSideBar::End`. By default,
 ```cpp
 typedef enum UImGui_ClientSideBarFlags
 {
-    UIMGUI_CLIENT_SIDE_BAR_FLAG_NONE = 0,
-    UIMGUI_CLIENT_SIDE_BAR_FLAG_MINIMISE_BUTTON,
-    UIMGUI_CLIENT_SIDE_BAR_FLAG_MAXIMISE_BUTTON,
-    UIMGUI_CLIENT_SIDE_BAR_FLAG_CLOSE_BUTTON,
-    UIMGUI_CLIENT_SIDE_BAR_FLAG_MOVEABLE,
-    UIMGUI_CLIENT_SIDE_BAR_FLAG_ALL = UIMGUI_CLIENT_SIDE_BAR_FLAG_MINIMISE_BUTTON
-                                    | UIMGUI_CLIENT_SIDE_BAR_FLAG_MAXIMISE_BUTTON
-                                    | UIMGUI_CLIENT_SIDE_BAR_FLAG_CLOSE_BUTTON
-                                    | UIMGUI_CLIENT_SIDE_BAR_FLAG_MOVEABLE
+    UIMGUI_CLIENT_SIDE_BAR_FLAG_NONE                = 0,
+    UIMGUI_CLIENT_SIDE_BAR_FLAG_MINIMISE_BUTTON     = 1 << 0,
+    UIMGUI_CLIENT_SIDE_BAR_FLAG_MAXIMISE_BUTTON     = 1 << 1,
+    UIMGUI_CLIENT_SIDE_BAR_FLAG_CLOSE_BUTTON        = 1 << 2,
+    UIMGUI_CLIENT_SIDE_BAR_FLAG_MOVEABLE            = 1 << 3,
+    UIMGUI_CLIENT_SIDE_BAR_FLAG_ALL                 = UIMGUI_CLIENT_SIDE_BAR_FLAG_MINIMISE_BUTTON
+                                                    | UIMGUI_CLIENT_SIDE_BAR_FLAG_MAXIMISE_BUTTON
+                                                    | UIMGUI_CLIENT_SIDE_BAR_FLAG_CLOSE_BUTTON
+                                                    | UIMGUI_CLIENT_SIDE_BAR_FLAG_MOVEABLE
 } UImGui_ClientSideBarFlags;
 ```
 You also have the ability to provide custom colours for the hover and active modes of the close button. By default, the last 2 parameters, of type `FVector4` are set to `{ 0.753f, 0.110f, 0.157f, 1.0f }, { 0.972f, 0.894f, 0.360f, 1.0f }`.
