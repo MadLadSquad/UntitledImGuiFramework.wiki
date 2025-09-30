@@ -51,20 +51,6 @@ The `Renderer` folder contains the rendering code. The `Renderer` files define t
 
 The `Texture` files defined the user-facing `Texture` class.
 
-### Renderer/ImGui
-This folder contains the following:
-
-#### ImGui
-This class defines internal code that sets up dear imgui. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
-
-#### UImGuiExtensions
-This class defines some glue code that integrates dear imgui with our own custom types. They currently implement:
-
-1. `imgui_stdlib` functions for our own custom `FString` type
-
-#### ClientSideBar
-An implementation of a native dear imgui client-side bar window decorations.
-
 ### Renderer/RendererUtils
 The `RendererUtils` interface for building custom renderers. [Documenation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface).
 
@@ -78,17 +64,22 @@ Each folder has the following classes:
 
 [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#renderergenericrenderer).
 
-### Renderer/Window
-The `Renderer/Window` folder contains the code for the internal window management class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererutilswindow).
+## ImGui
+This folder contains the following:
 
-The following translation units are used to separate the window code into logical multiple modules:
+### ImGui
+This class defines internal code that sets up dear imgui. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
 
-1. `Callbacks.cpp` - contains all callback code
-1. `Monitors.cpp` - contains all code related to monitors and monitor handling
-1. `Platform.cpp` - contains all platform functions. On macOS, this code calls the functions from the `macOS` subdirectory
-1. `Window.cpp` - all remaining generic window code
+### UImGuiExtensions
+This class defines some glue code that integrates dear imgui with our own custom types. They currently implement:
 
-It also contains a `macOS` subdirectory that provides us with the platform-specific functionality for the `Window` interface, by calling Objective-C code.
+1. `imgui_stdlib` functions for our own custom `FString` type
+
+### ClientSideBar
+An implementation of a native dear imgui client-side bar window decorations.
+
+## Window
+The `Window` folder contains the code for `GenericWindow`, `GenericMonitor` and the default `GLFW` window implementation as well as a small utility adapter `Window` class.
 
 ## Framework.hpp
 Includes header files that are going to be used by all files generated under the `Source` directory.
