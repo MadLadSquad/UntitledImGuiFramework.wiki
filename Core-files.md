@@ -68,7 +68,7 @@ Each folder has the following classes:
 This folder contains the following:
 
 ### ImGui
-This class defines internal code that sets up dear imgui. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererimguiimgui)
+This class defines internal code that sets up dear imgui. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#imguiimgui)
 
 ### UImGuiExtensions
 This class defines some glue code that integrates dear imgui with our own custom types. They currently implement:
