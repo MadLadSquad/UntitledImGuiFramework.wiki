@@ -35,7 +35,7 @@ The `parseCustomConfig()` function is called during the loading of `Config/Core/
 ## The `setupWindowIntegration()` function
 This function is called before the window is created. Renderers should set up their window hints there. For example, an OpenGL renderer may call `UImGui::RendererUtils::OpenGL::setHints()` or another renderer may call `UImGui::RendererUtils::setupManually()`.
 
-You can also set up any additional raw hints here. For example, an OpenGL renderer may want to enable MSAA using a line similar to this `glfwWindowHint(GLFW_SAMPLES, static_cast<int>(UImGui::Renderer::data().msaaSamples));`.
+You can also set up any additional raw hints here.
 
 > [!TIP]
 > This is also a good place to set your texture renderer type using a line like `UImGui::Renderer::data()->textureRendererType = UIMGUI_RENDERER_TYPE_CUSTOM;`
@@ -43,29 +43,30 @@ You can also set up any additional raw hints here. For example, an OpenGL render
 ## The `setupPostWindowCreation` function
 This function is called after the window is created and is mainly used for OpenGL renderers, because in OpenGL the context needs to be created and set up as part of the window creation process. For example, an OpenGL renderer might have code similar to this there:
 ```cpp
-virtual void setupPostWindowCreation() noexcept override
+void UImGui::OpenGLRenderer::setupPostWindowCreation() noexcept
 {
+    RendererUtils::OpenGL::setCurrentContext(RendererUtils::OpenGL::createContext());
+    RendererUtils::OpenGL::setSwapInterval(Renderer::data().bUsingVSync);
 #if !__APPLE__
-    const int version = gladLoadGL(glfwGetProcAddress);
+    const int version = gladLoadGL(RendererUtils::OpenGL::getProcAddressFunction());
     Logger::log
     (
-    #ifdef __EMSCRIPTEN__
+#ifdef __EMSCRIPTEN__
         "Successfully loaded WebGL ",
-    #else
+#else
         "Successfully loaded OpenGL ",
-    #endif
+#endif
         ULOG_LOG_TYPE_SUCCESS, GLAD_VERSION_MAJOR(version), ".", GLAD_VERSION_MINOR(version)
     );
 #endif
 
-    glfwSwapInterval(UImGui_Renderer_data()->bUsingVSync);
     glEnable(GL_MULTISAMPLE);
     glEnable(GL_DEPTH_TEST);
 
-    const auto size = UImGui_Window_windowSize();
+    const auto size = Window::getWindowSize();
 
     // Set viewport and global pointer to use in callbacks
-    glViewport(0, 0, CAST(int, size->x), CAST(int, size->y));
+    glViewport(0, 0, CAST(int, size.x), CAST(int, size.y));
 }
 ```
 
@@ -152,11 +153,8 @@ OpenGL example:
 ```cpp
 void UImGui::OpenGLRenderer::ImGuiInit() noexcept
 {
-    ImGui_ImplGlfw_InitForOpenGL(Window::getInternal(), true);
-
-#ifdef __EMSCRIPTEN__
-    ImGui_ImplGlfw_InstallEmscriptenCallbacks(Window::getInternal(), "canvas");
-#endif
+    RendererUtils::OpenGL::ImGuiInit();
+    RendererUtils::ImGuiInstallCallbacks();
     ImGui_ImplOpenGL3_Init(UIMGUI_LATEST_GLSL_VERSION);
 }
 ```
@@ -164,29 +162,39 @@ WebGPU example:
 ```cpp
 void UImGui::WebGPURenderer::ImGuiInit() noexcept
 {
-    ImGui_ImplGlfw_InitForOther(Window::getInternal(), true);
-    ImGui_ImplGlfw_InstallEmscriptenCallbacks(Window::getInternal(), "canvas");
+    RendererUtils::ImGuiInitOther();
+    RendererUtils::ImGuiInstallCallbacks();
+
+    ImGui_ImplWGPU_InitInfo initInfo{};
+    initInfo.Device = device;
+    initInfo.NumFramesInFlight = 3;
+    initInfo.RenderTargetFormat = preferredFormat;
+    initInfo.DepthStencilFormat = WGPUTextureFormat_Undefined;
+    initInfo.PipelineMultisampleState.count = static_cast<uint32_t>(Renderer::data().msaaSamples > 1 ? 4 : 1);
+
+    ImGui_ImplWGPU_Init(&initInfo);
 }
 ```
 Vulkan example:
 ```cpp
 void UImGui::WebGPURenderer::ImGuiInit() noexcept
 {
-    ImGui_ImplGlfw_InitForVulkan(Window::getInternal(), true);
+    RendererUtils::Vulkan::ImGuiInit();
     ImGui_ImplVulkan_InitInfo initInfo =
     {
+        .ApiVersion = VK_API_VERSION_1_4,
         .Instance = instance->data(),
         .PhysicalDevice = device->physicalDevice,
         .Device = device->device,
         .QueueFamily = CAST(uint32_t, device->indices.graphicsFamily),
         .Queue = device->queue,
         .DescriptorPool = device->descriptorPools.pool,
-        .RenderPass = window.RenderPass,
         .MinImageCount = CAST(uint32_t, minimalImageCount),
         .ImageCount = window.ImageCount,
-        .MSAASamples = CAST(VkSampleCountFlagBits, Renderer::data().msaaSamples),
         .PipelineCache = VK_NULL_HANDLE,
+        .RenderPass = window.RenderPass,
         .Subpass = 0,
+        .MSAASamples = CAST(VkSampleCountFlagBits, Renderer::data().msaaSamples),
         .Allocator = nullptr,
         .CheckVkResultFn = [](VkResult result) -> void
         {
