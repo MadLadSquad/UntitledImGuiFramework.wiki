@@ -197,6 +197,7 @@ typedef struct UImGui_CInitInfo
 
     UImGui_CGenericRenderer* customRenderer;
     UImGui_CGenericTexture* customTexture;
+    UImGui_CGenericWindow* customWindow;
 } UImGui_CInitInfo;
 ```
 Here there are the familiar 3 events, which store C component handles. Additionally, there are the 2 variables 
