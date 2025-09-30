@@ -5,10 +5,16 @@ class Window
 {
 public:
     static void setTitle(String name) noexcept;
+    static String getTitle() noexcept;
+    static void setTitleSetting(String name) noexcept;
+    static String getTitleSetting() noexcept;
 
     static void setIcon(String name) noexcept;
+    static String getIconLocation() noexcept;
+    static String getIconLocationSetting() noexcept;
+    strtic void setIconLocationSetting(String name) noexcept;
 
-    static float aspectRatio() noexcept;
+    static float getAspectRatio() noexcept;
 
     static FVector2 getCurrentWindowPosition() noexcept;
     static FVector2 getLastWindowPosition() noexcept;
@@ -17,27 +23,22 @@ public:
     static void setCurrentWindowPosition(FVector2 pos) noexcept;
     static void pushWindowPositionChangeCallback(const std::function<void(FVector2)>& f) noexcept;
 
-    static FVector2& windowSize() noexcept;
-    static bool& fullscreen() noexcept;
+    static FVector2 getWindowSize() noexcept;
+    static FVector2& getWindowSizeSetting() noexcept;
 
-    static FString& name() noexcept;
-    static FString& iconLocation() noexcept;
+    static bool getWindowFullscreen() noexcept;
+    static bool& getWindowFullscreenSetting() noexcept;
+    static setWindowFullscreen(bool bFullscreen) noexcept;
 
     static void saveSettings(bool bSaveKeybinds) noexcept;
-
     static void refreshSettings() noexcept;
 
     static void close() noexcept;
-
     static void pushWindowCloseCallback(const std::function<void(void)>& f) noexcept;
 
     class Platform
     {
     public:
-        Platform() = delete;
-        Platform(const Platform&) = delete;
-        void operator=(Platform const&) = delete;
-
         static void setWindowAlwaysOnTop() noexcept;
         static void setWindowAlwaysOnBottom(bool bShowInPager = false, bool bShowOnTaskbar = false) noexcept;
 
@@ -53,7 +54,7 @@ public:
     };
 
     static void setWindowSizeInScreenCoords(FVector2 sz) noexcept;
-    static FVector2& getWindowSizeInScreenCoords() noexcept;
+    static FVector2 getWindowSizeInScreenCoords() noexcept;
     static void pushWindowResizedInScreenCoordsCallback(const std::function<void(int, int)>& f) noexcept;
     static void setWindowResizeable(bool bResizeable) noexcept;
     static bool& getWindowResizeableSetting() noexcept;
@@ -102,13 +103,11 @@ public:
     static bool getWindowCurrentlyMaximised() noexcept;
 
     static Monitor getWindowMonitor() noexcept;
-    static void setWindowMonitor(const Monitor& monitor) noexcept;
-    static std::vector<Monitor>& getMonitors() noexcept;
+    static Monitor getPrimaryMonitor() noexcept;
+    static const std::vector<Monitor>& getMonitors() noexcept;
 
-    static std::vector<FString>& getOSDragDropStrings() noexcept;
-    static void pushWindowOSDragDropCallback(const std::function<void(std::vector<FString>&)>& f) noexcept;
+    static void pushWindowOSDragDropCallback(const std::function<void(const FString&)>& f) noexcept;
 
-    static void pushWindowErrorCallback(const std::function<void(int, String)>& f) noexcept;
     static GLFWwindow* getInternal() noexcept; // This returns the internal window pointer, use this for custom rendering if needed
 };
 ```
@@ -120,21 +119,12 @@ The functions are self-explanatory in what they do. However, we have to make som
 ## Notable functions
 The following functions are notable.
 
-### Error handling:
-By default, errors are printed using the logger. To add additional handling use the `pushWindowErrorCallback` 
-function with a callback of type `std::function<void(int, const char*)>`, where the first argument is the error code 
-and the second is the UTF-8 error string.
-
 ### Window settings:
+Functions following the following pattern `get*Setting()` or `set*Setting()` are used to modify the window's settings instead of the current properties. These settings can be saved by calling the `saveSettings(bool)` function.
 
-1. `setTitle` - Sets the title of the window
-1. `setIcon` - Sets the icon of the window
-1. `aspectRatio` - Returns the aspect ratio of the window
-1. `getCurrentWindowPosition` - Returns the position of the window
-1. `getLastWindowPosition` - Returns the last window position
-1. `getWindowPositionChange` - The delta of the current and last window positions
-1. `windowSize` - Returns the window size
-1. `close` - Closes the window and therefore the application.
+You can also refresh the current properties after modifying the window settings by calling `refreshSettings()`.
+
+More information on window configuration can be found below.
 
 ### Platform:
 
@@ -172,7 +162,6 @@ on this feature for more information on what is enabled/disabled with each windo
 1. `setWindowResizeable` - Changes resize-ability of the window, not the setting
 1. `getWindowResizeableSetting` - Returns a reference to the setting that can be edited
 1. `getWindowCurrentlyResizeable` - Returns the current resize-ability of the window
-1. `getWindowDecorationFrameDistances` - Returns the distance between the surface and the outside of the window decorations in `vec4` format, where `x` = `left`, `y` = `top`, `z` = `right`, `w` = `bottom`
 
 ### Visibility:
 1. `hideWindow`/`showWindow` - Hides/Shows the window, but doesn't change the setting
@@ -187,27 +176,31 @@ on this feature for more information on what is enabled/disabled with each windo
 1. `getWindowCurrentlyFocused` - Returns the current focused state of the window
 
 ### Decorations:
+
 1. `getWindowContentScale` - returns the content scale of the window, which can be used to scale things like UI elements correctly on the screen depending on the DPI
 1. `getCurrentWindowDecoratedState` - Returns the current decoration state of the window, not the setting
 1. `getWindowDecoratedSetting` - Returns a reference to the decorated setting
 1. `setWindowDecorated` - Sets the window decoration state
-1. `windowSurfaceTransparent` - Returns a reference to the surface transparency setting of the window
+1. `windowSurfaceTransparentSetting` - Returns a reference to whether window surface transparency is enabled for this window
+1. `getWindowDecorationFrameDistances` - Returns the window decoration frame distrances as an FVector4 where x is left, y is to, z is right and w is bottom
 
-### Window iconification/minimisation:
+### Window iconification, maximisation and state restoration.
+
 1. `iconifyWindow` - Iconifies/Minimizes the window
 1. `restoreWindowState` - Restores a window from iconification or maximisation
 1. `getWindowIconified` - Gets the current iconified state of the window
-
-### Window size:
 1. `maximiseWindow` - Maximises the window
 1. `getWindowMaximisedSetting` - Returns the window maximisation setting
 1. `getWindowCurrentlyMaximised` - Returns the current window maximisation state
+
+### Window size:
+
 1. `setSizeLimits` - Sets min and max size limits of the window, `-1` for no limit
 1. `setSizeLimitByAspectRatio` - Sets the size limit by aspect ratio, can coexist with the other size limits setting. `-1` for no limit
 1. `getSizeLimits` - Returns the min and max size limits as a `vec4` where `x` = `min x`, `y` = `min y`, `z` = `max x` and `w` = `max w`
+1. `getAspectRatioSizeLimits` - Returns the aspect ration size limits.
 
 ### OS drag drop API:
-1. `getOSDragDropStrings` - Returns an array of strings returned by the OS when the drag drop event was executed(volatile, storing for a long time is not recommended)
 1. `pushWindowOSDragDropCallback` - Adds a callback function to be called when the window receives an OS drag drop event
 
 ### Monitor API
@@ -215,55 +208,43 @@ The monitor API allows the developer to control the monitor state and get data a
 A monitor can be fetched using the following functions:
 
 1. `getWindowMonitor` - Returns the monitor of the current window
+1. `getPrimaryMonitor` - Returns the primary monitor on the given sysetm
 1. `getMonitors` - Returns a list of all available monitors. The first monitor is the primary monitor, i.e. the monitor where global UI elements like taskbars spawn
 
-These 2 functions return a `Monitor` struct and an array of `Monitor` structs, respectively. 
+These 3 functions return a `Monitor` struct and an array of `Monitor` structs, respectively. 
 The `Monitor` struct looks like this:
 ```cpp
 struct Monitor
 {
 public:
-    FVector2 getPhysicalSize() noexcept;
-    FVector2 getContentScale() noexcept;
-    FVector2 getVirtualPosition() noexcept;
-
     FVector4 getWorkArea() noexcept;
+    double getContentScale() noexcept;
+    FVector2 getSize() noexcept;
+    float getPixelDensity() noexcept;
 
-    FString getName() noexcept;
+    String getName() noexcept;
 
-    void pushEvent(const std::function<void(Monitor&, MonitorState)>& f) noexcept;
-
-    void* additionalData = nullptr;
-    size_t additionalDataSize = 0;
+    MonitorData& get() noexcept;
 };
 ```
 The member functions are like this:
 
-1. `getPhysicalSize` - Returns the approximate physical size of the monitor
 1. `getContentScale` - Returns the content scale parameter of the monitor
-1. `getVirtualPosition` - Returns the OS virtual position of the monitor
 1. `getWorkArea` - Returns the work area of the monitor in `vec4` format where `x` = `x pos`, `y` = `y pos`, `z` = `width` and `w` = `height`
 1. `getName` - Returns the OS name of the monitor, may not be unique
-1. `pushEvent` - Pushes an event local to this monitor, global events covered below. This event will be called when the monitor is connected or disconnected
+1. `getSize` - Returns the size of the monitor 
+1. `getPixelDensity` - Returns the pixel density of the monitor
+1. `get` - Returns the monitor's data in the form of a reference to a `MonitorData` struct.
 
-The member variables `additionalData` and `additionalDataSize` are there to provide additional data to be used by events.
-
-To push a global event, use `Window::pushGlobalMonitorCallback`. All events take a function of type 
-`std::function<void(Monitor&, MonitorState)>`. The first argument is the `Monitor` struct itself and the second is the 
-state of the monitor as defined in the `MonitorState` enum, which looks like this:
+The `MonitorData` struct looks like this:
 ```cpp
-enum MonitorState
+struct MonitorData
 {
-    UIMGUI_MONITOR_STATE_CONNECTED = 0x00040001,
-    UIMGUI_MONITOR_STATE_DISCONNECTED = 0x00040002
+    uintptr_t id;
+    void* additionalData;
+    size_t additionalDataSize;
 };
 ```
-
----
-
-Once a monitor is retrieved, the `Window::setWindowMonitor` function can be used to move the window to another monitor. 
-The underlying behaviour of this function moves the window to coordinates `(0;0)` of the new monitor, 
-preserves the old width and height and uses the new monitor's refresh rate
 
 ### Monitor C API
 The Monitor C API is the same as the C++ one, except for the naming changes in functions and the need for the 
@@ -317,8 +298,3 @@ The C API is the same as the C++ API, except that all function names are prefixe
 1. `UImGui_Monitor_` - For functions and variables part of the Monitor API
 
 Callbacks use the default C alternatives, as documented [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).
-
-Functions not included in the C API:
-
-1. `getOsDragDropStrings`
-1. `get` - This is internal code
