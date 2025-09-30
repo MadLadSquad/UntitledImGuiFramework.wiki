@@ -51,7 +51,7 @@
     - Using a custom rendering engine:
       - [Introduction](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Introduction-to-custom-renderers)
       - [The RendererUtils interface](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface)
-      - The WindowUtils interface
+      - [The WindowUtils interface](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-WindowUtils-interface)
       - [The GenericRenderer abstract class](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-GenericRenderer-abstract-class)
       - [Textures and custom renderers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Textures-and-custom-renderers)
       - [Examples and tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-renderer-examples)
