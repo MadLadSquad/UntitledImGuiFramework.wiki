@@ -5,8 +5,8 @@ class UIMGUI_PUBLIC_API Utility
 public:
     static void sanitiseFilepath(FString& str) noexcept;
 
-    static void keyToText(FString& text, const uint16_t& key, bool bLong) noexcept;
-    static FString keyToText(const uint16_t& key, bool bLong) noexcept;
+    static void keyToText(FString& text, CKeys key, bool bLong) noexcept;
+    static FString keyToText(const CKeys key, bool bLong) noexcept;
     static void keyToText(FString& text, const InputAction& action, bool bLong) noexcept;
     static FString keyToText(const InputAction& action, bool bLong) noexcept;
 
