@@ -48,12 +48,18 @@
     - [Production export and deployment](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Production-export-and-deployment)
     - [OS integration tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/OS-Integration-tips)
     - [Targeting WASM](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Targeting-WASM)
-    - Using a custom rendering engine
+    - Using a custom rendering engine:
       - [Introduction](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Introduction-to-custom-renderers)
       - [The RendererUtils interface](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface)
+      - The WindowUtils interface
       - [The GenericRenderer abstract class](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-GenericRenderer-abstract-class)
       - [Textures and custom renderers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Textures-and-custom-renderers)
       - [Examples and tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-renderer-examples)
+    - Using a custom windowing backend:
+      - Introduction
+      - The GenericWindow abstract class
+      - The GenericMonitor abstract class
+      - Examples and tips
 - Developer and contributor resources
     - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
     - [Important internal classes](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes)
