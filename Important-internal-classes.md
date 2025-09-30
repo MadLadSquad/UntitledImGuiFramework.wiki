@@ -274,7 +274,7 @@ Reference:
 1. `lastTime` - The frame render time for rendering the last frame
 1. `bIdling` - An internal boolean that tracks whether the user is idling. Used when power-saving is enabled
 
-## Renderer/ImGui/ImGui
+## ImGui/ImGui
 The `GUIRenderer` class contains internal functions that set up dear imgui through the different stages of 
 the render loop. It looks like this:
 ```cpp
@@ -294,7 +294,7 @@ Reference:
 1. `beginFrame` - Starts a new imgui frame
 1. `shutdown` - Cleans up imgui resources
 
-## Renderer/Window
+## Window
 ### Internal monitor C and C++ API bridge
 The `Monitor` class contains the `CInternalGetMonitorClassDoNotTouch` member class, which looks like this:
 ```cpp
@@ -312,147 +312,3 @@ public:
 It is here, mostly because of our header file design, which prevents us from using friend functions for accessing the
 private `GLFWmonitor*`. This class exists to store these functions, which will have access to the private 
 `GLFWmonitor*`. These will then be called from the implementation of the C API functions.
-
-### Internal window
-The internal `Window` class looks like this:
-```cpp
-class WindowInternal
-{
-public:
-    [[nodiscard]] GLFWwindow* data() const noexcept;
-    bool& resized() noexcept;
-
-    // For consumption by the C API
-    std::vector<std::function<void(const char**, size_t size)>> dragDropPathCCallbackList;
-private:
-    void updateKeyState() noexcept;
-
-    FVector2 windowSize = { 800.0f, 600.0f };
-    FVector2 windowSizeInScreenCoords;
-
-    std::array<uint16_t, 350> keys{};
-    std::vector<InputAction> inputActionList{};
-
-    void saveConfig(bool bSaveKeybindings) noexcept;
-    void openConfig();
-    void configureDefaultHints() const noexcept;
-
-    void setTitle(String title) noexcept;
-    void setIcon(String name) noexcept;
-
-    FVector2 getMousePositionChange() noexcept;
-    FVector2 getScroll() noexcept;
-
-    void createWindow() noexcept;
-    void destroyWindow() noexcept;
-
-    void configureCallbacks() noexcept;
-    static void framebufferSizeCallback(GLFWwindow* window, int width, int height) noexcept;
-    static void keyboardInputCallback(GLFWwindow* window, int key, int scanCode, int action, int mods) noexcept;
-    static void mouseKeyInputCallback(GLFWwindow* window, int button, int action, int mods) noexcept;
-    static void mouseCursorPositionCallback(GLFWwindow* window, double xpos, double ypos) noexcept;
-    static void scrollInputCallback(GLFWwindow* window, double xoffset, double yoffset) noexcept;
-    static void windowPositionCallback(GLFWwindow* window, int xpos, int ypos) noexcept;
-
-    static void windowSizeCallback(GLFWwindow* window, int width, int height) noexcept;
-    static void windowCloseCallback(GLFWwindow* window) noexcept;
-    static void windowFocusCallback(GLFWwindow* window, int focused) noexcept;
-    static void windowIconifyCallback(GLFWwindow* window, int iconified) noexcept;
-    static void windowContentScaleCallback(GLFWwindow* window, float x, float y) noexcept;
-    static void windowRefreshCallback(GLFWwindow* window) noexcept;
-    static void windowMaximisedCallback(GLFWwindow* window, int maximised) noexcept;
-
-    static void monitorCallback(GLFWmonitor* monitor, int event) noexcept;
-
-    static void windowOSDragDropCallback(GLFWwindow* window, int count, const char** paths) noexcept;
-
-    static void windowErrorCallback(int code, const char* description) noexcept;
-
-    void setWindowAlwaysOnTop() noexcept;
-    void setWindowAlwaysBelow() noexcept;
-    void disableWindowMoving() noexcept;
-
-    void setShowWindowInPager(bool bShowInPagerr) noexcept;
-    void setShowWindowOnTaskbar(bool bShowOnTaskbarr) noexcept;
-
-    void setWindowType(const char* type) noexcept;
-
-    size_t getWindowID() noexcept;
-    
-    bool bShowOnPager = true;
-    bool bShowOnTaskbar = true;
-
-    std::vector<std::function<void(int, int)>> windowResizeCallbackList;
-    std::vector<std::function<void(int, int)>> windowResizeInScreenCoordCallbackList;
-    std::vector<std::function<void(void)>> windowCloseCallbackList;
-    std::vector<std::function<void(bool)>> windowFocusCallbackList;
-    std::vector<std::function<void(bool)>> windowIconifiedCallbackList;
-    std::vector<std::function<void(FVector2)>> windowPositionChangeCallbackList;
-    std::vector<std::function<void(FVector2)>> windowContentScaleChangeCallbackList;
-    std::vector<std::function<void(void)>> windowRefreshCallbackList;
-    std::vector<std::function<void(bool)>> windowMaximisedCallbackList;
-    std::vector<std::function<void(Monitor&, MonitorState)>> windowMonitorCallbackList;
-    std::vector<std::function<void(std::vector<FString>&)>> dragDropPathCallbackList;
-    
-    std::vector<std::function<void(int, const char*)>> windowErrorCallbackList;
-
-    std::vector<FString> dragDropPaths;
-
-    std::vector<Monitor> monitors;
-
-    GLFWwindow* windowMain = nullptr;
-    WindowData windowData;
-
-    bool bFirstMove = true;
-    bool bResized = false;
-
-    FVector2 mousePos = { 0.0f, 0.0f };
-    FVector2 mouseLastPos = { 0.0f, 0.0f };
-    FVector2 mouseOffset = { 0.0f, 0.0f };
-
-    FVector2 scroll;
-
-    FVector2 windowLastPos = { 0.0f, 0.0f };
-    FVector2 windowCurrentPos = { 0.0f, 0.0f };
-};
-```
-Functions:
-
-1. `data` - Returns the internal GLFW window context
-1. `resized` - Resized a boolean reference to check if the window was resized
-1. `close` - Close the window
-1. `updateKeyState` - Updates the state of `InputAction`s after all keys' state is known, i.e. after `glfwPollEvents`
-1. `saveConfig` - Saves window settings
-1. `openConfig` - Loads window settings
-1. `setTitle` - Sets the title of the window
-1. `setIcon` - Sets the window icon
-1. `getMousePositionChange` - Returns the difference between the last and current mouse position
-1. `getScroll` - Returns the current scroll value as a `FVector2`
-1. `createWindow`, `destroyWindow` - Creates/destroys the window context
-1. `configureCallbacks` - Sets up the callbacks
-1. `setWindowAlwaysOnTop` - Backend version of the same function in the `Window` interface. Makes the window appear as the top most window.
-1. `setWindowAlwaysBelow` - Backend version of the same function in the `Window` interface. Makes the window appear as the root or bottom-most window.
-1. `disableWindowMoving` - Backend version of the same function in the `Window` interface. Completely disable movement of the window by the user
-1. `setShowWindowInPager` - Backend version of the same function in the `Window` interface. Toggles display of the window in the pager
-1. `setShowWindowOnTaskbar` - Backend version of the same function in the `Window` interface. Toggles display of the window in the taskbar
-1. `setWindowType` - Backend version of the same function in the `Window` interface. Given a C string, sets the given X11 semantic window type as defined by [the X11 documentation](https://specifications.freedesktop.org/wm-spec/1.3/ar01s05.html#idm45811203610576).
-1. `getWindowID` - Backend version of the same function in the `Window` interface. Returns the ID of the current Window.
-1. The rest - Callbacks for window events.
-
-Variables:
-
-1. `windowSize` - The size of the window as a `FVector2`
-1. `windowSizeInScreenCoords` - The size of the window in screen coordinates as an `FVector2`
-1. `keys` - An array of events on a given key code
-1. `inputActionList` - The internal list of input actions
-1. `dragDropPaths` - A list of all paths that were acquired by the window on OS file drag and drop into it
-1. `bShowOnPager` - The internal bool that is used to check whether the window is shown on the pager
-1. `bShowOnTaskbar` - The internal bool that is used to check whether the window is shown on the taskbar
-1. `monitors` - The internal monitors array
-1. `windowMain` - The internal GLFW window context
-1. `windowData` - The internal instance of the `WindowData` struct
-1. `bResized` - To check whether the window was resized
-1. `mousePos`, `mouseLastPos`, `mouseOffset` - Mouse positions as `FVector2`
-1. `scroll` - Current scroll value
-1. `windowCurrentPos`, `windowLastPos` - Window positions as `FVector2`
-1. The rest - `std::vector<std::function<void(T)>>` style variables which store the callbacks pushed by the `Window` interface by `pushWindow*Callback` functions
