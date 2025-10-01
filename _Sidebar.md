@@ -59,7 +59,7 @@
       - [Introduction](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Introduction-to-custom-window-backends)
       - The GenericWindow abstract class
       - The GenericMonitor abstract class
-      - Examples and tips
+      - [Examples and tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-window-backend-examples)
 - Developer and contributor resources
     - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
     - [Important internal classes](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes)
