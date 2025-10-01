@@ -1,114 +1,292 @@
-The Window interface provides a bunch of utility functions to modify the state of your window. 
-Here is what the class looks like:
+The Window interface provides a bunch of utility functions to modify the state of your window. The class looks like this:
 ```cpp
 class Window
 {
 public:
+    // Event Safety - begin, style, post-begin
     static void setTitle(String name) noexcept;
+
+    // Event Safety - begin, style, post-begin
     static String getTitle() noexcept;
+
+    // Event Safety - begin, style, post-begin
     static void setTitleSetting(String name) noexcept;
+
+    // Event Safety - begin, style, post-begin
     static String getTitleSetting() noexcept;
 
+    // Event Safety - begin, style, post-begin
     static void setIcon(String name) noexcept;
-    static String getIconLocation() noexcept;
-    static String getIconLocationSetting() noexcept;
-    strtic void setIconLocationSetting(String name) noexcept;
 
+    // Event Safety - begin, style, post-begin
+    static String getIconLocation() noexcept;
+
+    // Event Safety - begin, style, post-begin
+    static String getIconLocationSetting() noexcept;
+
+    // Event Safety - begin, style, post-begin
+    static void setIconLocationSetting(String location) noexcept;
+
+    // Event Safety - begin, style, post-begin
     static float getAspectRatio() noexcept;
 
+    // Event Safety - begin, style, post-begin
     static FVector2 getCurrentWindowPosition() noexcept;
+
+    // Event Safety - begin, style, post-begin
     static FVector2 getLastWindowPosition() noexcept;
+
+    // Event Safety - begin, style, post-begin
     static FVector2 getWindowPositionChange() noexcept;
 
+    // Event Safety - begin, style, post-begin
     static void setCurrentWindowPosition(FVector2 pos) noexcept;
-    static void pushWindowPositionChangeCallback(const std::function<void(FVector2)>& f) noexcept;
 
+    // Event Safety - begin, style, post-begin
+    static void pushWindowPositionChangeCallback(const TFunction<void(FVector2)>& f) noexcept;
+
+    // Event Safety - begin, style, post-begin
     static FVector2 getWindowSize() noexcept;
+
+    // Event Safety - begin, style, post-begin
     static FVector2& getWindowSizeSetting() noexcept;
 
+    // Event Safety - begin, style, post-begin
     static bool getWindowFullscreen() noexcept;
-    static bool& getWindowFullscreenSetting() noexcept;
-    static setWindowFullscreen(bool bFullscreen) noexcept;
 
+    // Event Safety - begin, style, post-begin
+    static bool& getWindowFullscreenSetting() noexcept;
+
+    // Event Safety - begin, style, post-begin
+    static void setWindowFullscreen(bool bFullscreen) noexcept;
+
+    // Event Safety - begin, style, post-begin
     static void saveSettings(bool bSaveKeybinds) noexcept;
+
+    // Event Safety - post-style, post-begin
     static void refreshSettings() noexcept;
 
+    // Event Safety - begin, style, post-begin
     static void close() noexcept;
-    static void pushWindowCloseCallback(const std::function<void(void)>& f) noexcept;
-
+    
+    // Event Safety - begin, style, post-begin
+    static void pushWindowCloseCallback(const TFunction<void(void)>& f) noexcept;
+    
     class Platform
     {
     public:
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - X11, Win32, macOS
         static void setWindowAlwaysOnTop() noexcept;
-        static void setWindowAlwaysOnBottom(bool bShowInPager = false, bool bShowOnTaskbar = false) noexcept;
 
-        static void setWindowShowingOnPager() noexcept;
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - X11, Win32, macOS
+        static void setWindowAlwaysOnBottom() noexcept;
+
+        // Event Safety - begin, style, post-begin
+        // GLFW Platform note: On Win32 "setWindowShowingOnPager" and "setWindowShowingOnTaskbar" run the same code,
+        // as it is not possible to disable the window from showing on both the taskbar and window switcher
+        // Available for GLFW platforms - X11, Win32
+        static void setWindowShowingOnPager(bool bShowInPager) noexcept;
+
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - X11, Win32
         static bool getWindowShowingOnPager() noexcept;
 
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - X11, Win32
         static void setWindowShowingOnTaskbar(bool bShowOnTaskbar) noexcept;
+
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - X11, Win32
         static bool getWindowShowingOnTaskbar() noexcept;
 
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - X11
+        // Sets the X11 window type
         static void setWindowType(String type) noexcept;
 
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - X11, Win32, macOS
+        // Returns the window ID as a size_t. On macOS this is the integer representation of the window pointer
         static size_t getWindowID() noexcept;
+
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - Win32, macOS, Emscripten, X11 & Wayland
+        // Returns the native window handle as a void*
+        static void* getNativeWindowHandle() noexcept;
+
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - Win32, macOS, Emscripten, X11 & Wayland
+        // Returns the native window handle as a void*
+        static WindowPlatform getCurrentWindowPlatform() noexcept;
+
+        // Event Safety - begin, style, post-begin
+        // Available for GLFW platforms - X11 & Wayland. The other platforms return null. Cross-platform libraries
+        // should handle null values without any issues though.
+        static void* getNativeDisplay() noexcept;
     };
 
+    // Event safety - begin, style, post-begin
     static void setWindowSizeInScreenCoords(FVector2 sz) noexcept;
+
+    // Event safety - begin, style, post-begin
     static FVector2 getWindowSizeInScreenCoords() noexcept;
-    static void pushWindowResizedInScreenCoordsCallback(const std::function<void(int, int)>& f) noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Pushes a new callback to the event list
+    static void pushWindowResizedInScreenCoordsCallback(const TFunction<void(int, int)>& f) noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Changes resize-ability of the window, not the setting
     static void setWindowResizeable(bool bResizeable) noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Returns the setting, doesn't modify the window
     static bool& getWindowResizeableSetting() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Returns the current resize state of the window
     static bool getWindowCurrentlyResizeable() noexcept;
 
-    static void pushWindowResizeCallback(const std::function<void(int, int)>& f) noexcept;
+    // Event safety - begin, style, post-begin
+    // Pushes a new callback to the event list
+    static void pushWindowResizeCallback(const TFunction<void(int, int)>& f) noexcept;
 
+    // Event safety - begin, style, post-begin
+    // x = left; y = top; z = right; w = bottom
     static FVector4 getWindowDecorationFrameDistances() noexcept;
 
+    // Event safety - begin, style, post-begin
     static void requestWindowAttention() noexcept;
 
+    // Event safety - begin, style, post-begin
+    // This doesn't change the "hidden" setting, use the `getWindowHidden` function to change it
     static void hideWindow() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // This doesn't change the "hidden" setting, use the `getWindowHidden` function to change it
     static void showWindow() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Used to change the "hidden" setting, doesn't modify the current hidden state
     static bool& getWindowHiddenSetting() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Used to get the current window hidden state
     static bool getWindowCurrentlyHidden() noexcept;
 
-    static bool& windowSurfaceTransparent() noexcept;
+    // Event safety - begin, style, post-begin
+    static bool getWindowSurfaceTransparent() noexcept;
 
+    // Event safety - begin, style, post-begin
+    static void setWindowSurfaceTransparent(bool bTransparent) noexcept;
+
+    // Event safety - begin, style, post-begin
+    static bool& getWindowSurfaceTransparentSetting() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // This doesn't change the "focused" setting, use the `getWindowFocused` function
     static void focusWindow() noexcept;
-    static bool& getWindowFocusedSetting() noexcept;
-    static bool getWindowCurrentlyFocused() noexcept;
-    static void pushWindowFocusCallback(const std::function<void(bool)>& f) noexcept;
 
+    // Event safety - begin, style, post-begin
+    // Used to change the "focused" setting, doesn't modify the current focused state
+    static bool& getWindowFocusedSetting() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Used to get the current window focus state
+    static bool getWindowCurrentlyFocused() noexcept;
+
+    // Event safety - begin, style, post-begin
+    static void pushWindowFocusCallback(const TFunction<void(bool)>& f) noexcept;
+
+    // Event safety - begin, style, post-begin
     static void iconifyWindow() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Restores window from iconification and maximisation
     static void restoreWindowState() noexcept;
-    static void pushWindowIconifyCallback(const std::function<void(bool)>& f) noexcept;
+
+    // Event safety - begin, style, post-begin
+    static void pushWindowIconifyCallback(const TFunction<void(bool)>& f) noexcept;
+
+    // Event safety - begin, style, post-begin
     static bool getWindowIconified() noexcept;
 
+    // Event safety - begin, style, post-begin
     static FVector2 getWindowContentScale() noexcept;
-    static void pushWindowContentScaleCallback(const std::function<void(FVector2)>& f) noexcept;
 
+    // Event safety - begin, style, post-begin
+    static void pushWindowContentScaleCallback(const TFunction<void(FVector2)>& f) noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Calling without arguments resets to the default state
     static void setSizeLimits(FVector2 min = { -1, -1 }, FVector2 max = { -1, -1 }) noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Calling without an argument resets to the default state
     static void setSizeLimitByAspectRatio(FVector2 ratio = { -1, -1 }) noexcept;
+
+    // Event safety = begin, style, post-begin
+    // Returns the settings value for the size limits, doesn't edit them
     static FVector4& getSizeLimits() noexcept;
+
+    // Event safety = begin, style, post-begin
+    // Returns the settings value for the aspect ratio size limits, doesn't edit them
     static FVector2& getAspectRatioSizeLimits() noexcept;
 
+    // Event safety - begin, style, post-begin
+    // Returns the current state of the window, not the setting
     static bool getCurrentWindowDecoratedState() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Returns the setting, not the current state of the window
     static bool& getWindowDecoratedSetting() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Sets the decoration state of the window
     static void setWindowDecorated(bool bDecorated) noexcept;
 
-    static void pushWindowRefreshCallback(const std::function<void(void)>& f) noexcept;
+    // Event safety - begin, style, post-begin
+    static void pushWindowRefreshCallback(const TFunction<void(void)>& f) noexcept;
 
+    // Event safety - begin, style, post-begin
+    // This changes the current window maximisation state but doesn't change the setting
     static void maximiseWindow() noexcept;
+
+    // Event Safety - begin, style, post-begin
+    // This changes the setting but doesn't change the current window maximisation state
     static bool& getWindowMaximisedSetting() noexcept;
-    static void pushWindowMaximiseCallback(const std::function<void(bool)>& f) noexcept;
+
+    // Event safety - begin, style, post-begin
+    static void pushWindowMaximiseCallback(const TFunction<void(bool)>& f) noexcept;
+
+    // Event safety - begin, style, post-begin
     static bool getWindowCurrentlyMaximised() noexcept;
 
+    // Event safety - begin, style, post-begin
+    // Returns the monitor of the current window.
     static Monitor getWindowMonitor() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Returns the primary monitor
     static Monitor getPrimaryMonitor() noexcept;
-    static const std::vector<Monitor>& getMonitors() noexcept;
 
-    static void pushWindowOSDragDropCallback(const std::function<void(const FString&)>& f) noexcept;
+    // Event safety - begin, style, post-begin
+    // Returns a list of monitors, first monitor is the primary monitor, i.e. the monitor where global UI elements
+    // like the taskbar spawns.
+    static const TVector<Monitor>& getMonitors() noexcept;
 
-    static GLFWwindow* getInternal() noexcept; // This returns the internal window pointer, use this for custom rendering if needed
+    // Event safety - begin, style, post-begin
+    static void pushWindowOSDragDropCallback(const TFunction<void(const FString&)>& f) noexcept;
+
+    // Event safety - begin, style, post-begin
+    // This is the internal window instance, DO NOT TOUCH IT
+    static void* getInternal() noexcept;
+
+    // Event safety - begin, style, post-begin
+    // Returns the current window instance
+    static GenericWindow* get() noexcept;
 };
 ```
 The functions are self-explanatory in what they do. However, we have to make some distinctions.
@@ -135,6 +313,9 @@ More information on window configuration can be found below.
 1. `Platform::setWindowShowingOnTaskbar` - Toggles whether the window is shown on the taskbar. The default settings for the window are always `true`. Currently, this is only supported on X11 & Win32
 1. `Platform::getWindowShowingOnTaskbar` - Returns a bool used to check if the window is shown on the taskbar. The underlying boolean is toggled by `setWindowShowingOnTaskbar` even if the platform is not supported
 1. `Platform::getWindowID` - Returns the ID of the current window. Currently, this is only supported on X11, Win32 & macOS.
+1. `Platform::getNativeWindowHandle` - Returns the window handle in the native platform's API as a `void*`
+1. `Platform::getCurrentWindowPlatform` - Returns the current native window platform as defined in the `WindowPlatform` enum
+1. `Platform::getNativeDisplay` - Returns the native display handle as a `void*`. This is only needed on X11 or Wayland. All other platforms return `nullptr`. Cross-platform libraries should handle null values without problems
 
 > [!CAUTION]
 > None of these functions currently work under Wayland, or WASM!
@@ -164,10 +345,17 @@ on this feature for more information on what is enabled/disabled with each windo
 1. `getWindowCurrentlyResizeable` - Returns the current resize-ability of the window
 
 ### Visibility:
+Window visibility:
+
 1. `hideWindow`/`showWindow` - Hides/Shows the window, but doesn't change the setting
 1. `getWindowHiddenSetting` - Returns a reference to the setting value that can be changed and later saved
 1. `getWindowCurrentlyHidden` - Returns the current hidden state of the window
-1. `windowSurfaceTransparent` - Returns a reference to the setting for window transparency
+
+Window transparency:
+
+1. `getWindowSurfaceTransparent` - Returns a boolean that can be used to check if the window surface is currently transparent
+1. `setWindowSurfaceTransparent` - Used to enable/disable surface transparency
+1. `getWindowSurfaceTransparentSetting` - Returns a reference to the setting for window transparency
 
 ### Focus:
 1. `requestWindowAttention` - Flashes the window to request the attention of the user in a non-disruptive way. This might not be supported on all platforms
@@ -224,6 +412,8 @@ public:
 
     String getName() noexcept;
 
+    void* getPlatformHandle() noexcept;
+
     MonitorData& get() noexcept;
 };
 ```
@@ -234,6 +424,7 @@ The member functions are like this:
 1. `getName` - Returns the OS name of the monitor, may not be unique
 1. `getSize` - Returns the size of the monitor 
 1. `getPixelDensity` - Returns the pixel density of the monitor
+1. `getPlatformHandle` - Returns the monitor's native platform handle as a `void*`
 1. `get` - Returns the monitor's data in the form of a reference to a `MonitorData` struct.
 
 The `MonitorData` struct looks like this:
