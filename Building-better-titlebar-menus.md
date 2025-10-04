@@ -40,7 +40,8 @@ public:
 
     void finish() noexcept;
 
-    void render() noexcept;
+    void renderFull() noexcept;
+    void renderInline() noexcept;
 
     void clear() noexcept;
 };
@@ -69,16 +70,25 @@ Use `TitlebarBuilder::addRadioGroup()` to add the radio group to the menu.
 > Failing to call the `init()` function or the single-argument constructor with a valid non-null pointer to an integer will result in an error. In such case the radio group will not be rendered
 
 ### Rendering the menu
-Now that you know how to build a menu, we need to render it. The following functions deal with rendering the menu:
+Now that you know how to build a menu, we need to render it.
 
-1. `finish` - finishes constructing the menu. Call this as the last function when building the menu
-1. `render` - Renders the menu. Should be called every frame inside the tick event of a titlebar component.
+First, you need to finish building the menu. Run the `finish` function as the last call when building your menu.
+
+Once the menu is finished, you need to render it. Rendering is done a every frame inside the tick event of a titlebar component. We have 2 functions that do that:
+
+1. `renderFull` - If rendering using dear imgui this function automatically creates a dear imgui main menu bar widgets and automatically renders the menu inside it.
+1. `renderInline` - Only renders the widgets that are inside the menu. This is useful for integrating the output of the menu builder with the [client-side bar feature](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Client-side-bar).
+
+Other than the added convenience of calling `renderFull`, there are no differences between these functions.
 
 > [!WARNING]
 > When targeting an OS menu on macOS, there is a common issue where your first menu is with the name of your application. This is normal and is caused by macOS always requiring the first menu in the menu bar to be with the name of the application. Use the `__APPLE__` macro to conditionally create a submenu with an empty(`""`) label that will serve as your "Application menu".
 
 > [!TIP]
 > If you have a shortcut for a menu item that's registered through the `Input` interface, you can display it in the menu by setting the hint string of a menu item to the output of `Utility::keyToText(action, false)`
+
+> [!TIP]
+> Consider using the [client-side bar feature](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Client-side-bar) if you also want to render custom UI inside your header bar.
 
 ### Rebuilding the menu and reactivity
 Due to the design of both dear imgui and the macOS OS menu API, it is currently impossible to have much reactivity in the menu, beyond dynamically changing whether a widget is enabled or disabled.
