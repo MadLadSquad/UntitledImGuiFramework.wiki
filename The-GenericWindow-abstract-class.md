@@ -593,3 +593,5 @@ The struct contains all of the functions from the `GenericWindow` class, with so
 
 > [!CAUTION]
 > Implementing all the `push*Callback` functions is required for the compliant function of the framework with most of its interfaces. Some of these functions are also required by renderers, for example `pushWindowResizeCallback()`
+
+Custom windows can be added from the C API by setting the `customWindow` field as part of the `CInitInfo` sturct to a non-null value.
