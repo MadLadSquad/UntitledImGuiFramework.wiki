@@ -57,8 +57,8 @@
       - [Examples and tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-renderer-examples)
     - Using a custom windowing backend:
       - [Introduction](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Introduction-to-custom-window-backends)
-      - The GenericWindow abstract class
-      - The GenericMonitor abstract class
+      - [The GenericWindow abstract class](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-GenericWindow-abstract-class)
+      - [The GenericMonitor abstract class]()
       - [Examples and tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-window-backend-examples)
 - Developer and contributor resources
     - [Core files](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Core-files)
