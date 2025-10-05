@@ -454,7 +454,6 @@ typedef struct UIMGUI_PUBLIC_API UImGui_CGenericWindowInitInfo
 #ifndef __EMSCRIPTEN__
     VkResult(*Vulkan_createWindowSurface)(struct UImGui_CGenericWindowInitInfo*, VkInstance, const VkAllocationCallbacks*, VkSurfaceKHR*);
     void(*Vulkan_fillInstanceAndLayerExtensions)(struct UImGui_CGenericWindowInitInfo*, const char**, size_t, const char**, size_t);
-if
 #endif
 
     CKeyState(*getKey)(struct UImGui_CGenericWindowInitInfo*, CKeys);
