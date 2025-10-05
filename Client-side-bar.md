@@ -81,6 +81,10 @@ The bar looks like this on macOS:
 > [!NOTE]
 > The bar is automatically made taller to accommodate the size of the traffic light buttons. Additionally, all rendering starts after the 70th pixel(with DPI scaling) from left to right.
 
+The bar looks like this on Windows:
+
+<img width="846" height="79" alt="image" src="https://github.com/user-attachments/assets/f48614a1-f64a-48d8-b49f-28716295f790" />
+
 The bar looks like this on all other operating systems:
 
 <img width="808" height="110" alt="image" src="https://github.com/user-attachments/assets/bfb2038b-602e-4e6a-9299-50a564a580d8" />
