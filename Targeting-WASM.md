@@ -90,3 +90,68 @@ set(ENABLE_POST_SCRIPT ON)
 The 2 Javascript files in question can be found under the `Config/WASM/` folder.
 
 More information on when pre- and post-javascript files are called can be found [here](https://emscripten.org/docs/tools_reference/emcc.html).
+
+### Bonus - custom loading screen example
+If you load the web demo for the framework at <https://uimgui.madladsquad.com> for the first time, you might notice that a loading screen shows for a bit, before the demo is loaded.
+
+This is especially useful for applications with large binaries, so we decided to give you an example of how you can implement such a loading screen.
+
+First, use a custom HTML template as listed in the above instructions. Next, modify your template to look like this:
+```html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My project</title>
+        <link rel="icon" type="image/png" href="./favicon.png">
+        <link rel="stylesheet" href="./main.css" type="text/css">
+    </head>
+    <body>
+        <p id="overlay">Loading...</p>
+        <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+
+        <script type='text/javascript'>
+            function $(x) { return document.getElementById(x) }
+            var Module = {
+                canvas: (() => { return $('canvas'); })(),
+                onRuntimeInitialized: () => { $('overlay').style.display = 'none'; },
+            };
+        </script>
+	<script src="./<project name>.js"></script>
+    </body>
+</html>
+```
+Next, create a `main.css` file that looks like this:
+```css
+html, body {
+    padding: 0;
+    margin: 0;
+}
+
+canvas {
+    width: 100vw;
+    height: 100vh;
+}
+
+#overlay {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #8cb369;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    font-size: 48px;
+    font-weight: bold;
+    color: #fff;
+}
+```
+Since production builds copy the contents of the `Config/WASM/` folder into the build directory, you can freely reference the `main.css` file with `./`.
