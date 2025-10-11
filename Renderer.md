@@ -29,6 +29,7 @@ struct RendererData
     uint32_t msaaSamples = 8;           // The number of samples for MSAA, supersampling
     bool bEnablePowerSavingMode = true; // Enables the power saving mode
     float idleFrameRate = 9;            // The number of frames to render when idle 
+    String emscriptenCanvas             // The HTML canvas selector to draw inside of
 };
 ```
 You can see descriptions in the code comments above. It is defined as part of the C API under `C/Internal/RendererData.h`.
@@ -37,6 +38,8 @@ The `saveSettings` function saves the settings in this struct to the Renderer co
 
 All functions after that, return information fetched from the Graphics API about your GPU, like the driver version or API version.
 
+> [!CAUTION]
+> On Emscripten/Web: A mismatch between the canvas selector in your HTML template and the one set in your `Config/Core/Renderer.yaml` WILL NOT PRODUCE AN ERROR. Instead, it will lead to a distorted view and low resolution.
 
 > [!CAUTION]
 > Enabling power saving mode may impact the usability of highly dynamic applications, such as those that rely on updating plots, animation or logic every frame. This caveat might not apply for your application in certain cases, though. Read the tip below for more info.
