@@ -82,7 +82,7 @@ set(USE_HTML_GENERATION OFF)
 ```
 
 ### Custom Javascript
-To enabled pre- and post-javascript, simply enable the following options in your `Config/cmake/<your project>.cmake` file, like this:
+To enable pre- and post-javascript, simply enable the following options in your `Config/cmake/<your project>.cmake` file, like this:
 ```cmake
 set(ENABLE_PRE_SCRIPT ON)
 set(ENABLE_POST_SCRIPT ON)
