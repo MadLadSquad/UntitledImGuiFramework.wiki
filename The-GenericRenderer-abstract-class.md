@@ -252,27 +252,46 @@ Custom renderers in the C API do not have access to parsing the `custom-renderer
 
 The `CGenericRenderer` is implemented like this:
 ```cpp
-typedef void(*UImGui_CGenericRenderer_VoidVoidFun)(void);
-typedef void(*UImGui_CGenericRenderer_TickEvent)(float);
+typedef void(*UImGui_CGenericRenderer_VoidVoidFun)(UImGui_CGenericRenderer_InitInfo*);
+typedef void(*UImGui_CGenericRenderer_TickEvent)(UImGui_CGenericRenderer_InitInfo*, float);
 
-UImGui_CGenericRenderer* UImGui_CGenericRenderer_init(
-    UImGui_CGenericRenderer_VoidVoidFun setupWindowIntegration,
-    UImGui_CGenericRenderer_VoidVoidFun setupPostWindowIntegration,
+struct UImGui_CGenericRenderer_InitInfo
+{
+    UImGui_CGenericRenderer_VoidVoidFun setupWindowIntegration;
+    UImGui_CGenericRenderer_VoidVoidFun setupPostWindowIntegration;
 
-    UImGui_CGenericRenderer_VoidVoidFun init,
-    UImGui_CGenericRenderer_TickEvent renderStart,
-    UImGui_CGenericRenderer_TickEvent renderEnd,
-    UImGui_CGenericRenderer_VoidVoidFun destroy,
+    UImGui_CGenericRenderer_VoidVoidFun init;
 
-    UImGui_CGenericRenderer_VoidVoidFun ImGuiNewFrame,
-    UImGui_CGenericRenderer_VoidVoidFun ImGuiShutdown,
-    UImGui_CGenericRenderer_VoidVoidFun ImGuiInit,
-    UImGui_CGenericRenderer_VoidVoidFun ImGuiRenderData,
+    UImGui_CGenericRenderer_TickEvent renderStart;
+    UImGui_CGenericRenderer_TickEvent renderEnd;
 
-    UImGui_CGenericRenderer_VoidVoidFun waitOnGPU,
-    UImGui_CGenericRenderer_VoidVoidFun destruct
-);
+    UImGui_CGenericRenderer_VoidVoidFun destroy;
 
-void UImGui_CGenericRenderer_free(UImGui_CGenericRenderer* data);
+    UImGui_CGenericRenderer_VoidVoidFun ImGuiNewFrame;
+    UImGui_CGenericRenderer_VoidVoidFun ImGuiShutdown;
+    UImGui_CGenericRenderer_VoidVoidFun ImGuiInit;
+    UImGui_CGenericRenderer_VoidVoidFun ImGuiRenderData;
+
+    UImGui_CGenericRenderer_VoidVoidFun waitOnGPU;
+
+    UImGui_CGenericRenderer_VoidVoidFun destruct;
+
+    UImGui_RendererAPITypeHint rendererAPI;
+
+    void* context;
+    size_t contextSize;
+
+    // Do not touch
+    UImGui_CGenericRenderer* instance;
+};
+
+void UImGui_CGenericRenderer_init(UImGui_CGenericRenderer_InitInfo* initInfo);
+void UImGui_CGenericRenderer_free(const UImGui_CGenericRenderer_InitInfo* instance);
 ```
-As you can see the events are the same, the only difference is that you need to manage your memory yourself and your data for the renderer has to come through one of the different context pointers.
+To create an instance of your custom renderer create an instance of `UImGui_CGenericRenderer_InitInfo` and fill it out. 
+
+The events are the same, except that they take a pointer to your instance of `UImGui_CGenericRenderer_InitInfo` as their first argument. This allows you to reference any of your own additional context data inside the callback functions.
+
+The `context` and `contextSize` variables are optional so they can be left null. 
+
+The `instance` variable is internal and represents the internal `GenericRenderer` instance. This is only used when setting the `customRenderer` field of the `CInitInfo` struct.
