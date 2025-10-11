@@ -59,11 +59,16 @@ msaa-samples: 8
 power-saving:
   enabled: true
   idle-frames: 9
+emscripten:
+  canvas-selector: "#canvas"
 ```
 And corresponds directly to the `RendererData` struct documented above.
 
 A `custom-renderer` field can also exist to accommodate settings for custom renderers. This field is parsed manually. More details can
-be found on the [creating a custom renderer page]()
+be found on the [creating a custom renderer page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Introduction-to-custom-renderers)
+
+> [!CAUTION]
+> On Emscripten/Web: A mismatch between the canvas selector in your HTML template and the one set in your `Config/Core/Renderer.yaml` WILL NOT PRODUCE AN ERROR. Instead, it will lead to a distorted view and low resolution.
 
 ## Event safety
 The following members of the `Renderer` interface are marked as `Any time`:
