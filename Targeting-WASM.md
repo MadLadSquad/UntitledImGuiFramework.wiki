@@ -87,9 +87,19 @@ To enable pre- and post-javascript, simply enable the following options in your 
 set(ENABLE_PRE_SCRIPT ON)
 set(ENABLE_POST_SCRIPT ON)
 ```
-The 2 Javascript files in question can be found under the `Config/WASM/` folder.
+The 2 JavaScript files in question can be found under the `Config/WASM/` folder.
 
 More information on when pre- and post-javascript files are called can be found [here](https://emscripten.org/docs/tools_reference/emcc.html).
+
+### Custom canvas selectors
+If your HTML template uses another name for your rendering canvas, instead of `#canvas`, you can change the `canvas-selector` setting under the `emscripten` object of the `Config/Core/Renderer.yaml` file:
+```yaml
+emscripten:
+  canvas-selector: "#canvas"
+```
+
+> [!CAUTION]
+> A mismatch between the canvas selector in your HTML template and the one set in your `Config/Core/Renderer.yaml` WILL NOT PRODUCE AN ERROR. Instead, it will lead to a distorted view and low resolution.
 
 ### Bonus - custom loading screen example
 If you load the web demo for the framework at <https://uimgui.madladsquad.com> for the first time, you might notice that a loading screen shows for a bit, before the demo is loaded.
