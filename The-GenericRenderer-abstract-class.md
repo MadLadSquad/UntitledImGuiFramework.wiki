@@ -23,8 +23,27 @@ public:
     virtual void waitOnGPU() noexcept = 0;
 
     virtual ~GenericRenderer() noexcept = default;
+
+    RendererAPITypeHint type;
 };
 ```
+
+## Construction
+In the constructor, it's important to set your renderer API type hint that is stored in the `type` variable which is of the enum type of `RendererAPITypeHint`, which looks like this:
+```cpp
+enum RendererAPITypeHint
+{
+    UIMGUI_RENDERER_API_TYPE_HINT_OPENGL,
+    UIMGUI_RENDERER_API_TYPE_HINT_VULKAN,
+    UIMGUI_RENDERER_API_TYPE_HINT_WEBGPU,
+    UIMGUI_RENDERER_API_TYPE_HINT_METAL,
+    UIMGUI_RENDERER_API_TYPE_HINT_D3D,
+    UIMGUI_RENDERER_API_TYPE_HINT_OTHER
+};
+```
+
+> [!TIP]
+> These hints are not necessary for your renderer to work by default. If using a custom window backend, they could be used by it for some of its initialisation steps. We recommend that you still set them in case we also start using them.
 
 ## The `parseCustomConfig()` function
 The `parseCustomConfig()` function is called during the loading of `Config/Core/Renderer.yaml` and it gives you access to a `YAML::Node&` to the `custom-renderer` key in `Renderer.yaml`. In C++ you can use the bundled [yaml-cpp](https://github.com/jbeder/yaml-cpp) library to parse it.
