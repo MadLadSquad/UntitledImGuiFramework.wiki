@@ -162,6 +162,8 @@ The `UImGui_CComponentData` is only used when initializing a component from C. I
 typedef struct UImGui_CComponentData
 {
     UImGui_ComponentState state;
+    void* context;
+    size_t contextSize;
 
     UImGui_String name;
     uint64_t id;
@@ -177,6 +179,8 @@ variables are pointers, and it is missing the `name` string. It looks like this:
 typedef struct UImGui_CComponentData_P
 {
     UImGui_ComponentState* state;
+    void** context;
+    size_t* contextSize;
     uint64_t* id;
 } UImGui_CComponentData_P;
 ```
