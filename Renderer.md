@@ -42,13 +42,13 @@ All functions after that, return information fetched from the Graphics API about
 > On Emscripten/Web: A mismatch between the canvas selector in your HTML template and the one set in your `Config/Core/Renderer.yaml` WILL NOT PRODUCE AN ERROR. Instead, it will lead to a distorted view and low resolution.
 
 > [!CAUTION]
+> Emscripten/Web: As of release 2.1 the WebGPU renderer has been temporarily removed. This is not a breaking change per-se, since WebGPU users will be redirected to the OpenGL renderer when targeting emscripten. Due to technical difficulties with maintaining the current implementation we're planning on adding the renderer again in 2027.
+
+> [!CAUTION]
 > Enabling power saving mode may impact the usability of highly dynamic applications, such as those that rely on updating plots, animation or logic every frame. This caveat might not apply for your application in certain cases, though. Read the tip below for more info.
 
 > [!TIP]
 > You can mitigate the issues listed in the last note by calling `Renderer::forceUpdate` every time a certain widget that requires high refresh rate is being rendered. This function temporarily disables power saving mode.
-
-> [!NOTE]
-> The default Vulkan and WebGPU renderers are treated as equivalent, so enabling Vulkan will automatically toggle on WebGPU for WASM, since there is no Vulkan support on web platforms and WebGPU is the closest equivalent to it.
 
 ### Settings
 The settings for the renderer are stored at `Config/Core/Renderer.yaml`, which looks like this:
