@@ -15,7 +15,7 @@ Currently we have not implemented most platform-dependent windowing functions fo
 As you know Web Assembly, a.k.a. WASM, runs inside a web browser, which means it's sandboxed. Moreover, a WASM file relies on JavaScript code for any functionality it doesn't implement itself. This means that the following features of the framework will not work, or will work differently when targeting WASM:
 
 1. The whole OS module and its submodules are disabled
-1. Vulkan renderer is automatically replaced by the WebGPU renderer
+1. Vulkan renderer is automatically replaced by the OpenGL renderer(prior to 2.1 it there was a WebGPU renderer. We're planning on reintroducing it in 2027)
 1. All platform-dependent window functions are unavailable
 1. Much of the window interface itself will not work
 1. Working with the clipboard through code is finicky, as is working with it through user input :/
