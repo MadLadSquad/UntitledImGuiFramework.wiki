@@ -68,5 +68,5 @@
     - [Config.hpp](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config.hpp)
 - Misc
     - [UX Tips](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/UX-Tips-and-MadLadSquad-UI-UX-design-guidelines)
-    - [Credits and applications using the framework](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Credits-and-applications using-the-framework)
+    - [Credits and applications using the framework](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Credits-and-applications-using-the-framework)
     - [For distro maintainers](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Distributing-the-framework-in-a-package-manager)
