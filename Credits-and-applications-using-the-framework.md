@@ -24,6 +24,7 @@ Core:
 | SO Loader         | URLL        | [MadLadSquad](https://madladsquad.com)           | [GitHub](https://github.com/MadLadSquad/UntitledRuntimeLibraryLoader) |
 | Image Loader      | stb_image   | [nothings](https://github.com/nothings)          | [GitHub](https://github.com/nothings/stb)                             |
 | YAML Parser       | yaml-cpp    | [jbeder](https://github.com/jbeder)              | [GitHub](https://github.com/jbeder/yaml-cpp)                          |
+| YAML Parser       | rapidyaml   | [biojppm](https://github.com/biojppm)            | [GitHub](https://github.com/biojppm/rapidyaml)                          |
 | Build System      | CMake       | [Kitware](https://www.kitware.com/)              | [Website](https://cmake.org/)                                         |
 | Build System      | GNU Make    | [GNU](https://www.gnu.org/)                      | [Website](https://www.gnu.org/software/make/)                         |
 | Source Control    | Git         | [Git](https://git-scm.com/)                      | [Website](https://git-scm.com/)                                       |
@@ -56,11 +57,5 @@ OS Module:
 | Exec   | Utility | UExec        | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledExec)       |
 | XDG    | Utility | UXDG_BASEDIR | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledXDGBasedir) |
 | Open   | Opener  | UntitledOpen | [MadLadSquad](httpsY//madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledOpen)       |
-
-Development libraries:
-
-| Type         | Name | Developer                                | Links                                    |
-|--------------|------|------------------------------------------|------------------------------------------|
-| Graphics API | Dawn | [google](https://developers.google.com/) | [GitHub](https://github.com/google/dawn) |
 
 \* Not yet released
