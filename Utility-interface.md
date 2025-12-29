@@ -3,6 +3,8 @@ The `Utility` interface provides utility functions. It looks like this:
 class UIMGUI_PUBLIC_API Utility
 {
 public:
+    static FString loadFileToString(const FString& location) noexcept;
+
     static void sanitiseFilepath(FString& str) noexcept;
 
     static void keyToText(FString& text, CKeys key, bool bLong) noexcept;
@@ -30,6 +32,7 @@ public:
 ```
 Reference for the functions:
 
+1. `loadFileToString` - Loads a file from a given location into an FString. An empty string is an empty file or an error
 1. `toUpper` - Converts a string to all uppercase characters
 1. `toLower` - Converts a string to all lowercase characters
 1. `splitString` - Splits a string
@@ -48,6 +51,10 @@ The C API is severely downsized, by removing most string operation functions. It
 rules as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). 
 It looks like this:
 ```cpp
+// Event Safety - Any time
+UIMGUI_PUBLIC_API UImGui_String UImGui_Utility_loadFileToString(UImGui_String location);
+
+
 // Event Safety - Any time
 UIMGUI_PUBLIC_API UImGui_String UImGui_Utility_sanitiseFilepath(UImGui_String str);
 
