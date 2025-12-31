@@ -5,7 +5,8 @@ class GenericRenderer
 public:
     GenericRenderer() noexcept = default;
 
-    virtual void parseCustomConfig(YAML::Node& config) noexcept = 0;
+    virtual void parseCustomConfig(const ryml::ConstNodeRef& config) noexcept = 0;
+    virtual void saveCustomConfig(ryml::NodeRef& config) noexcept = 0
 
     virtual void setupWindowIntegration() noexcept = 0;
     virtual void setupPostWindowCreation() noexcept = 0;
@@ -45,11 +46,13 @@ enum RendererAPITypeHint
 > [!TIP]
 > These hints are not necessary for your renderer to work by default. If using a custom window backend, they could be used by it for some of its initialisation steps. We recommend that you still set them in case we also start using them.
 
-## The `parseCustomConfig()` function
-The `parseCustomConfig()` function is called during the loading of `Config/Core/Renderer.yaml` and it gives you access to a `YAML::Node&` to the `custom-renderer` key in `Renderer.yaml`. In C++ you can use the bundled [yaml-cpp](https://github.com/jbeder/yaml-cpp) library to parse it.
+## The `parseCustomConfig()` and `saveCustomConfig` functions
+The `parseCustomConfig()` and `saveCustomConfig` functions are called when `Config/Core/Renderer.yaml` is loaded and saved respectivelly.
+
+You are given access to the `custom-renderer` key in `Renderer.yaml` through a `NodeRef` from the [rapidyaml](https://github.com/biojppm/rapidyaml) library, which we use to parse YAML files.
 
 > [!NOTE]
-> This function is not available in the C API. Config parsing and saving has to be done manually with your own library there.
+> These functions are not available in the C API. Config parsing and saving has to be done manually with your own library there.
 
 ## The `setupWindowIntegration()` function
 This function is called before the window is created. Renderers should set up their window hints there. For example, an OpenGL renderer may call `UImGui::RendererUtils::OpenGL::setHints()` or another renderer may call `UImGui::RendererUtils::setupManually()`.
