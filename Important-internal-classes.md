@@ -51,10 +51,6 @@ typedef UImGui_FVector FVector;
 typedef UImGui_FVector4 FVector4;
 typedef UImGui_String String;
 typedef std::string FString;
-
-YAML::Emitter& operator<<(YAML::Emitter& out, const FVector4& vect) noexcept;
-YAML::Emitter& operator<<(YAML::Emitter& out, const FVector& vect) noexcept;
-YAML::Emitter& operator<<(YAML::Emitter& out, const FVector2& vect) noexcept;
 ```
 and also calls `using namespace UVKLog;` to remove the `UVKLog` namespace when logging.
 
@@ -255,7 +251,6 @@ if
         .bEnablePowerSavingMode = false,
         .idleFrameRate = 9.0f
     };
-    YAML::Node customConfig;
     double lastTime = 0.0f;
     bool bIdling = false;
 };
