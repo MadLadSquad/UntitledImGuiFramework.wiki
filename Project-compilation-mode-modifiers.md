@@ -6,10 +6,6 @@ including the framework and project libraries.
 
 When set to `OFF` the behaviour is the following:
 
-- Any platform
-    - Shared `yaml-cpp`
-    - Shared `freetype`
-    - Any other library is compiled statically
 - Unix systems
     - Shared Framework library
     - Shared Application library

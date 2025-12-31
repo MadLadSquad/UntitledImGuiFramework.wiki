@@ -55,7 +55,7 @@ On macOS you need to install homebrew and preferably, Xcode, or an IDE like CLio
 
 The following libraries should be installed using homebrew:
 ```
-user $ brew install glfw yaml-cpp
+user $ brew install glfw
 ```
 After that, install the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home).
 
@@ -74,28 +74,28 @@ Additional developer packages may be required, especially when compiling with sy
 
 #### Debian/Ubuntu:
 ```sh
-sudo apt-get install git gcc make g++ cmake libglfw3 libglfw3-dev libyaml-cpp-dev libvulkan-dev libvulkan1 libxinerama-dev libxcursor-dev libxi-dev pkgconf libfreetype-dev libdbus-dev policykit-1 libpolkit-agent-1-dev libpolkit-gobject-1-dev libfontconfig-dev vulkan-validationlayers vulkan-validationlayers-dev libxkbcommon-dev
+sudo apt-get install git gcc make g++ cmake libglfw3 libglfw3-dev libvulkan-dev libvulkan1 libxinerama-dev libxcursor-dev libxi-dev pkgconf libfreetype-dev libdbus-dev policykit-1 libpolkit-agent-1-dev libpolkit-gobject-1-dev libfontconfig-dev vulkan-validationlayers vulkan-validationlayers-dev libxkbcommon-dev
 ```
 
 #### Fedora:
 ```sh
-sudo dnf install git gcc make g++ cmake glfw glfw-devel freetype freetype-devel vulkan vulkan-devel yaml-cpp-devel dbus dbus-devel vulkan-validation-layers-devel wayland-devel libxkbcommon-devel
+sudo dnf install git gcc make g++ cmake glfw glfw-devel freetype freetype-devel vulkan vulkan-devel dbus dbus-devel vulkan-validation-layers-devel wayland-devel libxkbcommon-devel
 ```
 
 #### Gentoo:
 ```sh
-doas emerge glfw vulkan-validation-layers vulkan-loader xorg-x11 freetype yaml-cpp sys-apps/dbus polkit fontconfig
+doas emerge glfw vulkan-validation-layers vulkan-loader xorg-x11 freetype sys-apps/dbus polkit fontconfig
 ```
 
 #### Arch:
 ```sh
-sudo pacman -S base-devel cmake git glfw freetype2 yaml-cpp dbus polkit fontconfig vulkan-headers vulkan-validation-layers make gcc xorg-server libxinerama libxcursor libxi pkgconf 
+sudo pacman -S base-devel cmake git glfw freetype2 dbus polkit fontconfig vulkan-headers vulkan-validation-layers make gcc xorg-server libxinerama libxcursor libxi pkgconf 
 ```
 \* For Vulkan packages and drivers, refer to the manual on the [arch wiki](https://wiki.archlinux.org/title/Vulkan).
 
 #### Void:
 ```sh
-sudo xbps-install git gcc make cmake glfw freetype yaml-cpp dbus polkit fontconfig pkgconf Vulkan-Headers Vulkan-ValidationLayers xorg libX11 libX11-devel yaml-cpp-devel glfw-devel freetype-devel dbus-devel polkit-devel fontconfig-devel
+sudo xbps-install git gcc make cmake glfw freetype dbus polkit fontconfig pkgconf Vulkan-Headers Vulkan-ValidationLayers xorg libX11 libX11-devel glfw-devel freetype-devel dbus-devel polkit-devel fontconfig-devel
 ```
 
 #### NixOS:
