@@ -98,11 +98,6 @@ sudo pacman -S base-devel cmake git glfw freetype2 dbus polkit fontconfig vulkan
 sudo xbps-install git gcc make cmake glfw freetype dbus polkit fontconfig pkgconf Vulkan-Headers Vulkan-ValidationLayers xorg libX11 libX11-devel glfw-devel freetype-devel dbus-devel polkit-devel fontconfig-devel
 ```
 
-#### NixOS:
-This paragraph is for some of the confused users of the Nix package manager or the NixOS operating system. Please note that using Nix is only supported for local development by running `nix-shell`. Further Nix support will not be added, due to the complexity of their non-standard packaging system.
-
-Nix support is not planned. We have first-hand experience developing and maintaining packages with semi-complex build systems for Nix and have seen that it has mainly been a burden to us and a huge time-sink we think we should try to avoid.
-
 ## Install
 Steps:
 
