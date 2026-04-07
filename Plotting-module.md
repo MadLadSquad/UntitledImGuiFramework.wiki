@@ -56,6 +56,3 @@ To check for the module at compile time, use the `UIMGUI_PLOTTING_MODULE_ENABLED
 
 Runtime checking can be done using the `plotting` member of the `ModuleSettings` struct. More info can be found 
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
-
-## C API
-There is a C API for the plotting module as part of the [cimgui_extra project](https://github.com/MadLadSquad/cimgui_extra).
