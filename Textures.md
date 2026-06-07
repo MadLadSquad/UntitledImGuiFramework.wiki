@@ -62,7 +62,50 @@ Next, to load the image, call `load` without any arguments. The function will/sh
 
 Finally, when destroying the image, call the `clear` function or the destructor.
 
-To get the size of the image as a `FVector2` call `size`, to get the image ID, call `get`.
+## Rendering the image
+### Using our imgui wrappers
+We implement custom overloads over the following functions:
+
+1. `ImGui::Image`
+1. `ImGui::ImageWithBg`
+1. `ImGui::ImageButton`
+
+They take the same arguments as the normal functions, but take a `const UImGui::Texture&`.
+
+Usage:
+```cpp
+UImGui::Texture myTexture;
+
+ImGui::Image(myTexture);
+```
+
+> [!NOTE]
+> Our overloads set the size argument to `{ 0.0f, 0.0f }` by default, which will use the default size of the image. To use a custom image size simply override this argument.
+
+> [!CAUTION]
+> Important performance considerations: with renderers that use built-in dear imgui renderer backends using these functions might provide
+worse performance when rendering a large amount of textures with no texture filtering. For easier batching of filtering calls, use the normal dear imgui functions for such cases.
+
+### Using the normal dear imgui functions
+You can also use the raw dear imgui functions, but this is only recommended for special cases, such as for optimizing the rendering of a large amount of images without texture filtering.
+
+Instead of passing the texture directly, pass the result of `UImGui::Texture::get()` and `UImGui::Texture::size()` like this:
+```cpp
+ImGui::Image(texture.get(), texture.size());
+```
+
+> [!TIP]
+> To disable texture filtering, use dear imgui renderer callbacks like this:
+> ```cpp
+> const auto& pio = ImGui::GetPlatformIO();
+> if (pio.DrawCallback_SetSamplerNearest != nullptr)
+>     ImGui::GetWindowDrawList()->AddCallback(pio.DrawCallback_SetSamplerNearest, nullptr);
+>  
+> ImGui::Image(texture.get(), texture.size());
+>
+> if (pio.DrawCallback_SetSamplerLinear != nullptr)
+>     ImGui::GetWindowDrawList()->AddCallback(pio.DrawCallback_SetSamplerLinear, nullptr);
+> ```
 
 ## Loading custom images
 To load custom images, simply call `load` by overriding the default arguments, like this:
