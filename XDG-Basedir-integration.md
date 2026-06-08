@@ -33,4 +33,4 @@ Runtime checking can be done using the `xdg` member of the `ModuleSettings` stru
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
-You can find out more about the [UntitledXDGBasedir](https://github.com/MadLadSquad/UnititledXDGBasedir) library's C API [here](https://github.com/MadLadSquad/UntitledXDGBasedir/wiki/Using-the-library#c-api-1).
+You can find out more about the [UntitledXDGBasedir](https://github.com/MadLadSquad/UntitledXDGBasedir) library's C API [here](https://github.com/MadLadSquad/UntitledXDGBasedir/wiki/Using-the-library#c-api-1).

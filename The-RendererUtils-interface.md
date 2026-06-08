@@ -30,7 +30,7 @@ public:
         // Call this inside the window hints interface function of the GenericRenderer class
         //
         // Recommended args:
-        // Emscripten/Web targets - UIMGUI_LATEST_OPENGL_VERSION, UIMGUI_RENDERER_CLIENT_API_OPENGL_ES, UIMGUI_OPENGL_PROFILE_ANY, false, Renderer::data().msaaSampl
+        // Emscripten/Web targets - UIMGUI_LATEST_OPENGL_VERSION, UIMGUI_RENDERER_CLIENT_API_OPENGL_ES, UIMGUI_OPENGL_PROFILE_ANY, false, Renderer::data().msaaSamples
         // Desktop - UIMGUI_LATEST_OPENGL_VERSION, UIMGUI_RENDERER_CLIENT_API_OPENGL, UIMGUI_OPENGL_PROFILE_CORE, true, Renderer::data().msaaSamples
         //
         // Event safety - startup, post-startup
@@ -115,7 +115,7 @@ The set `setHints` function allows you to initialise a custom renderer context f
 
 It looks like this:
 ```cpp
-void setHints(int majorVersion, int minorVersion, RendererClientAPI clientApi, Profile profile, bool bForwardCompatible, uint32_t);
+void setHints(int majorVersion, int minorVersion, RendererClientAPI clientApi, Profile profile, bool bForwardCompatible, uint32_t samples);
 ```
 The `majorVersion` and `minorVersion` arguments should be set to a corresponding OpenGL/OpenGL ES version. You can use the `UIMGUI_LATEST_OPENGL_VERSION` macro to set it to the latest version that's supported on your system
 
@@ -139,7 +139,7 @@ enum OpenGLProfile
     UIMGUI_OPENGL_PROFILE_COMPAT,
 };
 ```
-On desktop systems is should be set to `UIMGUI_OPENGL_PROFILE_CORE`, while when targeting the web it should be set to `UIMGUI_OPENGL_PROFILE_ANY`.
+On desktop systems it should be set to `UIMGUI_OPENGL_PROFILE_CORE`, while when targeting the web it should be set to `UIMGUI_OPENGL_PROFILE_ANY`.
 
 The `bForwardCompatible` argument toggles OpenGL forward compatibility. It should be set to true on desktop systems and to false on the web
 

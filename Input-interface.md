@@ -50,7 +50,7 @@ The following functions can be used to track keyboard + some mouse key events:
 1. `getAction`
 1. `getActions`
 
-The `getKey` function takes a key code for which to return an event type. Key codes are represented as `Keys_` enum members and feature the keys on a standard full width QWERTY keyboard. Custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
+The `getKey` function takes a key code for which to return an event type. Key codes are represented as `Keys_` enum members and feature the keys on a standard full-width QWERTY keyboard. Custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
 
 The function returns an integer, which you can check to find what the event type for the current key is. 
 There are currently 3 events:
@@ -98,7 +98,7 @@ This binding will be for the key combination of `A` and `B`. Key codes can be fo
 ---
 
 We don't recommend using this method, however, and we recommend that you implement a custom solution to manage keys 
-graphically. Thankfully, the `Utility` class provides 4 functions for converting a key to text. All you need to do it 
+graphically. Thankfully, the `Utility` class provides 4 functions for converting a key to text. All you need to do is 
 iterate all input actions, then use the `Utility::keyToText` functions to convert your key event to a string. 
 There are 4 variants of this function, as can be seen below:
 
@@ -141,7 +141,7 @@ struct UImGui_CInputAction_I
 ```
 
 The C API also defines the `UImGui_CursorVisibilityState` enum, which, in the C++ API, is `typedef`-ed to 
-`CursorVisiblityState`:
+`CursorVisibilityState`:
 ```cpp
 enum UImGui_CursorVisibilityState
 {

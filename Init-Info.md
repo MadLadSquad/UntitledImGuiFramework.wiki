@@ -38,9 +38,9 @@ When cleaning up the `globalData`, we will automatically default to calling `fre
 allocated, however, this will result in a segmentation fault. For that reason, you need to set 
 `bGlobalAllocatedOnHeap` to `false`.
 
-The `customRenderer` and `customTexture` pointers refer to custom renderer and texture renderer backends. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Introduction-to-custom-renderers)
+The `customRenderer` and `customTexture` pointers refer to custom renderer and texture renderer backends. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Introduction-to-custom-renderers).
 
-The `customWindow` pointer refers to the custom window backend. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-GenericWindow-abstract-class)
+The `customWindow` pointer refers to the custom window backend. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-GenericWindow-abstract-class).
 
 The `cInitInfo` variable is explained in the 
 [C API section](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info#c-api).

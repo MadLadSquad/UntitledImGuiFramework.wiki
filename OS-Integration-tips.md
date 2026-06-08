@@ -32,7 +32,7 @@ user $ magick *.png Icon.ico && mv Icon.ico ../
 ```
 
 > [!TIP]
-> If ImageMagick is detected on your system, the build scripts will automatically try to compile your 
+> If ImageMagick is detected on your system, the build scripts will automatically try to compile your icon.
 
 ### Setting the types of files your application can open
 Unlike on macOS, or Linux, where such settings are stored in a per-application file, on Windows, you have to write to the registry. [Stack overflow question for more information](https://stackoverflow.com/questions/20245262/c-program-needs-an-file-association).
@@ -206,7 +206,7 @@ There are many standard interfaces, however there are 2 main types:
 1. Normal interfaces
 1. XDG desktop portals
 
-Normal interfaces and XDG desktop portal interfaces can be very similar, however there are a few differences. For starters, XDG desktop portals were created for applications that were are containerised in environments like [Flatpak](https://en.wikipedia.org/wiki/Flatpak) or [Snaps](https://en.wikipedia.org/wiki/Snap_(software)). They may provide better security features, or may be updated more frequently compared to normal interfaces. On the other hand, they may lack many features that might be a security concern in containerised workflows.
+Normal interfaces and XDG desktop portal interfaces can be very similar, however there are a few differences. For starters, XDG desktop portals were created for applications that are containerised in environments like [Flatpak](https://en.wikipedia.org/wiki/Flatpak) or [Snaps](https://en.wikipedia.org/wiki/Snap_(software)). They may provide better security features, or may be updated more frequently compared to normal interfaces. On the other hand, they may lack many features that might be a security concern in containerised workflows.
 
 A list of XDG desktop portal interfaces can be found [here](https://flatpak.github.io/xdg-desktop-portal/docs/api-reference.html).
 

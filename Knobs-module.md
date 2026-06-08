@@ -2,7 +2,7 @@ The [imgui-knobs](https://github.com/altschuler/imgui-knobs) library provides kn
 
 ![knobs](https://user-images.githubusercontent.com/956928/164050142-96a8dde4-7d2e-43e4-9afe-14ab48eac243.png)
 
-# Enabling the module
+## Enabling the module
 To enable the knobs module, update your `uvproj.yaml` so that the `knobs` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"

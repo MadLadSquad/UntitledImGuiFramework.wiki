@@ -56,6 +56,6 @@ OS Module:
 | DBus   | DBus    | DBus         | [freedesktop](https://freedesktop.org/) | [GitLab](https://gitlab.freedesktop.org/dbus/dbus)          |
 | Exec   | Utility | UExec        | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledExec)       |
 | XDG    | Utility | UXDG_BASEDIR | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledXDGBasedir) |
-| Open   | Opener  | UntitledOpen | [MadLadSquad](httpsY//madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledOpen)       |
+| Open   | Opener  | UntitledOpen | [MadLadSquad](https://madladsquad.com)  | [GitHub](https://github.com/MadLadSquad/UntitledOpen)       |
 
 \* Not yet released

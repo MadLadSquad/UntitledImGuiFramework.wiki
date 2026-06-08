@@ -29,7 +29,7 @@ struct RendererData
     uint32_t msaaSamples = 8;           // The number of samples for MSAA, supersampling
     bool bEnablePowerSavingMode = true; // Enables the power saving mode
     float idleFrameRate = 9;            // The number of frames to render when idle 
-    String emscriptenCanvas             // The HTML canvas selector to draw inside of
+    String emscriptenCanvas;            // The HTML canvas selector to draw inside of
 };
 ```
 You can see descriptions in the code comments above. It is defined as part of the C API under `C/Internal/RendererData.h`.
@@ -50,7 +50,7 @@ All functions after that, return information fetched from the Graphics API about
 ### Settings
 The settings for the renderer are stored at `Config/Core/Renderer.yaml`, which looks like this:
 ```yaml
-renderer: opengl # For built-in OpenGL(opengl, gl, ogl or legacy), for built-in Vulkan/WebGPU(vulkan, vk, webgpu, wgpu), custom for custom renderers              
+renderer: opengl # For built-in OpenGL(opengl, gl, ogl or legacy), for built-in Vulkan/WebGPU(vulkan, vk, webgpu, wgpu), custom for custom renderers
 v-sync: false                
 msaa-samples: 8
 power-saving:

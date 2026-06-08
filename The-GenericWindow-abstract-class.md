@@ -316,7 +316,7 @@ Inside `createWindow()`, applications are required to do the following in order:
 1. Call `openConfig()` to load the default window configuration
 1. Initialise with their windowing library if necessary(not creating the window yet)
 1. Call `RendererUtils::getRenderer()->setupWindowIntegration()`
-1. Create the window with the required settings from `windowData, set its icon, size limits, etc.
+1. Create the window with the required settings from `windowData`, set its icon, size limits, etc.
 1. Get the framebuffer size and initialise `windowSizeS` with the correct size
 1. Call `RendererUtils::getRenderer()->setupPostWindowCreation()`
 1. Finish setting up your window.
@@ -334,7 +334,7 @@ Initialising dear imgui:
 1. `ImGuiInitFor_Other()` - Initialises dear imgui to render with any other graphics API
 
 > [!NOTE]
-> If you're using a custom renderer and your dear imgui backend has does not use `ImGui_ImplWindow_InitForOther()` but instead has a specialisation for that specific rendering API, make sure to implement your own `ImGuiIntFor_` function for your windowing system that extends the current interface. You can then use it, instead of `ImGuiInitFor_Other()` inside your custom renderer.
+> If you're using a custom renderer and your dear imgui backend does not use `ImGui_ImplWindow_InitForOther()` but instead has a specialisation for that specific rendering API, make sure to implement your own `ImGuiInitFor_` function for your windowing system that extends the current interface. You can then use it, instead of `ImGuiInitFor_Other()` inside your custom renderer.
 
 Other dear imgui functions:
 
@@ -346,14 +346,14 @@ Window event hooks:
 1. `bool shouldRender()` - This function is called every frame to check if the application is still rendering. Else, the application quits gracefully, as if the user clicked on its close button.
 1. `pollEvents(double& now, double& deltaTime, double& lastTime)` - Polls and executes window events in the render loop. It then calculates and emplaces the delta time between the last frames. It also needs to calculate and emplace the current time and last time as part of its calculations.
 1. `waitEventsTimeout(double timeout)` - waits for events with a timeout
-1. `waitEvents()` - waits for an event to be emmited indefinitely
+1. `waitEvents()` - waits for an event to be emitted indefinitely
 
 OpenGL utility functions:
 
 1. `RendererUtils::OpenGL::Context* OpenGL_createContext()` - Creates an OpenGL context and returns it
 1. `RendererUtils::OpenGL::Context* OpenGL_getCurrentContext()` - Returns the current OpenGL context
 1. `OpenGL_setCurrentContext(RendererUtils::OpenGL::Context* ctx)` - Sets an existing context as the current context
-1. `OpenGL_destroyContext(RendererUtils::OpenGL::Context* ctx)` - Destroys an frees an existing OpenGL context
+1. `OpenGL_destroyContext(RendererUtils::OpenGL::Context* ctx)` - Destroys and frees an existing OpenGL context
 1. `OpenGL_swapBuffers()` - swaps the OpenGL buffers. OpenGL renderers call this every frame
 1. `OpenGL_setSwapInterval(int interval)` - When set to `0` the window should render without frame limiting. When set to `1` the window should render with V-Sync. Higher values are not considered as standard but you may offer half or quarter V-blank sync increments
 1. `RendererUtils::OpenGL::GetProcAddressFun OpenGL_getProcAddressFunction()` - This function returns the proc address function that the OpenGL loader uses to load extensions dynamically. This function is of type `void(*(*)(const char*))()`
@@ -361,7 +361,7 @@ OpenGL utility functions:
 
 Vulkan utility functions(These functions need to be under a `#ifndef __EMSCRIPTEN__` guard):
 
-1. `VkResult Vulkan_createWindowSurface(VkInstance instance, const VkAllocatorCallbacks* allocator, VkSurfaceKHR* surface)` - Creates a Vulkan surface for the window. Takes a Vulkan instance, an optional allocator and a pointer to a Vulkan surface. The function results a `VkResult` which needs to be checked for errors.
+1. `VkResult Vulkan_createWindowSurface(VkInstance instance, const VkAllocationCallbacks* allocator, VkSurfaceKHR* surface)` - Creates a Vulkan surface for the window. Takes a Vulkan instance, an optional allocator and a pointer to a Vulkan surface. The function returns a `VkResult` which needs to be checked for errors.
 1. `Vulkan_fillInstanceAndLayerExtensions(TVector<const char*>& instanceExtensions, TVector<const char*>& instanceLayers)` - When creating the Vulkan instance, this function fills the provided arrays with the needed extensions and layers for the instance to work with the underlying windowing and surface API
 
 Manual rendering:
@@ -412,7 +412,7 @@ The C API for generic windows looks like this:
  */
 UIMGUI_PUBLIC_API void UImGui_CGenericWindow_destroy(const struct UImGui_CGenericWindowInitInfo* instance);
 ```
-Your handle to each intance is a struct of type `UImGui_CGenericWindowInitInfo`. This struct needs to be initialised with `GenericWindow` events in the form of C function pointer. The struct looks like this:
+Your handle to each instance is a struct of type `UImGui_CGenericWindowInitInfo`. This struct needs to be initialised with `GenericWindow` events in the form of C function pointers. The struct looks like this:
 ```cpp
 // Note: all push*Callback functions take a void* instead of a function pointer. This is because arguments are
 // passed from C++ as std::function<...>* and therefore they need to be cast back into their underlying C++ type.
@@ -594,4 +594,4 @@ The struct contains all of the functions from the `GenericWindow` class, with so
 > [!CAUTION]
 > Implementing all the `push*Callback` functions is required for the compliant function of the framework with most of its interfaces. Some of these functions are also required by renderers, for example `pushWindowResizeCallback()`
 
-Custom windows can be added from the C API by setting the `customWindow` field as part of the `CInitInfo` sturct to a non-null value.
+Custom windows can be added from the C API by setting the `customWindow` field as part of the `CInitInfo` struct to a non-null value.

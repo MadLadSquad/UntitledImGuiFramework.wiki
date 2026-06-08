@@ -6,13 +6,13 @@ Why is it not the best solution? Introducing macOS and its global menu:
 
 <img width="1470" alt="image" src="https://github.com/user-attachments/assets/63cd6b18-ab83-498a-ab5b-265ccf966934" />
 
-It might not be apparent at first, especially for first-time macOS users, but the terminal emulator in the picture above actually renders a menu. Application menus on macOS are actually registered with a global OS menu that changes depending on the currently, focused application. This means that any application that wants to comply with macOS design guidelines has to stop rendering its own menu on macOS
+It might not be apparent at first, especially for first-time macOS users, but the terminal emulator in the picture above actually renders a menu. Application menus on macOS are actually registered with a global OS menu that changes depending on the currently focused application. This means that any application that wants to comply with macOS design guidelines has to stop rendering its own menu on macOS
 and register its menu with the OS instead.
 
 To solve this issue, with release 1.2 the titlebar menu builder was introduced. This class allows you to easily build menu bars that will be rendered with dear imgui on all platforms, except on macOS, where the menu will be registered directly with the operating system automatically.
 
 ## API overview
-Then API consists of the `TitlebarBuilder` and the `RadioBuilder` class, which allow you to build out your menu with a fluent builder interface. They look like this:
+The API consists of the `TitlebarBuilder` and the `RadioBuilder` class, which allow you to build out your menu with a fluent builder interface. They look like this:
 ```cpp
 class RadioBuilder
 {
@@ -50,11 +50,11 @@ public:
 ### Building basic menus
 The member functions are as follows:
 
-1. `setBuildNativeOnMacOS` - This functions allows you to toggle global menu integration on macOS. Does nothing on other platforms
+1. `setBuildNativeOnMacOS` - This function allows you to toggle global menu integration on macOS. Does nothing on other platforms
 1. `setContext` - Sets a `void*` context that can be consumed by on-click callback events for menu items
 1. `addMenuItem` - Adds a menu item to the current titlebar builder instance. A menu item can have a string label, a string hint(for key bindings), a `void(void*)` callback function that will be called when the button is clicked and a `bool*` that controls whether the item can be clicked(if set to `nullptr` the item is not disabled)
 1. `addSeparator` - Adds a separator
-1. `addSubmenu` - Adds a submenu. Submenus are built by proving a label for the submenu and a constant reference to another `TitlebarBuilder`. It also has the same `bool* bEnabled` argument.
+1. `addSubmenu` - Adds a submenu. Submenus are built by providing a label for the submenu and a constant reference to another `TitlebarBuilder`. It also has the same `bool* bEnabled` argument.
 1. `addCheckbox` - Adds a checkbox. It can have a label and a pointer to a boolean that will be changed by the framework. It also has the same `bool* bEnabled` argument.
 
 ### Drawing radio buttons
@@ -74,9 +74,9 @@ Now that you know how to build a menu, we need to render it.
 
 First, you need to finish building the menu. Run the `finish` function as the last call when building your menu.
 
-Once the menu is finished, you need to render it. Rendering is done a every frame inside the tick event of a titlebar component. We have 2 functions that do that:
+Once the menu is finished, you need to render it. Rendering is done every frame inside the tick event of a titlebar component. We have 2 functions that do that:
 
-1. `renderFull` - If rendering using dear imgui this function automatically creates a dear imgui main menu bar widgets and automatically renders the menu inside it.
+1. `renderFull` - If rendering using dear imgui this function automatically creates a dear imgui main menu bar widget and automatically renders the menu inside it.
 1. `renderInline` - Only renders the widgets that are inside the menu. This is useful for integrating the output of the menu builder with the [client-side bar feature](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Client-side-bar).
 
 Other than the added convenience of calling `renderFull`, there are no differences between these functions.

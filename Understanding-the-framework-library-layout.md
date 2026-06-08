@@ -16,7 +16,7 @@ The `framework-application` library combines the code of the framework and appli
 which is then loaded by the wrapper executable or by plugins. 
 
 This approach is different from Unix, where there are 3 binaries. This is mainly caused by restrictions placed on us 
-by MSVC and on us trying to discourage shipping the framework system-wide.
+by MSVC and by us trying to discourage shipping the framework system-wide.
 
 ---
 

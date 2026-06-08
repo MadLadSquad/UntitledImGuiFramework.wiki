@@ -33,4 +33,4 @@ Runtime checking can be done using the `uexec` member of the `ModuleSettings` st
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
-You can find out more about the [UntitledExec](https://github.com/MadLadSquad/UntitledOpen) library's C API [here](https://github.com/MadLadSquad/UntitledExec/wiki/Usage#c-api-1).
+You can find out more about the [UntitledExec](https://github.com/MadLadSquad/UntitledExec) library's C API [here](https://github.com/MadLadSquad/UntitledExec/wiki/Usage#c-api-1).

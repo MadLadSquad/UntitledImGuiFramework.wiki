@@ -11,8 +11,6 @@ What's the issue? Depending on what platform the user is using the application o
 That's because most users automatically scroll and don't really read the text on buttons. 
 This is mainly an issue on desktop platforms because Windows uses `OK-Cancel` while macOS uses `Cancel-OK`.
 
-**Important: Currently, the UntitledImGuiFramework is not supported on macOS!**
-
 Generally, you should follow the platform's guidelines. On Linux, you should use `OK-Cancel` since most users come from 
 a Windows environment.
 

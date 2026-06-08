@@ -4,7 +4,7 @@ Here, we will document important internal classes.
 The `Defines.hpp` header contains the following definitions:
 
 1. Defines the `std_filesystem` macro, to make working with older compilers that support `std::filesystem` as part of `std::experimental::filesystem` possible
-1. Defines the `IMGUI_START` macro that is called as the first thing in the entry point.
+1. Defines the `UIMGUI_START` macro that is called as the first thing in the entry point.
 1. Defines the `CAST` macro that does a `static_cast` to go around some linter warnings.
 1. Defines the `FCAST` macro that does a C-style cast to go around some linter and compiler warning. The `F` stands for "force".
 1. Creates C++ type definitions for `ComponentType` and `ComponentState`.
@@ -168,7 +168,7 @@ namespace YAML
 
 ## Core/CDeallocation.hpp
 This file contains a struct that stores some intermediate data for the C API. The max memory complexity is estimated 
-at somewhere below 100% more memory. THe struct currently looks like this:
+at somewhere below 100% more memory. The struct currently looks like this:
 ```cpp
 struct UIMGUI_PUBLIC_API CDeallocationStruct
 {

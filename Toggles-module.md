@@ -52,14 +52,14 @@ const ImVec4 green_shadow(0.0f, 1.0f, 0.0f, 0.4f);
 ImGui::Toggle("Default Toggle", &values[value_index++]);
 ImGui::Toggle("Animated Toggle", &values[value_index++], ImGuiToggleFlags_Animated);
 
-// this toggle draws a simple border around it's frame and knob
+// this toggle draws a simple border around its frame and knob
 ImGui::Toggle("Bordered Knob", &values[value_index++], ImGuiToggleFlags_Bordered, 1.0f);
 
-// this toggle draws a simple shadow around it's frame and knob
+// this toggle draws a simple shadow around its frame and knob
 ImGui::PushStyleColor(ImGuiCol_BorderShadow, green_shadow);
 ImGui::Toggle("Shadowed Knob", &values[value_index++], ImGuiToggleFlags_Shadowed, 1.0f);
 
-// this toggle draws the shadow & and the surrounding border's frame and knob.
+// this toggle draws the shadow and the surrounding border's frame and knob.
 ImGui::Toggle("Bordered + Shadowed Knob", &values[value_index++], ImGuiToggleFlags_Bordered | ImGuiToggleFlags_Shadowed, 1.0f);
 ImGui::PopStyleColor(1);
 

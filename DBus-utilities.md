@@ -27,7 +27,7 @@ The entire module is flagged as event safe at `Any time`.
 The library has already been documented on its own GitHub repo's [wiki](https://github.com/MadLadSquad/UntitledDBusUtils/wiki/Home).
 
 ## Checking for the module
-To check for the module at compile time, use the `UIMGUI_OPEN_SUBMODULE_ENABLED` macro.
+To check for the module at compile time, use the `UIMGUI_DBUS_SUBMODULE_ENABLED` macro.
 
 Runtime checking can be done using the `dbus` member of the `ModuleSettings` struct. More info can be found 
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).

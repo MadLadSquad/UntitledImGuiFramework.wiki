@@ -6,7 +6,7 @@ public:
     GenericRenderer() noexcept = default;
 
     virtual void parseCustomConfig(const ryml::ConstNodeRef& config) noexcept = 0;
-    virtual void saveCustomConfig(ryml::NodeRef& config) noexcept = 0
+    virtual void saveCustomConfig(ryml::NodeRef& config) noexcept = 0;
 
     virtual void setupWindowIntegration() noexcept = 0;
     virtual void setupPostWindowCreation() noexcept = 0;
@@ -47,7 +47,7 @@ enum RendererAPITypeHint
 > These hints are not necessary for your renderer to work by default. If using a custom window backend, they could be used by it for some of its initialisation steps. We recommend that you still set them in case we also start using them.
 
 ## The `parseCustomConfig()` and `saveCustomConfig` functions
-The `parseCustomConfig()` and `saveCustomConfig` functions are called when `Config/Core/Renderer.yaml` is loaded and saved respectivelly.
+The `parseCustomConfig()` and `saveCustomConfig` functions are called when `Config/Core/Renderer.yaml` is loaded and saved respectively.
 
 You are given access to the `custom-renderer` key in `Renderer.yaml` through a `NodeRef` from the [rapidyaml](https://github.com/biojppm/rapidyaml) library, which we use to parse YAML files.
 
@@ -199,7 +199,7 @@ void UImGui::WebGPURenderer::ImGuiInit() noexcept
 ```
 Vulkan example:
 ```cpp
-void UImGui::WebGPURenderer::ImGuiInit() noexcept
+void UImGui::VulkanRenderer::ImGuiInit() noexcept
 {
     RendererUtils::Vulkan::ImGuiInit();
     ImGui_ImplVulkan_InitInfo initInfo =

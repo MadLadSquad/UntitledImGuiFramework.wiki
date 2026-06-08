@@ -41,7 +41,7 @@ There is also the `SetFlags` function, which allows you to modify the behaviour 
 
 By default we enable all the features, so there is only need to call this function to disable them.
 
-Flags are represented as a bitmask enum of type UImGui::ClientSideBarFlags`. This enum looks like this:
+Flags are represented as a bitmask enum of type `UImGui::ClientSideBarFlags`. This enum looks like this:
 ```cpp
 typedef enum UImGui_ClientSideBarFlags
 {

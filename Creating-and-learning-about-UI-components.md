@@ -30,7 +30,7 @@ UVKBuildTool - The universal UntitledVulkanGameEngine and UntitledImGuiFramework
 Arguments:
     --generate <project path> - Regenerates all required generated files for the given project
     --install <project path> - Generates the project files when installing for the first time
-    --build <project path> - Bundles the application and compiles it for production
+    --build <staging path> <installation-path> <project path> - Bundles the application and compiles it for production
     --help - This help message
 The following arguments generate source files for UI components:
     --inline <name> <project path> - Creates an inline component

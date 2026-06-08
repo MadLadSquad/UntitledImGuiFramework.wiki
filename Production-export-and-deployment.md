@@ -121,7 +121,7 @@ The folder for the application will be created automatically.
 Furthermore, additional installation directives can also be added, just like on Unix:
 ```yaml
 additional-installs:
-  window:
+  windows:
     - file: test.txt
       directory: "C:/"
       macro-name: WINDOWS_TEST_INSTALL_DIR
@@ -158,7 +158,7 @@ This can be defined in the `uvproj.yaml` like this:
 name: "ude-welcome"
 version: "1.0.0.0"
 engine-version: "1.0.0.0"
-build-mode-vendored: false
+build-mode-vendor: false
 build-mode-static: false
 system-wide: false
 ```
@@ -177,7 +177,7 @@ Additionally, the `uvproj.yaml` file allows you to set production settings under
 name: "ude-welcome"
 version: "1.0.0.0"
 engine-version: "1.0.0.0"
-build-mode-vendored: false
+build-mode-vendor: false
 build-mode-static: false
 system-wide: false
 production:

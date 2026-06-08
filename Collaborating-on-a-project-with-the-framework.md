@@ -123,7 +123,7 @@ This script requires that you create a `ci.sh` file in your root project directo
 #!/bin/bash
 # Clone the framework repo
 cpus=$(grep -c processor /proc/cpuinfo) ## get the cpu threads for maximum performance when compiling
-echo -e "\x1B[32mCopiling with ${cpus} compute jobs!\033[0m"
+echo -e "\x1B[32mCompiling with ${cpus} compute jobs!\033[0m"
 
 git clone https://github.com/MadLadSquad/UntitledImGuiFramework.git --recursive
 cd UntitledImGuiFramework/ || exit  # Enter the framework directory
@@ -177,4 +177,4 @@ This will generate all needed files. You can now build the project:
     - Windows: use `MSBuild.exe` or compile through Visual Studio
     - Unix: use `make -j <number of jobs>`
 
-This is basically everything for a standard UntiledImGuiFramework project.
+This is basically everything for a standard UntitledImGuiFramework project.

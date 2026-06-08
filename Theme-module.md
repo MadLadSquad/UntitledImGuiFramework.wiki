@@ -2,7 +2,7 @@ The [UntitledImGuiTheme](https://github.com/MadLadSquad/UntitledImGuiTheme) libr
 save dear imgui themes to a YAML format, as well as a widget to edit the current theme.
 
 ## Enabling the module
-To enable the themes module, update your `uvproj.yaml` so that the `spinners` key under `enabled-modules` is set to true like this:
+To enable the themes module, update your `uvproj.yaml` so that the `theming` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"

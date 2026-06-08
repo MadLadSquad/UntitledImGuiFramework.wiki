@@ -1,7 +1,7 @@
 The undo/redo module provides support for undo/redo operations.
 
 ## Enabling the module
-To enable the plotting module, update your `uvproj.yaml` so that the `undo_redo` key under `enabled-modules` is set to true like this:
+To enable the undo/redo module, update your `uvproj.yaml` so that the `undo_redo` key under `enabled-modules` is set to true like this:
 ```yaml
 name: "MyProject"
 version: "1.0.0.0"
