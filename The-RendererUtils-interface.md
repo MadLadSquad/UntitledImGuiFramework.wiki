@@ -66,7 +66,7 @@ public:
 
         // Initialise dear imgui for rendering with OpenGL
         // Event safety - style, begin
-        static void ImGuiInit() noexcept;
+        static void ImGuiInit(String glslVersion) noexcept;
     };
 
     class Vulkan

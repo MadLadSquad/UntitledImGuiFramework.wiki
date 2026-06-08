@@ -2,10 +2,16 @@ The input interface allows you to check and control input events. The `Input` cl
 ```cpp
 class Input
 {
-    static uint8_t getKey(uint16_t key) noexcept;
+public:
+    static void setCursorVisibility(CursorVisibilityState visibility) noexcept;
+
+    static void setRawMouseMotion(bool bEnable) noexcept;
+    static bool getRawMouseMotion() noexcept;
+
+    static CKeyState getKey(CKeys key) noexcept;
     static const InputAction& getAction(const UImGui::FString& name) noexcept;
 
-    static std::vector<InputAction>& getActions() noexcept;
+    static TVector<InputAction>& getActions() noexcept;
 
     static FVector2 getMousePositionChange() noexcept;
     static FVector2 getCurrentMousePosition() noexcept;
@@ -52,12 +58,12 @@ The following functions can be used to track keyboard + some mouse key events:
 
 The `getKey` function takes a key code for which to return an event type. Key codes are represented as `Keys_` enum members and feature the keys on a standard full-width QWERTY keyboard. Custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
 
-The function returns an integer, which you can check to find what the event type for the current key is. 
-There are currently 3 events:
+The function returns a `CKeyState`, which you can check to find what the event type for the current key is. 
+There are currently 3 states:
 
-1. `KeyReleased`
-1. `KeyPressed`
-1. `KeyRepeat`
+1. `KeyStateReleased`
+1. `KeyStatePressed`
+1. `KeyStateRepeat`
 
 > [!TIP]
 > Because on macOS there are both the `Control` and `Command` keys we have the `Keys_LeftControlCmd` and `Keys_LeftControl`/`Keys_RightControlCmd` and `Keys_RightControl` keys. In most cases you should use `ControlCmd` and you should only really use `Control` for macOS-specific keybindings that actually use the `Control` key. On platforms that are not macOS these keys are set to the same value.
@@ -72,8 +78,8 @@ The `getAction` function returns an `InputAction` struct given an action name. T
 struct InputAction
 {
     FString name{};
-    std::vector<uint16_t> keyCodes;
-    uint8_t state{};
+    TVector<uint64_t> keyCodes;
+    CKeyState state{};
 };
 ```
 You can use the `state` member variable to check against the same key events mentioned above. To get all input actions 
@@ -143,11 +149,11 @@ struct UImGui_CInputAction_I
 The C API also defines the `UImGui_CursorVisibilityState` enum, which, in the C++ API, is `typedef`-ed to 
 `CursorVisibilityState`:
 ```cpp
-enum UImGui_CursorVisibilityState
+typedef enum UImGui_CursorVisibilityState
 {
     UIMGUI_CURSOR_VISIBILITY_STATE_NORMAL = 0x00034001,
     UIMGUI_CURSOR_VISIBILITY_STATE_HIDDEN = 0x00034002,
-};
+} UImGui_CursorVisibilityState;
 ```
 The functions, part of the C API, are the same, except that they are prefixed with `UImGui_Input_` and that the 
 `getActions()` function is not available. They follow the basic C API development conventions, as defined 

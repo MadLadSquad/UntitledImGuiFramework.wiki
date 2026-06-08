@@ -25,7 +25,7 @@ public:
 
     virtual ~GenericRenderer() noexcept = default;
 
-    RendererAPITypeHint type;
+    RendererAPITypeHint type = UIMGUI_RENDERER_API_TYPE_HINT_OTHER;
 };
 ```
 
@@ -60,7 +60,7 @@ This function is called before the window is created. Renderers should set up th
 You can also set up any additional raw hints here.
 
 > [!TIP]
-> This is also a good place to set your texture renderer type using a line like `UImGui::Renderer::data()->textureRendererType = UIMGUI_RENDERER_TYPE_CUSTOM;`
+> This is also a good place to set your texture renderer type using a line like `UImGui::Renderer::data().textureRendererType = UIMGUI_RENDERER_TYPE_CUSTOM;`
 
 ## The `setupPostWindowCreation` function
 This function is called after the window is created and is mainly used for OpenGL renderers, because in OpenGL the context needs to be created and set up as part of the window creation process. For example, an OpenGL renderer might have code similar to this there:

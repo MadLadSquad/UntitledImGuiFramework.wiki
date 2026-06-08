@@ -478,6 +478,8 @@ maximised: false
 1. `decorated` - Whether to start the window with window decorations, i.e. the top bar containing the window title, close, minimize, iconify buttons, etc.
 1. `maximised` - Whether to start the window maximised
 
+The same `Window.yaml` file also contains the `layout-location`, `load-layout` and `save-layout` settings used by the layouts API. For documentation on those settings, see the [Layouts entry](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Layouts).
+
 ## Event safety
 The entire module is flagged as event safe at `Begin`.
 

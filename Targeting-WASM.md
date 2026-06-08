@@ -70,7 +70,7 @@ When shipping an application for production, you might want to provide a custom 
                 canvas: (function() { return document.getElementById('canvas'); })()
             };
         </script>
-        <script src="<project name>.js"></script>
+        <script src="./<project name>.js"></script>
     </body>
 </html>
 ```

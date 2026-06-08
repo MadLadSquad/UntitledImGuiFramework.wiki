@@ -72,7 +72,7 @@ public:
     Plugins() noexcept = default;
 
     static bool load(String location) noexcept;
-    static const std::vector<Plugin>& getPlugins() noexcept;
+    static const TVector<Plugin>& getPlugins() noexcept;
     static void loadStandard() noexcept;
 
     ~Plugins() noexcept;
@@ -83,6 +83,37 @@ The functions do the following:
 1. `load` - manually loads a plugin from a plugin location as a string
 1. `getPlugins` - Returns the list of loaded plugins
 1. `loadStandard` - A helper function that loads all plugins defined in `uvproj.yaml`
+
+## The `Plugin` and `PluginContext` structs
+Each loaded plugin is represented by a `Plugin` struct:
+```cpp
+struct Plugin
+{
+    FString name{};
+    void* handle = nullptr;
+
+    TFunction<void(void*)> attach = [](void*) -> void {};
+    TFunction<void()> detach = []() -> void {};
+};
+```
+The `handle` field is the OS-level shared library handle obtained from URLL. The `attach` and `detach` callables wrap the C symbols exported by the plugin.
+
+The `void*` argument passed to `attach` points to a `PluginContext` struct that contains references to all relevant framework internals so that the plugin can be wired up with the host application:
+```cpp
+struct PluginContext
+{
+    Global* global = nullptr;
+    AllocatorFuncs* allocators = nullptr;
+    LoggerInternal* loggerContext = nullptr;
+    ImGuiContext* imguiContext = nullptr;
+    ImGuiMemAllocFunc* allocFunc = nullptr;
+    ImGuiMemFreeFunc* freeFunc = nullptr;
+    void** userData = nullptr;
+    void* implotContext = nullptr;
+    void* textUtilsContext = nullptr;
+};
+```
+When `UImGui::Utility::loadContext(context)` is called inside `UImGui_Plugin_attach`, this struct is consumed and the relevant context pointers are wired into the plugin's copy of the framework, dear imgui, ImPlot and the text utils module.
 
 ## Event safety
 Loading plugins is safe in post-startup. The recommended place to load your plugins is in the `begin` method of your application's instance.

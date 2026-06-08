@@ -3,9 +3,9 @@ The members of the struct can be seen below:
 ```cpp
 struct InitInfo
 {
-    std::vector<InlineComponent*> inlineComponents;
-    std::vector<TitlebarComponent*> titlebarComponents;
-    std::vector<WindowComponent*> windowComponents;
+    TVector<InlineComponent*> inlineComponents;
+    TVector<TitlebarComponent*> titlebarComponents;
+    TVector<WindowComponent*> windowComponents;
  
     // Provide a global data struct to be shared with all components
     void* globalData = nullptr;
@@ -13,20 +13,21 @@ struct InitInfo
 
     GenericRenderer* customRenderer = nullptr;
     GenericTexture* customTexture = nullptr;
+    GenericWindow* customWindow = nullptr;
 
     UImGui_CInitInfo* cInitInfo = nullptr;
 
-    FString frameworkLibraryDir;
-    FString applicationDir;
-    FString applicationLibraryDir;
+    FString frameworkLibraryDir = ".";
+    FString applicationDir = ".";
+    FString applicationLibraryDir = ".";
 
-    FString configDir;
-    FString projectDir;
+    FString configDir = "../Config/";
+    FString projectDir = "../";
 
-    FString contentDir;
+    FString contentDir = "../Content/";
 
-    FString frameworkIncludeDir;
-    FString applicationIncludeDir;
+    FString frameworkIncludeDir = "../Framework/";
+    FString applicationIncludeDir = "../Source/";
 };
 ```
 The 3 arrays contain generic pointers to the different components that should be rendered.

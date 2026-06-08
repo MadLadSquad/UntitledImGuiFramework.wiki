@@ -6,10 +6,8 @@ The `Components` directory has the following files:
 1. `InlineComponent` - Defines the abstract class for inline components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
 1. `WindowComponent` - Defines the abstract class for window components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
 1. `TitlebarComponent` - Defines the abstract class for title bar components. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components)
+1. `TitlebarBuilder` - Implements the `TitlebarBuilder` and `RadioBuilder` classes for building portable titlebar menus that integrate with the macOS global menu when available. The macOS-specific code lives in `TitlebarBuilder.mm`. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Building-better-titlebar-menus)
 1. `Instance` - Defines the base `Instance` class. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Instance)
-
-## Core/Events
-The `Events` directory contains the following files:
 
 ## Core/Interfaces
 The `Interfaces` directory contains the following files:
@@ -33,8 +31,9 @@ The `Core` directory contains the following files:
 1. `Global` - Defines the global internal variable. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coreglobal)
 1. `Types.hpp` - Contains many type definitions and aliases. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coretypeshpp)
 1. `Utilities` - The Utilities interface is defined here. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Utility-interface)
+1. `Allocator` - The framework's custom allocator implementation. Used to allow safe sharing of allocations between framework, application and plugins (especially on Windows). [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Memory-management)
 1. `CDeallocation.hpp` - A header containing a struct that stores intermediate data for the C API. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#corecdeallocationhpp)
-1. `FrameworkMain` - A bridge between the framework and the entry point application. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coreframeworkmain)
+1. `FrameworkMain` - A bridge between the framework and the entry point application. The header declares the bridge functions while the `.cpp` file holds their implementation. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coreframeworkmain)
 
 ## Modules/
 The `Modules` folder contains the modules + `Modules.hpp` which includes all modules. 
@@ -79,7 +78,7 @@ This class defines some glue code that integrates dear imgui with our own custom
 An implementation of a native dear imgui client-side bar window decorations.
 
 ## Window
-The `Window` folder contains the code for `GenericWindow`, `GenericMonitor` and the default `GLFW` window implementation as well as a small utility adapter `Window` class.
+The `Window` folder contains the code for `GenericWindow`, `GenericMonitor` and the default `GLFW` window implementation as well as a small utility adapter `Window` class. The `GenericWindow/macOS/` subdirectory also contains Objective-C++ helpers used by `GenericWindow` implementations on macOS.
 
 ## Framework.hpp
 Includes header files that are going to be used by all files generated under the `Source` directory.

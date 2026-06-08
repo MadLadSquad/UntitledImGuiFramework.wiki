@@ -82,6 +82,10 @@ additional-installs:
       directory: "tmp/"
       macro-name: UNIX_TEST_INSTALL_DIR
       is-directory: false
+    - file: assets/
+      directory: "share/my-application/"
+      macro-name: UNIX_ASSETS_INSTALL_DIR
+      is-directory: true
   macos:
     - file: test.txt
       directory: "tmp/"
@@ -91,7 +95,7 @@ additional-installs:
 The `macro-name` string field is used to generate a compiler macro definition that points to the directory listed.
 
 The `is-directory` boolean field is used to define whether the `file` field points to a file or `directory` so that the 
-right installation algorithm is used.
+right installation algorithm is used. Setting it to `true` recursively installs the directory contents under `directory`.
 
 > [!TIP]
 > When installing on Freedesktop systems(Linux and BSD), try to also consider the 
@@ -146,7 +150,7 @@ Logger::setLogOperation(UVK_LOG_OPERATION_FILE_AND_TERMINAL); // Sets the loggin
 \* Please keep in mind that the terminal/console will be hidden when compiling for production on Windows.
 
 ## Define your application distribution type
-There are 3 variables that define your distribution type:
+There are 4 variables that define your distribution type:
 
 1. `vendored` - Means that all libraries including the framework will not be dynamically linked from the same libraries in PATH
 1. `static` - Will compile the framework, application library and executable into a single executable(libraries will be linked dynamically)

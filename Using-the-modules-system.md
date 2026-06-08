@@ -46,7 +46,11 @@ The `data` returns a reference of type `ModuleSettings` that looks like this:
 struct ModuleSettings
 {
     size_t maxTransactions = 100;
-    
+
+    // Prefixed with `<Application config location>/Theme/` and postfixed with `.theme.yaml` when the theming module
+    // attempts to load a theme. An empty value disables theme auto-loading
+    FString themeLocation = "";
+
     bool os;
     bool dbus;
     bool uexec;

@@ -38,6 +38,9 @@ This class defines the `Global` class, which stores global data used internally.
 1. A single instance of `WindowInternal`
 1. A single instance of `ModulesManager`
 1. A single instance of the `CDeallocationStruct` - More information [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#corecdeallocationhpp)
+1. Pointers to the dear imgui memory allocator and free functions used to keep the plugin and host imgui contexts in sync
+1. An `AllocatorFuncs` struct that exposes the framework allocator's `malloc`/`free` to plugins, so all framework heap allocations can route through the same allocator
+1. A pointer to the `LoggerInternal` context from UntitledLog, also shared with plugins so logging is routed through a single logger
 
 ## Core/FrameworkMain
 This class defines the `FrameworkMain` class that serves as a bridge between the entry point application and the framework and/or project library. Functions in this class deal with tasks such as collecting CLI arguments, sharing instances between libraries and more.
@@ -189,8 +192,8 @@ class ModulesManager
 {
 private:
     ModuleSettings settings;
-#ifdef UIMGUI_LOCALE_MODULE_ENABLED
-    LocaleManager localeManager{};
+#ifdef UIMGUI_I18N_MODULE_ENABLED
+    UI18N::TranslationEngine translationEngine{};
 #endif
 
 #ifdef UIMGUI_UNDO_MODULE_ENABLED
@@ -199,6 +202,14 @@ private:
 
     void init(const FString& configDir);
     void initModules(const FString& projectDir);
+
+    // Runs directly after creating the dear imgui context
+    void initialiseWithImGuiContext() const noexcept;
+    // Runs after the dear imgui context is created, but after everything is set up to be used by the user
+    void applyCustomisations() const noexcept;
+
+    void destroy() const noexcept;
+
     void save(const FString& configDir) const noexcept;
 };
 ```
@@ -206,7 +217,10 @@ Reference:
 
 1. `init` - Loads module settings
 1. `initModules` - Initializes modules with the settings
-1. `save` - saves settings to `Modules.yaml`
+1. `initialiseWithImGuiContext` - Runs directly after creating the dear imgui context
+1. `applyCustomisations` - Runs after the dear imgui context is created and everything is set up to be used by the user
+1. `destroy` - Shuts down stateful modules before framework teardown
+1. `save` - Saves settings to `Modules.yaml`
 
 ## Renderer/Renderer
 The internal `Renderer` class looks like this:
@@ -225,20 +239,21 @@ private:
     void saveConfig() const noexcept;
 
     OpenGLRenderer opengl{};
-ef __EMSCRIPTEN__
-    WebGPURenderer wgpu{};
-e
+#ifndef __EMSCRIPTEN__
     VulkanRenderer vulkan{};
-if
+#else
+    WebGPURenderer wgpu{};
+#endif
     GenericRenderer* custom = nullptr;
+
     GenericRenderer* renderers[UIMGUI_RENDERER_TYPE_COUNT] =
     {
         &opengl,
-ef __EMSCRIPTEN__
-        &wgpu,
-e
+#ifndef __EMSCRIPTEN__
         &vulkan,
-if
+#else
+        &wgpu,
+#endif
         custom
     };
     GenericRenderer* renderer = nullptr;
@@ -249,10 +264,15 @@ if
         .bUsingVSync = true,
         .msaaSamples = 1,
         .bEnablePowerSavingMode = false,
-        .idleFrameRate = 9.0f
+        .idleFrameRate = 9.0f,
+        .emscriptenCanvas = const_cast<char*>("#canvas"),
+        .bFreeCanvas = false
     };
     double lastTime = 0.0f;
     bool bIdling = false;
+
+    // The string needs to be stored somewhere
+    FString tmpCanvasSelector;
 };
 ```
 Reference:
@@ -262,12 +282,12 @@ Reference:
 1. `loadConfig` - Loads the renderer config file, `Renderer.yaml`
 1. `saveConfig` - Saves the renderer data stored in the `data` field to `Renderer.yaml`
 1. `metadata` - The internal renderer metadata struct
-1. `opengl`, `webgpu`, `vulkan` and `custom` - Instances of the OpenGL, Vulkan, WebGPU and an optional custom renderer respectively
+1. `opengl`, `vulkan`/`wgpu` and `custom` - Instances of the OpenGL, Vulkan/WebGPU (depending on whether we're targeting Emscripten) and an optional custom renderer respectively
 1. `renderers` and `renderer` - An array of all renderers mapped to the `RendererType` enum and a pointer to the current active renderer
 1. `data` - The internal renderer data struct
-1. `customConfig` - The internal custom renderer configuration native C++ YAML object
 1. `lastTime` - The frame render time for rendering the last frame
 1. `bIdling` - An internal boolean that tracks whether the user is idling. Used when power-saving is enabled
+1. `tmpCanvasSelector` - A backing storage string for the Emscripten canvas selector C string referenced by `data.emscriptenCanvas`
 
 ## ImGui/ImGui
 The `GUIRenderer` class contains internal functions that set up dear imgui through the different stages of 

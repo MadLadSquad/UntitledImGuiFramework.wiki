@@ -24,3 +24,6 @@ however, we cannot pass it directly as `p_open` since dear imgui requires `p_ope
 
 To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly 
 without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/core/custom_funcs.hpp).
+
+## Overrides for `ImGui::Image`, `ImGui::ImageWithBg`, and `ImGui::ImageButton`
+The framework also adds overloads of these three dear imgui functions that take a `const UImGui::Texture&` instead of a raw `ImTextureID` plus size. See the [Textures](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Textures#rendering-the-image) entry for details, including the caveats about texture filtering when batching large numbers of unfiltered images.

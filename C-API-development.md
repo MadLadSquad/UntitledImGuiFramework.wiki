@@ -50,7 +50,7 @@ cppStruct.g();
 // C
 doStuffWithMembersC cStruct = { 0, 1 };
 doStuffWithMembersC_f(&cStruct);
-doStuffWithMembersC_g(&cStruct)
+doStuffWithMembersC_g(&cStruct);
 ```
 This is a really common pattern used in places like the `Texture` and `Monitor` C APIs.
 

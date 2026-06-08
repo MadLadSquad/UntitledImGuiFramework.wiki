@@ -10,19 +10,31 @@ UVKBuildTool under the `Generated` folder. It looks like this:
 int main(int argc, char** argv)
 {
     UIMGUI_START(true);
-    PRJNAME::Instance instance{};
-    instance.argc = argc;
-    instance.argv = argv;
+#ifdef __EMSCRIPTEN__
+    auto* inst = new {{ name }}::Instance{};
+#else
+    {{ name }}::Instance instance{};
+    auto* inst = &instance;
+#endif
+    UImGui::FrameworkMain::setupGlobal(&UImGui::Global::get(), &UImGui::AllocatorFuncs::get(), &LoggerInternal::get());
+    UImGui::FrameworkMain::parseArguments(inst, argc, argv);
 
-    instance.arguments.resize(argc);
-    for (int i = 0; i < argc; i++)
-        instance.arguments[i] = argv[i];
-    UImGui::Utility::getGlobal().instance = &instance;
-
+    // Cannot be moved into a function because of emscripten quirks
+#ifdef __EMSCRIPTEN__
+    auto* renderer = new UImGui::RendererInternal{};
+    renderer->start();
+    renderer->stop();
+#else
     UImGui::RendererInternal renderer;
     renderer.start();
     renderer.stop();
+#endif
 }
 ```
-First it calls the startup macro, then initialises the instance, fills it up with the CLI arguments, 
-sets the instance to the global class then starts the renderer.
+`{{ name }}` is replaced with the project name from `uvproj.yaml` when UVKBuildTool runs.
+
+First it calls the startup macro, then instantiates the application's `Instance` (heap-allocated on Emscripten so it
+outlives the JS event loop, stack-allocated otherwise). Next, `FrameworkMain::setupGlobal` wires the framework's
+`Global`, allocator function table and logger context together so plugins can later share them. After that
+`FrameworkMain::parseArguments` populates the instance's CLI argument fields. Finally the `RendererInternal` is
+created and the main loop runs inside `renderer.start()` until exit.

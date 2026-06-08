@@ -21,40 +21,44 @@ static void* getGlobal() noexcept;
 
 // Returns a component given a type and ID
 template<ComponentType cmpType>
-static auto* getComponentByIDs(const FString& name, uint64_t id);
+static auto* getComponentByIDs(const FString& name, uint64_t id) noexcept;
 
 // Casts the instance to a type for example from Parent to Child type
 template<typename T>
-static T* cast();
+static T* cast() noexcept;
 
 // The InitInfo struct
 InitInfo initInfo;
 
 // Autohandlers for events
-void beginAutohandle() noexcept;
-void tickAutohandle(float deltaTime) noexcept;
-void endAutohandle() noexcept;
+void beginAutohandle() const noexcept;
+void tickAutohandle(float deltaTime) const noexcept;
+void endAutohandle() const noexcept;
 
 // Closes the application
 static void shutdown() noexcept;
 
 // CLI arguments
-std::vector<FString> arguments;
-int argc;
+TVector<FString> arguments;
 char** argv;
+int argc;
 
 // Application metadata from uvproj.yaml. Check out this page for more info: https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Config-files-and-folder-structure#the-uvprojyaml-file
 FString applicationName;
 FString applicationVersion;
 FString engineVersion;
 
+// Returns the currently active instance
+static Instance* get() noexcept;
+
+// Reopens uvproj.yaml and reloads the application metadata strings
 void reloadApplicationMetadata() noexcept;
 ```
 Additionally, the `InitInfo` struct looks like this:
 ```cpp
-std::vector<InlineComponent*> inlineComponents; // list of inline components
-std::vector<TitlebarComponent*> titlebarComponents; // list of title bar components
-std::vector<WindowComponent*> windowComponents; // list of window components
+TVector<InlineComponent*> inlineComponents; // list of inline components
+TVector<TitlebarComponent*> titlebarComponents; // list of title bar components
+TVector<WindowComponent*> windowComponents; // list of window components
 
 // Provide a global data struct to be shared with all components
 void* globalData = nullptr;
@@ -62,21 +66,21 @@ bool bGlobalAllocatedOnHeap = true; // Set this to false if the global is a stac
 
 GenericRenderer* customRenderer = nullptr;
 GenericTexture* customTexture = nullptr;
-GenericWindow* customWindow = nullptr
+GenericWindow* customWindow = nullptr;
 
 UImGui_CInitInfo* cInitInfo = nullptr;
 
-FString frameworkLibraryDir;
-FString applicationDir;
-FString applicationLibraryDir;
+FString frameworkLibraryDir = ".";
+FString applicationDir = ".";
+FString applicationLibraryDir = ".";
 
-FString configDir;
-FString projectDir;
+FString configDir = "../Config/";
+FString projectDir = "../";
 
-FString contentDir;
+FString contentDir = "../Content/";
 
-FString frameworkIncludeDir;
-FString applicationIncludeDir;
+FString frameworkIncludeDir = "../Framework/";
+FString applicationIncludeDir = "../Source/";
 ```
 Finally, the `ComponentType` enum looks like this:
 ```cpp
