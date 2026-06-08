@@ -382,6 +382,7 @@ The rest of the functions are the same as the functions in the window interface.
 Notable functions:
 
 1. `saveSettings(bool bSaveKeybindings)` - This function is not a pure virtual function. This is because it has a default implementation as part of the `GenericWindow` class. This means that you can extend this function by calling `GenericWindow::saveSettings()` in your own `saveSettings()` function.
+1. `openConfig()` - Not a pure virtual function either. It loads `Config/Core/Window.yaml` into the `windowData` field and should be called as the first step of your `createWindow()` implementation
 1. `void* getInternal()` - This function must return a pointer to your current window handle as a `void*`
 1. `GenericWindow* get()` - This should return `this` in most cases
 
@@ -502,7 +503,7 @@ typedef struct UIMGUI_PUBLIC_API UImGui_CGenericWindowInitInfo
     void(*pushWindowCloseCallback)(struct UImGui_CGenericWindowInitInfo*, const void*);
 
     void(*Platform_setWindowAlwaysOnTop)(struct UImGui_CGenericWindowInitInfo*);
-    void(*Platform_setWindowAlwaysOnBotton)(struct UImGui_CGenericWindowInitInfo*);
+    void(*Platform_setWindowAlwaysOnBottom)(struct UImGui_CGenericWindowInitInfo*);
 
     void(*Platform_setWindowShowingOnPager)(struct UImGui_CGenericWindowInitInfo*, bool);
     bool(*Platform_getWindowShowingOnPager)(struct UImGui_CGenericWindowInitInfo*);
@@ -538,7 +539,7 @@ typedef struct UIMGUI_PUBLIC_API UImGui_CGenericWindowInitInfo
     bool*(*getWindowSurfaceTransparentSetting)(struct UImGui_CGenericWindowInitInfo*);
 
     void(*focusWindow)(struct UImGui_CGenericWindowInitInfo*);
-    bool*(*getWindowFocusSetting)(struct UImGui_CGenericWindowInitInfo*);
+    bool*(*getWindowFocusedSetting)(struct UImGui_CGenericWindowInitInfo*);
     bool(*getWindowCurrentlyFocused)(struct UImGui_CGenericWindowInitInfo*);
     void(*pushWindowFocusCallback)(struct UImGui_CGenericWindowInitInfo*, const void*);
 
@@ -563,7 +564,7 @@ typedef struct UIMGUI_PUBLIC_API UImGui_CGenericWindowInitInfo
     void(*pushWindowRefreshCallback)(struct UImGui_CGenericWindowInitInfo*, const void*);
 
     void(*maximiseWindow)(struct UImGui_CGenericWindowInitInfo*);
-    bool*(*getWindowMaximizedSetting)(struct UImGui_CGenericWindowInitInfo*);
+    bool*(*getWindowMaximisedSetting)(struct UImGui_CGenericWindowInitInfo*);
     void(*pushWindowMaximiseCallback)(struct UImGui_CGenericWindowInitInfo*, const void*);
     bool(*getWindowCurrentlyMaximised)(struct UImGui_CGenericWindowInitInfo*);
 
@@ -590,6 +591,11 @@ The struct contains all of the functions from the `GenericWindow` class, with so
 1. There is an internal `instance` variable of type `UImGui_CGenericWindow*` which is used for internal state management
 1. All functions have a `UImGui_CGenericWindowInitInfo*` as their first function argument. This is so that members can still call other members without issues
 1. All functions named `push*Callback` take a `void*` instead of a function pointer. This pointer needs to be passed to C++, where it has to be cast as `TFunction<...>*`. This means that fully compliant implementations still need to implement part of their code in C++ for this type of state management.
+
+The C structs `pushWindowResizeCallback`, `pushWindowResizedInScreenCoordsCallback`, and the other `push*Callback`
+fields take a `const void*` because the framework passes them an opaque pointer to a `TFunction<...>` instance owned
+by C++. Backends generally implement these by storing the pointer and downcasting it on call from a small C++
+shim.
 
 > [!CAUTION]
 > Implementing all the `push*Callback` functions is required for the compliant function of the framework with most of its interfaces. Some of these functions are also required by renderers, for example `pushWindowResizeCallback()`
