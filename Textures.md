@@ -39,7 +39,7 @@ public:
     ~Texture() noexcept;
 };
 ```
-to use the `Texture` class to load images into dear imgui simply initialise the class like this:
+To use the `Texture` class to load images into dear imgui, simply initialise the class like this:
 ```cpp
 Texture texture;
 texture.init("image.png");
@@ -50,15 +50,15 @@ Texture texture("image.png");
 ```
 This will only set the image file location.
 
-You can also override the default argument of `bFiltered` for both the `init` function and the constructor to control whether the texture should be filtered, or should be left as is.
+You can also override the default argument of `bFiltered` for both the `init` function and the constructor to control whether the texture should be filtered or should be left as is.
 
 > [!CAUTION]
-> Calls to the `init` function or the 2-argument constructor should be done after the renderer is started, preferably in any events like `begin` and after
+> Calls to the `init` function or the 2-argument constructor should be done after the renderer is started, preferably in any events like `begin` and after.
 
 > [!WARNING]
-> Texture filtering is currently not supported in WebGPU
+> Texture filtering is currently not supported in WebGPU.
 
-Next, to load the image, call `load` without any arguments. The function will/should return false if the image couldn't be loaded correctly.
+Next, to load the image, call `load` without any arguments. The function should return false if the image couldn't be loaded correctly.
 
 Finally, when destroying the image, call the `clear` function or the destructor.
 
@@ -80,14 +80,14 @@ ImGui::Image(myTexture);
 ```
 
 > [!NOTE]
-> Our overloads set the size argument to `{ 0.0f, 0.0f }` by default, which will use the default size of the image. To use a custom image size simply override this argument.
+> Our overloads set the size argument to `{ 0.0f, 0.0f }` by default, which will use the default size of the image. To use a custom image size, simply override this argument.
 
 > [!CAUTION]
-> Important performance considerations: with renderers that use built-in dear imgui renderer backends using these functions might provide
-worse performance when rendering a large amount of textures with no texture filtering. For easier batching of filtering calls, use the normal dear imgui functions for such cases.
+> Important performance considerations: with renderers that use built-in dear imgui renderer backends, using these functions might provide
+worse performance when rendering a large number of textures with no texture filtering. For easier batching of filtering calls, use the normal dear imgui functions for such cases.
 
 ### Using the normal dear imgui functions
-You can also use the raw dear imgui functions, but this is only recommended for special cases, such as for optimizing the rendering of a large amount of images without texture filtering.
+You can also use the raw dear imgui functions, but this is only recommended for special cases, such as optimising the rendering of a large number of images without texture filtering.
 
 Instead of passing the texture directly, pass the result of `UImGui::Texture::get()` and `UImGui::Texture::size()` like this:
 ```cpp
@@ -120,16 +120,16 @@ Texture texture;
 texture.load(data, x, y, depth, false)
 ... // Free image data here
 ```
-When the `bFreeImageData` argument is set to `false` we will not call the free function on the data in the `load` and 
-`loadImGui` functions. If set to `true`, it calls the default free function, which simply calls the C `free` function. 
+When the `bFreeImageData` argument is set to `false`, we will not call the free function on the data in the `load` and
+`loadImGui` functions. If set to `true`, it calls the default free function, which simply calls the C `free` function.
 Alternatively, you can overload the `freeFunc` argument to include a custom free function.
 
 ### Saving an image to a file
-The `saveToFile` function can be used to save an image to a file. To save an image, make sure that you load your image 
+The `saveToFile` function can be used to save an image to a file. To save an image, make sure that you load your image
 with `bFreeImageData` being set to `false`. Next, call the `saveToFile` function.
 
-The function takes a file location as a string, a format of the texture and a `uint8_t` representing the JPEG quality. 
-By default, JPEGs are saved with maximum quality of `100`, the lowest quality is `0`.
+The function takes a file location as a string, a format of the texture and a `uint8_t` representing the JPEG quality.
+By default, JPEGs are saved with a maximum quality of `100`; the lowest quality is `0`.
 
 The `TextureFormat` struct looks like this:
 ```cpp
@@ -142,12 +142,12 @@ enum UImGui_TextureFormat
     UIMGUI_TEXTURE_FORMAT_OTHER
 };
 ```
-When the template parameter is set to `UIMGUI_TEXTURE_FORMAT_OTHER` a check of the `fmt` variable will be run. Since 
-the `fmt` variable defaults to the value of the template parameter, `UIMGUI_TEXTURE_FORMAT_OTHER` will run the custom 
+When the template parameter is set to `UIMGUI_TEXTURE_FORMAT_OTHER`, a check of the `fmt` variable will be run. Since
+the `fmt` variable defaults to the value of the template parameter, `UIMGUI_TEXTURE_FORMAT_OTHER` will run the custom
 save function. You can also override the `fmt` default argument to another value for setting the format at runtime.
 
-To set the custom save function, call the `setCustomSaveFunction` function. It takes an argument of type 
-`CustomSaveFunction`, which is simply a C function pointer of type 
+To set the custom save function, call the `setCustomSaveFunction` function. It takes an argument of type
+`CustomSaveFunction`, which is simply a C function pointer of type
 `bool(UImGui_TextureData* data, UImGui_String location)`.
 
 ## Event safety
@@ -169,11 +169,11 @@ The following are flagged as `All initiated`:
 1. Destructor
 
 ## C API
-The C API for the texture uses the standard conventions for the C API, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). It uses the same 
-function names as the C++ ones, but they are prefixed with `UImGui_Texture_`. 
+The C API for the texture uses the standard conventions for the C API, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development). It uses the same
+function names as the C++ ones, but they are prefixed with `UImGui_Texture_`.
 
-Additionally, because the C API uses functions instead of a class with members, the data for the texture must be 
-managed by the user. This is why, all functions part of the Texture C API take `UImGui_CTexture*` as their first 
+Additionally, because the C API uses functions instead of a class with members, the data for the texture must be
+managed by the user. This is why all functions part of the Texture C API take `UImGui_CTexture*` as their first
 argument. Therefore, to create a texture in the C API, you need the following code:
 ```cpp
 UImGui_CTexture* texture = UImGui_Texture_init("your-texture-here.png", true);
@@ -190,4 +190,4 @@ UImGui_Texture_release(texture);
 > Calling `UImGui_Texture_clear` will not call `UImGui_Texture_release`!
 
 > [!NOTE]
-> The `UImGui_Texture_release` function simply releases the handle. When your application closes, all handles are released automatically, so in most cases, you won't have to use this function frequently.
+> The `UImGui_Texture_release` function simply releases the handle. When your application closes, all handles are released automatically, so in most cases you won't have to use this function frequently.

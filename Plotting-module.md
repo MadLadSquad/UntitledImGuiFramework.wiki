@@ -1,4 +1,4 @@
-The plotting module provides a bunch of plotting widgets to imgui. We use the 
+The plotting module provides a bunch of plotting widgets to imgui. We use the
 [implot library](https://github.com/epezent/implot) to handle this functionality.
 
 ## Enabling the module
@@ -24,10 +24,10 @@ Next, in your source file, include the `Modules.hpp` header in your components l
 ```
 
 ## Event safety
-The entire module is flagged as event safe at `All ready`
+The entire module is flagged as event safe at `All ready`.
 
 ## Testing out the module
-In one of your widgets, add the following code to your tick function
+In one of your widgets, add the following code to your tick function:
 ```cpp
 ImGui::SetNextItemWidth(250);
 if (ImPlot::BeginPlot("##Pie1", ImVec2(350, 350), ImPlotFlags_Equal | ImPlotFlags_NoMouseText))
@@ -54,5 +54,5 @@ To learn more about using implot, check out the [implot GitHub repository](https
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_PLOTTING_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `plotting` member of the `ModuleSettings` struct. More info can be found 
+Runtime checking can be done using the `plotting` member of the `ModuleSettings` struct. More info can be found
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).

@@ -1,15 +1,15 @@
 ## How do renderers create textures
 When talking about the `UImGui::Texture` class, renderers must create their own classes that derive from the `UImGui::GenericTexture` abstract class.
 
-However, `GenericTexture` and `GenericRenderer` do not depend on each other. This produces following side effects:
+However, `GenericTexture` and `GenericRenderer` do not depend on each other. This produces the following side effects:
 
-1. Custom renderers can decide whether to implement a texture backend(some applications might prefer their own custom abstractions)
+1. Custom renderers can decide whether to implement a texture backend (some applications might prefer their own custom abstractions)
 1. Custom renderers based on OpenGL, Vulkan and/or WebGPU can decide to reuse the existing texture creation workflows
 1. Custom renderers can easily mix and match texture and renderer backends
 
-This is why in the `RendererData` struct one can see that there are 2 members of the `RendererType` enum. One for the renderer, and one for the texture backend.
+This is why in the `RendererData` struct, one can see that there are 2 members of the `RendererType` enum: one for the renderer, and one for the texture backend.
 
-By default the `rendererType` and the `textureRendererType` fields are set to be equal to each other. In order for your renderer to reuse one of the existing texture renderer backends use `UImGui::Renderer::data().textureRendererType` to set it to another type before creating your texture.
+By default, the `rendererType` and the `textureRendererType` fields are set to be equal to each other. In order for your renderer to reuse one of the existing texture renderer backends, use `UImGui::Renderer::data().textureRendererType` to set it to another type before creating your texture.
 
 ## The GenericTexture class
 The `UImGui::GenericTexture` abstract class looks like this:
@@ -122,7 +122,7 @@ UImGui_CGenericTexture* UImGui_CGenericTexture_make(
 
 void UImGui_CGenericTexture_free(UImGui_CGenericTexture* texture);
 ```
-As you can see, the callback functions provided to the `UImGui_CGenericTexture_make()` function are equivalent to the ones in the C++ class. 
+As you can see, the callback functions provided to the `UImGui_CGenericTexture_make()` function are equivalent to the ones in the C++ class.
 
 These function pointer types are implemented like this:
 ```cpp

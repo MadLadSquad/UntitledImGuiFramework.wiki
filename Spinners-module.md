@@ -1,4 +1,4 @@
-The [imspinner](https://github.com/dalerank/imspinner) library, provides spinners widgets for dear imgui, like these:
+The [imspinner](https://github.com/dalerank/imspinner) library provides spinner widgets for dear imgui, like these:
 
 <img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/918081/224479266-8e90252f-40c7-41fc-8675-350097289b38.gif"/>
 
@@ -35,12 +35,12 @@ ImSpinner::demoSpinners()
 This will display all the available spinners, like the image at the start of the page.
 
 ## Learning the module
-To learn more about this third party library, check out the [imspinner GitHub repository](https://github.com/dalerank/imspinner).
+To learn more about this third-party library, check out the [imspinner GitHub repository](https://github.com/dalerank/imspinner).
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_SPINNERS_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `spinners` member of the `ModuleSettings` struct. More info can be found 
+Runtime checking can be done using the `spinners` member of the `ModuleSettings` struct. More info can be found
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API

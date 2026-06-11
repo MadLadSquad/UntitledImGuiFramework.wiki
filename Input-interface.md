@@ -58,7 +58,7 @@ The following functions can be used to track keyboard + some mouse key events:
 
 The `getKey` function takes a key code for which to return an event type. Key codes are represented as `Keys_` enum members and feature the keys on a standard full-width QWERTY keyboard. Custom keyboard layouts do not change the location of the keys. `A` will always be QWERTY A.
 
-The function returns a `CKeyState`, which you can check to find what the event type for the current key is. 
+The function returns a `CKeyState`, which you can check to find what the event type for the current key is.
 There are currently 3 states:
 
 1. `KeyStateReleased`
@@ -66,10 +66,10 @@ There are currently 3 states:
 1. `KeyStateRepeat`
 
 > [!TIP]
-> Because on macOS there are both the `Control` and `Command` keys we have the `Keys_LeftControlCmd` and `Keys_LeftControl`/`Keys_RightControlCmd` and `Keys_RightControl` keys. In most cases you should use `ControlCmd` and you should only really use `Control` for macOS-specific keybindings that actually use the `Control` key. On platforms that are not macOS these keys are set to the same value.
+> Because on macOS there are both the `Control` and `Command` keys, we have the `Keys_LeftControlCmd` and `Keys_LeftControl`/`Keys_RightControlCmd` and `Keys_RightControl` keys. In most cases, you should use `ControlCmd` and you should only really use `Control` for macOS-specific keybindings that actually use the `Control` key. On platforms that are not macOS, these keys are set to the same value.
 
 > [!TIP]
-> Related to macOS' keyboard, the `Keys_LeftSuper` and `Keys_RightSuper` keys have the same value as `Keys_LeftControlCmd`/`Keys_RightControlCmd` on macOS.
+> Related to macOS's keyboard, the `Keys_LeftSuper` and `Keys_RightSuper` keys have the same value as `Keys_LeftControlCmd`/`Keys_RightControlCmd` on macOS.
 
 ---
 
@@ -82,18 +82,18 @@ struct InputAction
     CKeyState state{};
 };
 ```
-You can use the `state` member variable to check against the same key events mentioned above. To get all input actions 
+You can use the `state` member variable to check against the same key events mentioned above. To get all input actions,
 simply call `Input::getActions()`.
 
-`InputAction`s were created so that you can provide a config file to the user to can create custom keybindings. 
-To create keybindings, simply open your project's keybindings file under `Config/Core/Keybindings.yaml`. 
+`InputAction`s were created so that you can provide a config file to the user so they can create custom keybindings.
+To create keybindings, simply open your project's keybindings file under `Config/Core/Keybindings.yaml`.
 It should look like this:
 ```yaml
 bindings:
   - key: empty-binding
     val: [ 1 ]
 ```
-all you need to do is create a new list entry, give it a name and a value like this:
+All you need to do is create a new list entry, give it a name and a value like this:
 ```yaml
 - key: another-binding
   val: [ 65, 66 ]
@@ -103,9 +103,9 @@ This binding will be for the key combination of `A` and `B`. Key codes can be fo
 
 ---
 
-We don't recommend using this method, however, and we recommend that you implement a custom solution to manage keys 
-graphically. Thankfully, the `Utility` class provides 4 functions for converting a key to text. All you need to do is 
-iterate all input actions, then use the `Utility::keyToText` functions to convert your key event to a string. 
+We don't recommend using this method, however, and we recommend that you implement a custom solution to manage keys
+graphically. Thankfully, the `Utility` class provides 4 functions for converting a key to text. All you need to do is
+iterate all input actions, then use the `Utility::keyToText` functions to convert your key event to a string.
 There are 4 variants of this function, as can be seen below:
 
 1. `static void keyToText(FString& text, const uint16_t& key, bool bLong) noexcept;`
@@ -113,19 +113,19 @@ There are 4 variants of this function, as can be seen below:
 1. `static void keyToText(FString& text, const InputAction& action, bool bLong) noexcept`
 1. `static FString keyToText(const InputAction& action, bool bLong) noexcept`
 
-The difference between the 2 is that the first one uses a reference to a string buffer, while the second just 
-returns a new string. 
+The difference between the 2 is that the first one uses a reference to a string buffer, while the second just
+returns a new string.
 
-The `bLong` boolean controls whether to return long or short names. Generally you would like to use short names 
-for places where you need to save space, like menus, menu bar dropdowns, etc. 
+The `bLong` boolean controls whether to return long or short names. Generally, you would like to use short names
+for places where you need to save space, like menus, menu bar dropdowns, etc.
 
 ## Saving keybindings
-A small peculiarity to our architecture is that technically Windows own the input, so input settings are controlled 
-by the Window interface. This means that to save the keybindings, you need to call `Window::saveSettings` with an 
-argument of `true` or `false` if you don't want to save them.
+A small peculiarity of our architecture is that technically Windows own the input, so input settings are controlled
+by the Window interface. This means that to save the keybindings, you need to call `Window::saveSettings` with an
+argument of `true`, or `false` if you don't want to save them.
 
 ## Event safety
-The entire module is flagged as event safe at `Any time`, except for the following functions, which are rated as 
+The entire module is flagged as event safe at `Any time`, except for the following functions, which are rated as
 `begin`, `style` and `post-begin`:
 
 1. `setCursorVisibility`
@@ -155,6 +155,6 @@ typedef enum UImGui_CursorVisibilityState
     UIMGUI_CURSOR_VISIBILITY_STATE_HIDDEN = 0x00034002,
 } UImGui_CursorVisibilityState;
 ```
-The functions, part of the C API, are the same, except that they are prefixed with `UImGui_Input_` and that the 
-`getActions()` function is not available. They follow the basic C API development conventions, as defined 
+The functions part of the C API are the same, except that they are prefixed with `UImGui_Input_` and that the
+`getActions()` function is not available. They follow the basic C API development conventions, as defined
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).

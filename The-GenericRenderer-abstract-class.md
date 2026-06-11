@@ -30,7 +30,7 @@ public:
 ```
 
 ## Construction
-In the constructor, it's important to set your renderer API type hint that is stored in the `type` variable which is of the enum type of `RendererAPITypeHint`, which looks like this:
+In the constructor, it's important to set your renderer API type hint, which is stored in the `type` variable, which is of the enum type `RendererAPITypeHint`. This looks like this:
 ```cpp
 enum RendererAPITypeHint
 {
@@ -47,7 +47,7 @@ enum RendererAPITypeHint
 > These hints are not necessary for your renderer to work by default. If using a custom window backend, they could be used by it for some of its initialisation steps. We recommend that you still set them in case we also start using them.
 
 ## The `parseCustomConfig()` and `saveCustomConfig` functions
-The `parseCustomConfig()` and `saveCustomConfig` functions are called when `Config/Core/Renderer.yaml` is loaded and saved respectively.
+The `parseCustomConfig()` and `saveCustomConfig` functions are called when `Config/Core/Renderer.yaml` is loaded and saved, respectively.
 
 You are given access to the `custom-renderer` key in `Renderer.yaml` through a `NodeRef` from the [rapidyaml](https://github.com/biojppm/rapidyaml) library, which we use to parse YAML files.
 
@@ -63,7 +63,7 @@ You can also set up any additional raw hints here.
 > This is also a good place to set your texture renderer type using a line like `UImGui::Renderer::data().textureRendererType = UIMGUI_RENDERER_TYPE_CUSTOM;`
 
 ## The `setupPostWindowCreation` function
-This function is called after the window is created and is mainly used for OpenGL renderers, because in OpenGL the context needs to be created and set up as part of the window creation process. For example, an OpenGL renderer might have code similar to this there:
+This function is called after the window is created and is mainly used for OpenGL renderers, because in OpenGL the context needs to be created and set up as part of the window creation process. For example, an OpenGL renderer might have code similar to this:
 ```cpp
 void UImGui::OpenGLRenderer::setupPostWindowCreation() noexcept
 {
@@ -93,7 +93,7 @@ void UImGui::OpenGLRenderer::setupPostWindowCreation() noexcept
 ```
 
 ## The `init()` function
-The `init()` function is after a renderer is set up and initialised with a window. Here a renderer also has access to a `UImGui::RendererInternalMetadata&` structure which allows the developer to set the platform strings from the API. The structure looks like this:
+The `init()` function is called after a renderer is set up and initialised with a window. Here, a renderer also has access to a `UImGui::RendererInternalMetadata&` structure which allows the developer to set the platform strings from the API. The structure looks like this:
 ```cpp
 struct RendererInternalMetadata
 {
@@ -116,12 +116,12 @@ void UImGui_RendererInternalMetadata_setGPUName(UImGui_String str);
 ## The `renderStart()` function
 This function is called at the beginning of each render loop iteration. It receives a `float deltaTime` argument.
 
-In our example code, this function is mainly used in the OpenGL renderer to set the clear colour and in the WebGPU renderer to do surface resize checks
+In our example code, this function is mainly used in the OpenGL renderer to set the clear colour, and in the WebGPU renderer to do surface resize checks.
 
 ## The `renderEnd()` function
 This function is called at the end of each render loop iteration. It receives a `float deltaTime` argument.
 
-It's recommended that you do your framebuffer swapping here
+It's recommended that you do your framebuffer swapping here.
 
 ## The `destroy()` function
 This function is called when the renderer instance is destroyed after the framework has exited past the render loop.
@@ -232,7 +232,7 @@ void UImGui::VulkanRenderer::ImGuiInit() noexcept
 ```
 
 ## The `ImGuiRenderData()` function
-In this function you must call your platform backend-specific `RenderData` function. For example:
+In this function, you must call your platform backend-specific `RenderData` function. For example:
 ```cpp
 void UImGui::OpenGLRenderer::ImGuiRenderData() noexcept
 {
@@ -241,7 +241,7 @@ void UImGui::OpenGLRenderer::ImGuiRenderData() noexcept
 ```
 
 ## The `waitOnGPU()` function
-This function is only used for low level APIs like Vulkan, where one needs to do waiting on the GPU manually. This function is used when clearing textures or when destroying the renderer. Most graphics APIs will not need to write anything here.
+This function is only used for low-level APIs like Vulkan, where one needs to wait on the GPU manually. This function is used when clearing textures or when destroying the renderer. Most graphics APIs will not need to write anything here.
 
 # Registering your renderer
 Now that you have your renderer done, you need to register it with the framework so that you can use it.
@@ -291,10 +291,10 @@ struct UImGui_CGenericRenderer_InitInfo
 void UImGui_CGenericRenderer_init(UImGui_CGenericRenderer_InitInfo* initInfo);
 void UImGui_CGenericRenderer_free(const UImGui_CGenericRenderer_InitInfo* instance);
 ```
-To create an instance of your custom renderer create an instance of `UImGui_CGenericRenderer_InitInfo` and fill it out. 
+To create an instance of your custom renderer, create an instance of `UImGui_CGenericRenderer_InitInfo` and fill it out.
 
 The events are the same, except that they take a pointer to your instance of `UImGui_CGenericRenderer_InitInfo` as their first argument. This allows you to reference any of your own additional context data inside the callback functions.
 
-The `context` and `contextSize` variables are optional so they can be left null. 
+The `context` and `contextSize` variables are optional, so they can be left null.
 
 The `instance` variable is internal and represents the internal `GenericRenderer` instance. This is only used when setting the `customRenderer` field of the `CInitInfo` struct.

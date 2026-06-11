@@ -47,5 +47,5 @@ It looks like this:
 ```
 
 ## Directory prefix
-All macros above, except for `UIMGUI_INIT_INFO_DEFAULT_DIRS`, define prefixes used for file access. If the given 
+All macros above, except for `UIMGUI_INIT_INFO_DEFAULT_DIRS`, define prefixes used for file access. If the given
 macro is not defined, then the default prefixes are used. The given macro should only be defined in production.

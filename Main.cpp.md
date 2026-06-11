@@ -33,8 +33,8 @@ int main(int argc, char** argv)
 ```
 `{{ name }}` is replaced with the project name from `uvproj.yaml` when UVKBuildTool runs.
 
-First it calls the startup macro, then instantiates the application's `Instance` (heap-allocated on Emscripten so it
+First, it calls the startup macro, then instantiates the application's `Instance` (heap-allocated on Emscripten so it
 outlives the JS event loop, stack-allocated otherwise). Next, `FrameworkMain::setupGlobal` wires the framework's
-`Global`, allocator function table and logger context together so plugins can later share them. After that
-`FrameworkMain::parseArguments` populates the instance's CLI argument fields. Finally the `RendererInternal` is
+`Global`, allocator function table and logger context together so plugins can later share them. After that,
+`FrameworkMain::parseArguments` populates the instance's CLI argument fields. Finally, the `RendererInternal` is
 created and the main loop runs inside `renderer.start()` until exit.

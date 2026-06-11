@@ -1,4 +1,4 @@
-The [UntitledImGuiTheme](https://github.com/MadLadSquad/UntitledImGuiTheme) library, provides functions to load and 
+The [UntitledImGuiTheme](https://github.com/MadLadSquad/UntitledImGuiTheme) library provides functions to load and
 save dear imgui themes to a YAML format, as well as a widget to edit the current theme.
 
 ## Enabling the module

@@ -17,12 +17,12 @@ The `End` function also has default arguments for the destructive colour and its
 ```cpp
 FVector4 destructiveColour = { 1.0, 0.482, 0.388f, 1.0f }, FVector4 destructiveColourActive = { 0.753f, 0.110f, 0.157f, 1.0f }
 ```
-They are used for the close button, since it needs to show a red/alarming background colour when hovered on or pressed.
+They are used for the close button, since it needs to show a red/alarming background colour when hovered over or pressed.
 
 This setup automatically creates a dear imgui main menu bar for convenience. For more control over how you're drawing the bar, refer to the manual setup section.
 
 ### Manual setup
-In the manual setup you need to create your dear imgui main menu bar yourself, set its style and render the client-side bar inside it. Here is an example:
+In the manual setup, you need to create your dear imgui main menu bar yourself, set its style and render the client-side bar inside it. Here is an example:
 ```cpp
 UImGui::ClientSideBar::BeginManualStyle();
 if (ImGui::BeginMainMenuBar())
@@ -39,7 +39,7 @@ The `EndManualRender` function takes the same default arguments for the destruct
 ## Flags
 There is also the `SetFlags` function, which allows you to modify the behaviour and features of the client-side bar.
 
-By default we enable all the features, so there is only need to call this function to disable them.
+By default, we enable all the features, so there is only need to call this function to disable them.
 
 Flags are represented as a bitmask enum of type `UImGui::ClientSideBarFlags`. This enum looks like this:
 ```cpp
@@ -56,7 +56,7 @@ typedef enum UImGui_ClientSideBarFlags
                                                     | UIMGUI_CLIENT_SIDE_BAR_FLAG_MOVEABLE
 } UImGui_ClientSideBarFlags;
 ```
-To disable a flag write something like: 
+To disable a flag, write something like:
 ```cpp
 UImGui::ClientSideBar::SetFlags(UIMGUI_CLIENT_SIDE_BAR_FLAG_ALL & ~UIMGUI_CLIENT_SIDE_BAR_FLAG_MINIMISE_BUTTON);
 ```

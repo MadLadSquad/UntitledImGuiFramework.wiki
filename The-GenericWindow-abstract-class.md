@@ -220,10 +220,10 @@ namespace UImGui
 ```
 
 ## The window's data
-The `GenericWindow` class stores some publicly-accessible variables that are needed to store the minimal amount of state that is required for the framework's systems to work as expected. The data is as follows:
+The `GenericWindow` class stores some publicly accessible variables that are needed to store the minimal amount of state required for the framework's systems to work as expected. The data is as follows:
 
 #### Configuration
-The only variable for configuring the window's settings is the `windowData` variable which is of type `UImGui::WindowData`. This structure holds all window settings from the `Config/Core/Window.yaml` file and looks like this:
+The only variable for configuring the window's settings is the `windowData` variable, which is of type `UImGui::WindowData`. This structure holds all window settings from the `Config/Core/Window.yaml` file and looks like this:
 ```cpp
 struct UIMGUI_PUBLIC_API WindowData
 {
@@ -272,7 +272,7 @@ The fields are as follows:
 1. `inputActionList` - A `TVector<InputAction>` that stores all current input actions
 
 #### Monitor
-The `monitor` variable is of type `GenericMonitor*` when the window instance is constructed, this pointer should be set to point to an instance of your custom monitor backend for the window system you're implementing. 
+The `monitor` variable is of type `GenericMonitor*`. When the window instance is constructed, this pointer should be set to point to an instance of your custom monitor backend for the window system you're implementing.
 
 More information on this topic can be found in the following wiki entry.
 
@@ -280,11 +280,11 @@ More information on this topic can be found in the following wiki entry.
 
 1. `windowCurrentPos` and `windowLastPos` - The current and last positions of the window on screen as `FVector2`. The size should be in screen coordinates
 1. `windowSizeS` - The size of the window as an `FVector2`
-1. `windowSizeInScreenCoords` - The size of the window but in screen coordinates as an `FVector2`.
+1. `windowSizeInScreenCoords` - The size of the window, but in screen coordinates, as an `FVector2`.
 
 #### Platform
 
-1. `bShowOnPager` - whether to show the window in the pager(virtual desktop overview)
+1. `bShowOnPager` - whether to show the window in the pager (virtual desktop overview)
 1. `bShowOnTaskbar` - whether to show the window on the taskbar
 
 #### Callbacks
@@ -306,15 +306,15 @@ The following arrays of `TFunction` hold callbacks for different window events:
 During the construction of your class, make sure to do the following:
 
 1. Initialise any of your data.
-1. If storing keys as an array of ascii characters, zero the array to `KeyStateReleased`
+1. If storing keys as an array of ASCII characters, zero the array to `KeyStateReleased`
 1. Set the `monitor` pointer to point to your own custom `GenericMonitor` instance.
 
-The `createWindow()` and `destroyWindow()` pure virtual methods are used to create and to destroy the window.
+The `createWindow()` and `destroyWindow()` pure virtual methods are used to create and destroy the window.
 
 Inside `createWindow()`, applications are required to do the following in order:
 
 1. Call `openConfig()` to load the default window configuration
-1. Initialise with their windowing library if necessary(not creating the window yet)
+1. Initialise with their windowing library if necessary (not creating the window yet)
 1. Call `RendererUtils::getRenderer()->setupWindowIntegration()`
 1. Create the window with the required settings from `windowData`, set its icon, size limits, etc.
 1. Get the framebuffer size and initialise `windowSizeS` with the correct size
@@ -328,7 +328,7 @@ The following functions are mainly used by the `RendererUtils` and `WindowUtils`
 
 Initialising dear imgui:
 
-1. `ImGuiInstallCallbacks()` - Installs additional dear imgui window callbacks. This function is not needed or used by some graphics APIs, since it's mainly used for applications that run under Emscripten.
+1. `ImGuiInstallCallbacks()` - Installs additional dear imgui window callbacks. This function is not needed or used by some graphics APIs, since it's mainly used by applications that run under Emscripten.
 1. `ImGuiInitFor_Vulkan()` - Initialises dear imgui to render with Vulkan. This is not available when targeting Emscripten. Make sure to guard both the declaration and the implementation inside a `#ifndef __EMSCRIPTEN__` preprocessor guard to prevent compiler errors.
 1. `ImGuiInitFor_OpenGL()` - Initialises dear imgui to render with OpenGL.
 1. `ImGuiInitFor_Other()` - Initialises dear imgui to render with any other graphics API
@@ -343,7 +343,7 @@ Other dear imgui functions:
 
 Window event hooks:
 
-1. `bool shouldRender()` - This function is called every frame to check if the application is still rendering. Else, the application quits gracefully, as if the user clicked on its close button.
+1. `bool shouldRender()` - This function is called every frame to check if the application is still rendering. Otherwise, the application quits gracefully, as if the user clicked on its close button.
 1. `pollEvents(double& now, double& deltaTime, double& lastTime)` - Polls and executes window events in the render loop. It then calculates and emplaces the delta time between the last frames. It also needs to calculate and emplace the current time and last time as part of its calculations.
 1. `waitEventsTimeout(double timeout)` - waits for events with a timeout
 1. `waitEvents()` - waits for an event to be emitted indefinitely
@@ -355,18 +355,18 @@ OpenGL utility functions:
 1. `OpenGL_setCurrentContext(RendererUtils::OpenGL::Context* ctx)` - Sets an existing context as the current context
 1. `OpenGL_destroyContext(RendererUtils::OpenGL::Context* ctx)` - Destroys and frees an existing OpenGL context
 1. `OpenGL_swapBuffers()` - swaps the OpenGL buffers. OpenGL renderers call this every frame
-1. `OpenGL_setSwapInterval(int interval)` - When set to `0` the window should render without frame limiting. When set to `1` the window should render with V-Sync. Higher values are not considered as standard but you may offer half or quarter V-blank sync increments
+1. `OpenGL_setSwapInterval(int interval)` - When set to `0`, the window should render without frame limiting. When set to `1`, the window should render with V-Sync. Higher values are not considered standard, but you may offer half or quarter V-blank sync increments
 1. `RendererUtils::OpenGL::GetProcAddressFun OpenGL_getProcAddressFunction()` - This function returns the proc address function that the OpenGL loader uses to load extensions dynamically. This function is of type `void(*(*)(const char*))()`
 1. `OpenGL_setHints(int majorVersion, int minorVersion, RendererClientAPI clientApi, RendererUtils::OpenGL::Profile profile, bool bForwardCompatible, uint32_t samples)` - Sets up the renderer hints for OpenGL. The windowing API needs to be able to provide all of the requests. Refer to the [RendererUtils documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface) for more information
 
-Vulkan utility functions(These functions need to be under a `#ifndef __EMSCRIPTEN__` guard):
+Vulkan utility functions (these functions need to be under a `#ifndef __EMSCRIPTEN__` guard):
 
 1. `VkResult Vulkan_createWindowSurface(VkInstance instance, const VkAllocationCallbacks* allocator, VkSurfaceKHR* surface)` - Creates a Vulkan surface for the window. Takes a Vulkan instance, an optional allocator and a pointer to a Vulkan surface. The function returns a `VkResult` which needs to be checked for errors.
 1. `Vulkan_fillInstanceAndLayerExtensions(TVector<const char*>& instanceExtensions, TVector<const char*>& instanceLayers)` - When creating the Vulkan instance, this function fills the provided arrays with the needed extensions and layers for the instance to work with the underlying windowing and surface API
 
 Manual rendering:
 
-1. `setupManualRenderingHints()` - Custom renderers use this to set up for rendering with any unmanaged APIs(basically always non-OpenGL)
+1. `setupManualRenderingHints()` - Custom renderers use this to set up for rendering with any unmanaged APIs (basically always non-OpenGL)
 
 ### Input integration
 The following functions are used as part of the `Input` interface:
@@ -377,7 +377,7 @@ The following functions are used as part of the `Input` interface:
 1. `bool getRawMouseMotion()` - Returns whether the window is currently using raw mouse motion
 
 #### Window interface
-The rest of the functions are the same as the functions in the window interface. The only exception are functions prefixed with `Platform_` which correspond to the ones under the `UImGui::Window::Platform` class.
+The rest of the functions are the same as the functions in the window interface. The only exceptions are functions prefixed with `Platform_`, which correspond to the ones under the `UImGui::Window::Platform` class.
 
 Notable functions:
 
@@ -390,7 +390,7 @@ Notable functions:
 For a fully compliant implementation, the `monitor` member variable needs to be filled with an instance of a child of the `GenericMonitor` class. More information can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-GenericMonitor-abstract-class).
 
 ## Using your window backend
-To use your backend set the `customWindow` variable in the `InitInfo` struct to point to a non-null instance of `GenericMonitor`.
+To use your backend, set the `customWindow` variable in the `InitInfo` struct to point to a non-null instance of `GenericMonitor`.
 
 ## C API
 The C API for generic windows looks like this:
@@ -588,7 +588,7 @@ The struct contains all of the functions from the `GenericWindow` class, with so
 
 1. It adds additional `context` and `contextSize` data types for custom window data.
 1. The `monitor` variable is now of type `UImGui_CGenericMonitor*`
-1. There is an internal `instance` variable of type `UImGui_CGenericWindow*` which is used for internal state management
+1. There is an internal `instance` variable of type `UImGui_CGenericWindow*`, which is used for internal state management
 1. All functions have a `UImGui_CGenericWindowInitInfo*` as their first function argument. This is so that members can still call other members without issues
 1. All functions named `push*Callback` take a `void*` instead of a function pointer. This pointer needs to be passed to C++, where it has to be cast as `TFunction<...>*`. This means that fully compliant implementations still need to implement part of their code in C++ for this type of state management.
 
@@ -598,6 +598,6 @@ by C++. Backends generally implement these by storing the pointer and downcastin
 shim.
 
 > [!CAUTION]
-> Implementing all the `push*Callback` functions is required for the compliant function of the framework with most of its interfaces. Some of these functions are also required by renderers, for example `pushWindowResizeCallback()`
+> Implementing all the `push*Callback` functions is required for the framework to function compliantly with most of its interfaces. Some of these functions are also required by renderers, for example `pushWindowResizeCallback()`.
 
 Custom windows can be added from the C API by setting the `customWindow` field as part of the `CInitInfo` struct to a non-null value.

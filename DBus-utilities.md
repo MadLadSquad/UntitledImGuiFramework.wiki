@@ -1,7 +1,7 @@
-In this page, we will detail the cross-platform `dbus-utils` module provided by our own 
+On this page, we will detail the cross-platform `dbus-utils` module provided by our own
 [UntitledDBusUtils](https://github.com/MadLadSquad/UntitledDBusUtils) library.
 
-Runtime checking can be done using the `dbus` member of the `ModuleSettings` struct. More info can be found 
+Runtime checking can be done using the `dbus` member of the `ModuleSettings` struct. More info can be found
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## Enabling in the build system
@@ -29,8 +29,8 @@ The library has already been documented on its own GitHub repo's [wiki](https://
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_DBUS_SUBMODULE_ENABLED` macro.
 
-Runtime checking can be done using the `dbus` member of the `ModuleSettings` struct. More info can be found 
+Runtime checking can be done using the `dbus` member of the `ModuleSettings` struct. More info can be found
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API
-This module does not have a C API, since it adds additional C++ syntax sugar on top of a C library. C users should use the raw `libdbus-1` C library.
+This module does not have a C API, since it adds additional C++ syntactic sugar on top of a C library. C users should use the raw `libdbus-1` C library.

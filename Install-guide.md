@@ -9,10 +9,10 @@ Before we begin, here's a list of the current officially supported platforms:
 1. WASM - Limited in capabilities
 
 ### Wayland issues
-Currently we have not implemented most platform-dependent windowing functions for Wayland, due to our current reliance on GLFW. Parts of the window interface may also be broken on Wayland.
+Currently, we have not implemented most platform-dependent windowing functions for Wayland, due to our current reliance on GLFW. Parts of the window interface may also be broken on Wayland.
 
 ### About WASM's limitations
-As you know Web Assembly, a.k.a. WASM, runs inside a web browser, which means it's sandboxed. Moreover, a WASM file relies on JavaScript code for any functionality it doesn't implement itself. This means that the following features of the framework will not work, or will work differently when targeting WASM:
+As you know, WebAssembly, a.k.a. WASM, runs inside a web browser, which means it's sandboxed. Moreover, a WASM file relies on JavaScript code for any functionality it doesn't implement itself. This means that the following features of the framework will not work, or will work differently, when targeting WASM:
 
 1. The whole OS module and its submodules are disabled
 1. Vulkan renderer is automatically replaced by the WebGPU renderer
@@ -29,8 +29,8 @@ As you know Web Assembly, a.k.a. WASM, runs inside a web browser, which means it
 - MSVC
 - A GPU that supports Vulkan 1.3
 - CMake
-- Git (including the git bash)
-- GitLFS
+- Git (including Git Bash)
+- Git LFS
 - Vulkan SDK
 
 After all of this is installed, give yourself symlink permissions. To do that, open `run` and run `secpol.msc`:
@@ -51,26 +51,26 @@ Click on `Add User or Group`. Inside the text box, type in your name and then cl
 > Setting the security policy and logging in and out is required for the framework to install. Do not take this step lightly.
 
 ### macOS
-On macOS you need to install homebrew and preferably, Xcode, or an IDE like CLion.
+On macOS, you need to install Homebrew and preferably Xcode, or an IDE like CLion.
 
-The following libraries should be installed using homebrew:
+The following libraries should be installed using Homebrew:
 ```
 user $ brew install glfw
 ```
 After that, install the [Vulkan SDK](https://vulkan.lunarg.com/sdk/home).
 
 > [!CAUTION]
-> The homebrew packages for vulkan are incomplete and cannot be used for actual local development. Please install the Vulkan SDK manually! That being said, they are useful for CI builds, where you can use them without any problems.
+> The Homebrew packages for Vulkan are incomplete and cannot be used for actual local development. Please install the Vulkan SDK manually! That being said, they are useful for CI builds, where you can use them without any problems.
 
 ### Linux
 
 - make
-- gcc compiler/libc that supports C++ 17
+- gcc compiler/libc that supports C++17
 - CMake
 - Vulkan-Loader and GPU drivers
 - A GPU that supports Vulkan 1.2
 
-Additional developer packages may be required, especially when compiling with system-wide libraries. Packages are listed below. 
+Additional developer packages may be required, especially when compiling with system-wide libraries. Packages are listed below.
 
 #### Debian/Ubuntu:
 ```sh
@@ -104,8 +104,8 @@ Steps:
 1. Clone the framework using `git`: `git clone https://github.com/MadLadSquad/UntitledImGuiFramework.git --recursive`
 1. Enter the new folder
 1. Run the `install.sh` script. This will install the necessary files for the framework, but will not compile it. If the script failed, check out how to clean up your environment in the troubleshooting section below. Run instructions below:
-    - On Windows, git bundles Git Bash which emulates the bash shell found on Linux, so you can run it with `./install.sh` or run `bash install.sh` into CMD
-    - On Linux, just run it with the terminal by using `./install.sh`
+    - On Windows, git bundles Git Bash, which emulates the bash shell found on Linux, so you can run it with `./install.sh` or run `bash install.sh` in CMD
+    - On Linux, just run it in the terminal by using `./install.sh`
 5. Answer the prompts
 6. Wait
 7. If there is an error, read through the error log and go to [Troubleshooting](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/%5BEU%5D-Install-guide#troubleshooting).
@@ -127,9 +127,9 @@ running instructions below and do the following:
 
 ## Troubleshooting
 ### Cleaning up your environment when the installation fails
-Builds sometimes fail and while it's important to report build problems to us here, it's also important to know how 
-to rebuild once the problem is resolved. The issue is, without proper clean-up, you can't rerun the `./install.sh` 
-script. 
+Builds sometimes fail, and while it's important to report build problems to us here, it's also important to know how
+to rebuild once the problem is resolved. The issue is, without proper clean-up, you can't rerun the `./install.sh`
+script.
 
 Generally, this is done automatically when the `install.sh` script runs. In case of an issue, below are some things you can do:
 
@@ -139,14 +139,14 @@ Generally, this is done automatically when the `install.sh` script runs. In case
 1. Rerun `install.sh`
 
 ### Visual Studio: Command Line error /02 and /RTC1 options are incompatible
-This is a very common generation error. To fix it, right-click on the `UntitledImGuiFramework` project in the 
-`Solution Explorer` then click the `Properties` button. 
+This is a very common generation error. To fix it, right-click on the `UntitledImGuiFramework` project in the
+`Solution Explorer` then click the `Properties` button.
 
-Next, navigate to the `C/C++` section, expand the list and click on `Code Generation`. Inside the list view, 
+Next, navigate to the `C/C++` section, expand the list and click on `Code Generation`. Inside the list view,
 you should see a setting called `Basic Runtime Checks`, which you need to set to `Default`.
 
 ![image](https://user-images.githubusercontent.com/40400590/169692438-93c1015e-53f8-4a3e-8e87-4a9fc568df56.png)
 
 ### Other errors
-Don't see your error here? Please create an issue to [the GitHub issue tracker](https://github.com/MadLadSquad/UntitledImGuiFramework/issues) and send us your build log with your system information. This way, we can resolve your problem, and document it here if needed. 
-Thanks for using the UntitledImGuiFramework :grinning: 
+Don't see your error here? Please create an issue on [the GitHub issue tracker](https://github.com/MadLadSquad/UntitledImGuiFramework/issues) and send us your build log with your system information. This way, we can resolve your problem and document it here if needed.
+Thanks for using the UntitledImGuiFramework :grinning:

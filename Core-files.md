@@ -1,4 +1,4 @@
-In this page, we will list and explain what each of these core files does.
+On this page, we will list and explain what each of these core files does.
 
 ## Core/Components
 The `Components` directory has the following files:
@@ -21,7 +21,7 @@ The `Interfaces` directory contains the following files:
 ## Core/Platform
 The `Platform` directory contains the following files:
 
-1. `WASM` - Platform-specific function when targeting WASM
+1. `WASM` - Platform-specific functions when targeting WASM
 
 ## Core/
 The `Core` directory contains the following files:
@@ -36,25 +36,25 @@ The `Core` directory contains the following files:
 1. `FrameworkMain` - A bridge between the framework and the entry point application. The header declares the bridge functions while the `.cpp` file holds their implementation. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#coreframeworkmain)
 
 ## Modules/
-The `Modules` folder contains the modules + `Modules.hpp` which includes all modules. 
+The `Modules` folder contains the modules + `Modules.hpp`, which includes all modules.
 [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system)
 
 ### Modules/Manager
-The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes. 
-[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system), 
+The `Manager` folder contains the `Modules` interface and the `ModulesManager` internal classes.
+[Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system),
 [Internal Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#modulesmanagermodulesmanager)
 
 ## Renderer
-The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct. 
+The `Renderer` folder contains the rendering code. The `Renderer` files define the internal renderer and the `RendererData` struct.
 [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Important-internal-classes#rendererrenderer)
 
-The `Texture` files defined the user-facing `Texture` class.
+The `Texture` files define the user-facing `Texture` class.
 
 ### Renderer/RendererUtils
-The `RendererUtils` interface for building custom renderers. [Documenation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface).
+The `RendererUtils` interface for building custom renderers. [Documentation](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/The-RendererUtils-interface).
 
 ### Renderer/GenericRenderer, Renderer/OpenGL, Renderer/Vulkan & Renderer/WebGPU
-The `Renderer/GenericRenderer` folder contains a generic renderer interface, as well as a texturing interface, that are then inherited by the OpenGL, Vulkan and WebGPU renderers respectively.
+The `Renderer/GenericRenderer` folder contains a generic renderer interface, as well as a texturing interface, which are then inherited by the OpenGL, Vulkan and WebGPU renderers respectively.
 
 Each folder has the following classes:
 
@@ -75,13 +75,13 @@ This class defines some glue code that integrates dear imgui with our own custom
 1. `imgui_stdlib` functions for our own custom `FString` type
 
 ### ClientSideBar
-An implementation of a native dear imgui client-side bar window decorations.
+An implementation of native dear imgui client-side bar window decorations.
 
 ## Window
-The `Window` folder contains the code for `GenericWindow`, `GenericMonitor` and the default `GLFW` window implementation as well as a small utility adapter `Window` class. The `GenericWindow/macOS/` subdirectory also contains Objective-C++ helpers used by `GenericWindow` implementations on macOS.
+The `Window` folder contains the code for `GenericWindow`, `GenericMonitor` and the default `GLFW` window implementation, as well as a small utility adapter `Window` class. The `GenericWindow/macOS/` subdirectory also contains Objective-C++ helpers used by `GenericWindow` implementations on macOS.
 
 ## Framework.hpp
 Includes header files that are going to be used by all files generated under the `Source` directory.
 
 ## C/UImGuiCAPI.h
-Includes all header files part of the C API. Included by `Framework.hpp`.
+Includes all header files that are part of the C API. Included by `Framework.hpp`.

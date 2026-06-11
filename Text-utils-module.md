@@ -23,16 +23,16 @@ Next, in your source file, include the `Modules.hpp` header in your components l
 ```
 
 ## Event safety
-The entire module is flagged as event safe at `All ready`
+The entire module is flagged as event safe at `All ready`.
 
 ## Learning the module
-To learn more about using the text utils module, check out the 
+To learn more about using the text utils module, check out the
 [UntitledImGuiTextUtils GitHub wiki](https://github.com/MadLadSquad/UntitledImGuiTextUtils/wiki/Home).
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_TEXT_UTILS_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `text_utils` member of the `ModuleSettings` struct. More info can be found 
+Runtime checking can be done using the `text_utils` member of the `ModuleSettings` struct. More info can be found
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API

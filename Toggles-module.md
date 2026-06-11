@@ -1,4 +1,4 @@
-The [imgui_toggle](https://github.com/cmdwtf/imgui_toggle) library, adds toggle widgets to dear imgui, like these:
+The [imgui_toggle](https://github.com/cmdwtf/imgui_toggle) library adds toggle widgets to dear imgui, like these:
 
 <img style="width: initial; height: initial;" src="https://github.com/cmdwtf/imgui_toggle/blob/main/.meta/imgui_toggle_example.gif"/>
 
@@ -37,7 +37,7 @@ const ImVec4 green_hover(0.0f, 1.0f, 0.57f, 1.0f);
 const ImVec4 gray_dim(0.45f, 0.45f, 0.45f, 1.0f);
 const ImVec4 gray(0.65f, 0.65f, 0.65f, 1.0f);
 
-// use some lovely gray backgrounds for "off" toggles
+// use some lovely grey backgrounds for "off" toggles
 // the default will use your theme's frame background colours.
 ImGui::PushStyleColor(ImGuiCol_FrameBg, gray_dim);
 ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, gray);
@@ -77,18 +77,18 @@ ImGui::Toggle("##Toggle With Hidden Label", &values[value_index++]);
 // pop the FrameBg/FrameBgHover colour styles
 ImGui::PopStyleColor(2);
 ```
-after compiling and running, the result should look like this:
+After compiling and running, the result should look like this:
 
 <img style="width: initial; height: initial;" src="https://user-images.githubusercontent.com/40400590/229295458-a2c37c05-fd9c-4555-ba07-8decd9fb9cad.png"/>
 
 ## Learning the module
-To learn more about this third party library, check out the 
-[imgui_toggle GitHub repository](https://github.com/cmdwtf/imgui_toggle)
+To learn more about this third-party library, check out the
+[imgui_toggle GitHub repository](https://github.com/cmdwtf/imgui_toggle).
 
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_TOGGLES_MODULE_ENABLED` macro.
 
-Runtime checking can be done using the `toggles` member of the `ModuleSettings` struct. More info can be found 
+Runtime checking can be done using the `toggles` member of the `ModuleSettings` struct. More info can be found
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API

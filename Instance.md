@@ -1,4 +1,4 @@
-The Instance is the class that handles most of the operation of your application, as it is responsible for setting up 
+The Instance is the class that handles most of the operation of your application, as it is responsible for setting up
 core settings and UI events.
 
 The instance persists through the whole runtime of the application and is used to instantiate UI components and global data.
@@ -87,11 +87,11 @@ Finally, the `ComponentType` enum looks like this:
 UIMGUI_COMPONENT_TYPE_INLINE,
 UIMGUI_COMPONENT_TYPE_TITLEBAR,
 UIMGUI_COMPONENT_TYPE_WINDOW
-``` 
-The `InitInfo` struct and `ComponentType` enum are closely tied with the `Instance`. Comments for all of those classes 
+```
+The `InitInfo` struct and `ComponentType` enum are closely tied to the `Instance`. Comments for all of those classes
 are provided in the code.
 
-For more information on the InitInfo, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info), for more information on component types, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components).
+For more information on the InitInfo, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Init-Info); for more information on component types, go [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Creating-and-using-the-UI-components).
 
 ## Event safety
 The entire module is flagged as event safe at `Any time`, except for the following members of the `Instance`:

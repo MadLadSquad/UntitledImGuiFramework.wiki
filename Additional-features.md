@@ -1,7 +1,7 @@
 This page showcases a bunch of small features that are really useful.
 
 # ImGui and rendering
-While dear imgui provides a lot of features, we decided to add some additional features on top of it to improve the 
+While dear imgui provides a lot of features, we decided to add some additional features on top of it to improve the
 development experience.
 
 ## Overrides for functions with `bool* p_open`
@@ -14,15 +14,15 @@ enum UImGui_ComponentState
     UIMGUI_COMPONENT_STATE_OFF,
 };
 ```
-When set to `RUNNING`(the default mode) it's shown to the screen. If set to `PAUSED` it's not shown but is expected 
-to be rendered at some point. If set to `OFF` it's not supposed to be active.
+When set to `RUNNING` (the default mode), it's shown on the screen. If set to `PAUSED`, it's not shown but is expected
+to be rendered at some point. If set to `OFF`, it's not supposed to be active.
 
 ---
 
-Since UI components have this state enum, we can use it to enable/disable rendering of components. Because it's an enum, 
-however, we cannot pass it directly as `p_open` since dear imgui requires `p_open` to be a `bool*`.
+Since UI components have this state enum, we can use it to enable/disable rendering of components. Because it's an enum,
+however, we cannot pass it directly as `p_open`, since dear imgui requires `p_open` to be a `bool*`.
 
-To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly 
+To fix this, we have added additional overrides that take a `void*` to enable you to use the state enum directly
 without casting the pointer. The functions can be seen [on our dear imgui fork here](https://github.com/MadLadSquad/imgui/blob/docking/core/custom_funcs.hpp).
 
 ## Overrides for `ImGui::Image`, `ImGui::ImageWithBg`, and `ImGui::ImageButton`

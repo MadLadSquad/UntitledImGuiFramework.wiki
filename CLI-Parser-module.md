@@ -1,4 +1,4 @@
-The CLI parser module, provides a CLI parser using the [UntitledCLIParser](https://github.com/MadLadSquad/UntitledCLIParser) library.
+The CLI parser module provides a CLI parser using the [UntitledCLIParser](https://github.com/MadLadSquad/UntitledCLIParser) library.
 
 ## Enabling the module
 To enable the module, update your `uvproj.yaml` so that the `cli_parser` key under `enabled-modules` is set to true like this:
@@ -27,8 +27,8 @@ The entire module is flagged as event safe at `Any time`. It is recommended that
 `Startup` event.
 
 ## Using the module
-For documentation, head to the [project's GitHub repository](https://github.com/MadLadSquad/UntitledCLIParser). 
-Remember that CLI arguments are stored as `argv` and `argc` in the `Instance`(this is easier to use than the 
+For documentation, head to the [project's GitHub repository](https://github.com/MadLadSquad/UntitledCLIParser).
+Remember that CLI arguments are stored as `argv` and `argc` in the `Instance` (this is easier to use than the
 `std::vector<FString> arguments` member that is also provided).
 
 ## Checking for the module

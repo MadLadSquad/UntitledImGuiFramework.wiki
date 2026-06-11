@@ -3,10 +3,10 @@ Here, we will document important internal classes.
 ## Core/Defines.hpp
 The `Defines.hpp` header contains the following definitions:
 
-1. Defines the `std_filesystem` macro, to make working with older compilers that support `std::filesystem` as part of `std::experimental::filesystem` possible
+1. Defines the `std_filesystem` macro to make working with older compilers that support `std::filesystem` as part of `std::experimental::filesystem` possible
 1. Defines the `UIMGUI_START` macro that is called as the first thing in the entry point.
-1. Defines the `CAST` macro that does a `static_cast` to go around some linter warnings.
-1. Defines the `FCAST` macro that does a C-style cast to go around some linter and compiler warning. The `F` stands for "force".
+1. Defines the `CAST` macro that does a `static_cast` to work around some linter warnings.
+1. Defines the `FCAST` macro that does a C-style cast to work around some linter and compiler warnings. The `F` stands for "force".
 1. Creates C++ type definitions for `ComponentType` and `ComponentState`.
 
 The C alternative, `CDefines.h`, defines the following:
@@ -16,8 +16,8 @@ The C alternative, `CDefines.h`, defines the following:
 1. The `CARRAY_SIZE` macro that returns the size of a static C-style array
 1. The C implementation of `UImGui_ComponentType` and `UImGui_ComponentState`.
 
-It also defines the following strings that can be used to set the semantic type of window in X11(more info on the 
-[Window Interface page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface#notable-functions)). 
+It also defines the following strings that can be used to set the semantic type of a window in X11 (more info on the
+[Window Interface page](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Window-Interface#notable-functions)).
 They look like this:
 ```cpp
 #define X11_WINDOW_TYPE_DESKTOP "_NET_WM_WINDOW_TYPE_DESKTOP"
@@ -216,7 +216,7 @@ private:
 Reference:
 
 1. `init` - Loads module settings
-1. `initModules` - Initializes modules with the settings
+1. `initModules` - Initialises modules with the settings
 1. `initialiseWithImGuiContext` - Runs directly after creating the dear imgui context
 1. `applyCustomisations` - Runs after the dear imgui context is created and everything is set up to be used by the user
 1. `destroy` - Shuts down stateful modules before framework teardown
@@ -277,7 +277,7 @@ private:
 ```
 Reference:
 
-1. `start` - Initializes and starts the renderer
+1. `start` - Initialises and starts the renderer
 1. `stop` - Destroys the renderer and deallocates all renderer data
 1. `loadConfig` - Loads the renderer config file, `Renderer.yaml`
 1. `saveConfig` - Saves the renderer data stored in the `data` field to `Renderer.yaml`
@@ -324,6 +324,6 @@ public:
     static UImGui_CMonitorData* UImGui_Window_getMonitors(size_t* size);
 };
 ```
-It is here, mostly because of our header file design, which prevents us from using friend functions for accessing the
-private `GLFWmonitor*`. This class exists to store these functions, which will have access to the private 
+It is here mostly because of our header file design, which prevents us from using friend functions for accessing the
+private `GLFWmonitor*`. This class exists to store these functions, which will have access to the private
 `GLFWmonitor*`. These will then be called from the implementation of the C API functions.

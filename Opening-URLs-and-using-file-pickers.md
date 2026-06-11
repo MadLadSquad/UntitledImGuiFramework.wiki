@@ -1,7 +1,7 @@
-In this page, we will detail the cross-platform `open` module provided by our own 
+On this page, we will detail the cross-platform `open` module provided by our own
 [UntitledOpen](https://github.com/MadLadSquad/UntitledOpen) library.
 
-Runtime checking can be done using the `open` member of the `ModuleSettings` struct. More info can be found 
+Runtime checking can be done using the `open` member of the `ModuleSettings` struct. More info can be found
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## Enabling in the build system
@@ -29,7 +29,7 @@ The library has already been documented on its own GitHub repo's [wiki](https://
 ## Checking for the module
 To check for the module at compile time, use the `UIMGUI_OPEN_SUBMODULE_ENABLED` macro.
 
-Runtime checking can be done using the `open` member of the `ModuleSettings` struct. More info can be found 
+Runtime checking can be done using the `open` member of the `ModuleSettings` struct. More info can be found
 [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Using-the-modules-system#modules-interface-and-config).
 
 ## C API

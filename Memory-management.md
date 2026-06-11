@@ -1,7 +1,7 @@
-This is an introduction to the custom memory management strategies you should be using to be writing "correct" code.
+This is an introduction to the custom memory management strategies you should be using to write "correct" code.
 
 ## Introducing the custom allocator
-The framework ships with a custom allocator(`UImGui::Allocator`) that should be used by your application. It contains all functions a standard C++ custom allocator should have. 
+The framework ships with a custom allocator (`UImGui::Allocator`) that should be used by your application. It contains all the functions a standard C++ custom allocator should have.
 
 This is needed to enable us to have plugins on Windows. It's good practice to use the custom allocator, however, it should be compatible with the normal standard allocator in most cases if you don't want to support plugins on Windows.
 
@@ -9,9 +9,9 @@ This is needed to enable us to have plugins on Windows. It's good practice to us
 > Make sure that you're using the correct wrappers on top of the regular standard library types. Standard library containers should not be used as is. More info can be found [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/Custom-types).
 
 ### The `Allocator<T>` class
-`UImGui::Allocator<T>` is a STL-compatible allocator template. It defines `value_type = T` and provides static
+`UImGui::Allocator<T>` is an STL-compatible allocator template. It defines `value_type = T` and provides static
 `allocate(n)` and `deallocate(ptr, n)` functions, which internally route through `UImGui_Allocator_allocate` and
-`UImGui_Allocator_deallocate`. All instances of `Allocator<T>` and `Allocator<T1>` compare equal which makes the
+`UImGui_Allocator_deallocate`. All instances of `Allocator<T>` and `Allocator<T1>` compare equal, which makes the
 allocator stateless and trivially copyable between standard library containers.
 
 This allocator is what powers the `TVector`, `TMap`, `TUnorderedMap`, `TFString` and other framework type wrappers
@@ -42,7 +42,7 @@ the plugin go through the host's allocator. This is what makes cross-DLL `delete
 on Windows.
 
 ### C API
-In the C API, you also have access to the following function as replacements for `malloc` and `free`:
+In the C API, you also have access to the following functions as replacements for `malloc` and `free`:
 
 1. `UImGui_Allocator_allocate`
 1. `UImGui_Allocator_deallocate`
@@ -53,4 +53,4 @@ The C API provides you with 2 ways of managing your memory:
 1. Auto-deallocated - for objects that have relatively the same lifetime as the application
 1. Manually managed
 
-In many interfaces, you can decide which deallocation strategy you want to use for a handle, by toggling the `bManualDeallocation` boolean argument that should be the last argument of the function that returns the handle. You can then call the respective `free` function for it.
+In many interfaces, you can decide which deallocation strategy you want to use for a handle by toggling the `bManualDeallocation` boolean argument, which should be the last argument of the function that returns the handle. You can then call the respective `free` function for it.

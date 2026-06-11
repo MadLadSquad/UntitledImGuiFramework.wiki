@@ -1,7 +1,7 @@
 The framework defines the following custom types. You can see them all in the list below.
 
 > [!CAUTION]
-> You shouldn't use containers from the standard C++ library directly. We provide custom definitions for all standard library containers with a custom allocator in order to allow for plugin support on Windows. It's good practice to use our custom types, but if you're not developing with plugin support in mind you're free to not obey this rule.
+> You shouldn't use containers from the standard C++ library directly. We provide custom definitions for all standard library containers with a custom allocator in order to allow for plugin support on Windows. It's good practice to use our custom types, but if you're not developing with plugin support in mind, you're free not to obey this rule.
 
 C & C++ types:
 

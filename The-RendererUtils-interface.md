@@ -98,11 +98,11 @@ public:
 ## Platform-independent functions
 The following members are platform-independent:
 
-1. `setupManually()` - tells the windowing library to set up your custom renderer manually, instead of creating a rendering context for you(Call this for every non-OpenGL renderer)
-1. `getRenderer()` - return an abstract `GenericRenderer` pointer to the current active renderer
-1. `beginImGuiFrame()` - begins a dear imgui frame. Should be called after the rendering API calls its own begin frame function from its corresponding dear imgui backend
-1. `ImGuiInitOther` - initialises dear imgui for renderer that are not OpenGL or Vulkan.
-1. `ImGuiInstallCallbacks` - installs window callbacks for dear imgui(only needed for select renderers, such as OpenGL or WebGPU)
+1. `setupManually()` - tells the windowing library to set up your custom renderer manually, instead of creating a rendering context for you (call this for every non-OpenGL renderer)
+1. `getRenderer()` - returns an abstract `GenericRenderer` pointer to the current active renderer
+1. `beginImGuiFrame()` - begins a dear imgui frame. Should be called after the rendering API calls its own begin-frame function from its corresponding dear imgui backend
+1. `ImGuiInitOther` - initialises dear imgui for renderers that are not OpenGL or Vulkan.
+1. `ImGuiInstallCallbacks` - installs window callbacks for dear imgui (only needed for select renderers, such as OpenGL or WebGPU)
 
 > [!CAUTION]
 > When building OpenGL or Vulkan renderers, always use the specialisations of the `ImGuiInit` function in their respective classes.
@@ -117,7 +117,7 @@ It looks like this:
 ```cpp
 void setHints(int majorVersion, int minorVersion, RendererClientAPI clientApi, Profile profile, bool bForwardCompatible, uint32_t samples);
 ```
-The `majorVersion` and `minorVersion` arguments should be set to a corresponding OpenGL/OpenGL ES version. You can use the `UIMGUI_LATEST_OPENGL_VERSION` macro to set it to the latest version that's supported on your system
+The `majorVersion` and `minorVersion` arguments should be set to a corresponding OpenGL/OpenGL ES version. You can use the `UIMGUI_LATEST_OPENGL_VERSION` macro to set it to the latest version that's supported on your system.
 
 The `clientApi` argument is an enum of type `RendererClientAPI`, which looks like this:
 ```cpp
@@ -128,7 +128,7 @@ enum RendererClientAPI
     UIMGUI_RENDERER_CLIENT_API_OPENGL_ES
 };
 ```
-On desktop systems it should be set to `UIMGUI_RENDERER_CLIENT_API_OPENGL`, while when targeting the web it should be set to `UIMGUI_RENDERER_CLIENT_API_OPENGL_ES`.
+On desktop systems, it should be set to `UIMGUI_RENDERER_CLIENT_API_OPENGL`, while when targeting the web, it should be set to `UIMGUI_RENDERER_CLIENT_API_OPENGL_ES`.
 
 The `profile` argument is an enum of type `OpenGLProfile`, which looks like this:
 ```cpp
@@ -139,17 +139,17 @@ enum OpenGLProfile
     UIMGUI_OPENGL_PROFILE_COMPAT,
 };
 ```
-On desktop systems it should be set to `UIMGUI_OPENGL_PROFILE_CORE`, while when targeting the web it should be set to `UIMGUI_OPENGL_PROFILE_ANY`.
+On desktop systems, it should be set to `UIMGUI_OPENGL_PROFILE_CORE`, while when targeting the web, it should be set to `UIMGUI_OPENGL_PROFILE_ANY`.
 
-The `bForwardCompatible` argument toggles OpenGL forward compatibility. It should be set to true on desktop systems and to false on the web
+The `bForwardCompatible` argument toggles OpenGL forward compatibility. It should be set to true on desktop systems and to false on the web.
 
-Finally, the samples argument should be a set to the amount of MSAA samples you want your renderer to use. There is no default value provided because this depends on your environment. If you want to use the current configuration, use this as the argument: `Renderer::data().msaaSamples`.
+Finally, the samples argument should be set to the number of MSAA samples you want your renderer to use. There is no default value provided because this depends on your environment. If you want to use the current configuration, use this as the argument: `Renderer::data().msaaSamples`.
 
 ### The `swapFramebuffers()` function
 This function swaps the current framebuffer to the next frame. This should be called every frame.
 
 ### Context management
-From release 2.0 OpenGL contexts can now be managed through the `RendererUtils` class using the following functions:
+From release 2.0, OpenGL contexts can now be managed through the `RendererUtils` class using the following functions:
 
 1. `createContext()` - Creates and returns a pointer to an OpenGL context
 1. `setCurrentContext(Context*)` - Sets the provided context as the current context
@@ -157,7 +157,7 @@ From release 2.0 OpenGL contexts can now be managed through the `RendererUtils` 
 1. `getCurrentContext()` - Returns the current OpenGL context
 
 ### The `getProcAddressFunction()` function
-This function returns a C function pointer of type `GetProcAddressFun` which expands to `void(*(*)(const char*))()`. The returned function pointer is the function that your OpenGL extension loader uses to get OpenGL symbols dynamically.
+This function returns a C function pointer of type `GetProcAddressFun`, which expands to `void(*(*)(const char*))()`. The returned function pointer is the function that your OpenGL extension loader uses to get OpenGL symbols dynamically.
 
 ### The `setSwapInterval(int)` function
 Sets the OpenGL swap interval. Setting it to `0` means that the application is running with a virtually unlimited frame rate. Setting it to `1` synchronises the application's framerate with the monitor's refresh rate.
@@ -168,8 +168,8 @@ Initialises dear imgui for running on top of an OpenGL renderer. Requires the GL
 ## Vulkan functions
 We have 3 functions that are used by Vulkan renderers to integrate with the framework.
 
-1. `ImGuiInit(ImGui_ImplVulkan_InitInfo&)` - Given a reference to an instance of `ImGui_ImplVulkan_InitInfo` it initialises the Vulkan renderer with dear imgui
-1. `createWindowSurface()` - Given a `VkInstance`, optional `VkAllocatorCallbacks*` and a pointer to a `VkSurfaceKHR` this function creates a surface for the framework's window backend. It returns a `VkResult` enum that is used to check for errors.
+1. `ImGuiInit(ImGui_ImplVulkan_InitInfo&)` - Given a reference to an instance of `ImGui_ImplVulkan_InitInfo`, it initialises the Vulkan renderer with dear imgui
+1. `createWindowSurface()` - Given a `VkInstance`, optional `VkAllocatorCallbacks*` and a pointer to a `VkSurfaceKHR`, this function creates a surface for the framework's window backend. It returns a `VkResult` enum that is used to check for errors.
 1. `fillInstanceAndLayerExtensions()` - Given references to `TVector<const char*>` for the instance extensions and instance layers, this function fills the provided arrays with the extension and layer strings required by the framework's underlying window implementation
 
 > [!NOTE]
@@ -182,7 +182,7 @@ We have 3 functions that are used by Vulkan renderers to integrate with the fram
 There is only 1 WebGPU function, which is the `supported()` function. This function returns `true` if WebGPU is supported in the client's browser.
 
 ## Macros
-The `RendererUtils`' header also includes a number of useful macros. They look like this:
+The `RendererUtils` header also includes a number of useful macros. They look like this:
 ```cpp
 #define UIMGUI_EMSCRIPTEN_LATEST_OPENGL_VERSION 2, 0
 #define UIMGUI_EMSCRIPTEN_LATEST_GLSL_VERSION "#version 100"
@@ -211,5 +211,5 @@ We already showcased how the macros for the OpenGL versions are used.
 For OpenGL custom renderers, one should also provide a GLSL version to dear imgui when calling `ImGui_ImplOpenGL3_Init()`. This is where the `UIMGUI_LATEST_GLSL_VERSION` macro is used.
 
 ## C API
-The C API is the same as the C++ one, but using standard C API semantics such as prefixing each function with 
+The C API is the same as the C++ one, but using standard C API semantics such as prefixing each function with
 `UImGui_RendererUtils_`, as defined [here](https://github.com/MadLadSquad/UntitledImGuiFramework/wiki/C-API-development).

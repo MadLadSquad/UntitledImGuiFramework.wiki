@@ -19,6 +19,8 @@ public:
 ```
 Our monitor API is intentionally minimal, due to the fact that different libraries, APIs and operating systems provide very different monitor data from each other. Of course, you can cast back to your own monitor at any point to take advantage of additional functionality in your windowing system.
 
+
+
 The functions are the same as in the `Monitor` class, but they must act on top of the provided monitor data instead.
 
 ## C API
@@ -43,4 +45,4 @@ Simply allocate a generic monitor with `UImGui_CGenericMonitor_allocate()` by pr
 
 You can also prematurely free your instance with `UImGui_CGenericMonitor_free()`, though this is not required in most cases, since `GenericWindows` created with the C API already free these types of monitors automatically.
 
-To set a `CGenericMonitor` as your monitor with the C API assign it to the `monitor` variable of your `UImGui_CGenericWindowInitInfo` struct.
+To set a `CGenericMonitor` as your monitor with the C API, assign it to the `monitor` variable of your `UImGui_CGenericWindowInitInfo` struct.

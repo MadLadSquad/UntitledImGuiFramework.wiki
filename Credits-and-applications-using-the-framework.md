@@ -1,4 +1,4 @@
-This is a list of all applications, we know of, that use the framework:
+This is a list of all applications we know of that use the framework:
 
 | Type          | Name                      | Developer   | Links                                                              |
 |---------------|---------------------------|-------------|--------------------------------------------------------------------|
@@ -11,7 +11,7 @@ This is a list of all applications, we know of, that use the framework:
 
 \* Not yet released
 
-## Third Party software we use in the framework
+## Third-party software we use in the framework
 Core:
 
 | Type              | Name        | Developer                                        | Links                                                                 |

@@ -16,6 +16,6 @@ Here is a checklist for nice-to-have features we recommend you implement in your
 1. Fill the renderer metadata strings if possible
 1. Using `ImGui::GetStyle().Colors[ImGuiCol_WindowBg]` as the clear colour
 1. Implementing robust framebuffer resizing
-1. For custom dear imgui renderer backends(when using renderer abstractions like bgfx):
+1. For custom dear imgui renderer backends (when using renderer abstractions like bgfx):
    - Adding support for multi-viewports
    - Supporting the dynamic font API from dear imgui 1.92
